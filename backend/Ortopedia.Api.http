@@ -1,0 +1,6 @@
+@Ortopedia.Api_HostAddress = http://localhost:5122
+
+GET {{Ortopedia.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
