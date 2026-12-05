@@ -1,7 +1,10 @@
 # backend
-.venv/
-__pycache__/
+bin/
+obj/
 
 # frontend
 frontend/assets/
 node_modules/
+
+# project-wide
+.env
