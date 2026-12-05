@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
@@ -16,9 +17,9 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet]
-    public List<CategoryDto> GetAll(string lang = "ro")
+    public async Task<List<CategoryDto>> GetAllAsync(string lang = "ro")
     {
-        return _db.Categories
+        return await _db.Categories
             .Select(c => new CategoryDto
             {
                 Id = c.Id,
@@ -29,6 +30,6 @@ public class CategoriesController : ControllerBase
                         .FirstOrDefault()
                         ?? ""
             })
-            .ToList();
+            .ToListAsync();
     }
 }

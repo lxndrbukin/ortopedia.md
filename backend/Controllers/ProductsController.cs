@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
@@ -17,7 +18,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public List<ProductDto> GetAll(string lang = "ro", int? categoryId = null)
+    public async Task<List<ProductDto>> GetAllAsync(string lang = "ro", int? categoryId = null)
     {
         IQueryable<Product> query = _db.Products;
         if (categoryId != null)
@@ -25,11 +26,15 @@ public class ProductsController : ControllerBase
             query = query.Where(p => p.CategoryId == categoryId);
         }
 
-        return query.Select(p => new ProductDto
+        return await query.Select(p => new ProductDto
         {
             Id = p.Id,
             Price = p.Price,
             CategoryId = p.CategoryId,
+            Images = p.Images
+                        .OrderBy(i => i.Order)
+                        .Select(i => i.ImageUrl)
+                        .ToList(),
             Title = p.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Title)
@@ -40,18 +45,22 @@ public class ProductsController : ControllerBase
                         .Select(t => t.Description)
                         .FirstOrDefault(),
         })
-                    .ToList();
+                    .ToListAsync();
     }
 
     [HttpGet("{id}")]
-    public ActionResult<ProductDto> GetById(int id, string lang = "ro")
+    public async Task<ActionResult<ProductDto>> GetByIdAsync(int id, string lang = "ro")
     {
         IQueryable<Product> query = _db.Products.Where(p => p.Id == id);
-        var product = query.Select(p => new ProductDto
+        var product = await query.Select(p => new ProductDto
         {
             Id = p.Id,
             Price = p.Price,
             CategoryId = p.CategoryId,
+            Images = p.Images
+                        .OrderBy(i => i.Order)
+                        .Select(i => i.ImageUrl)
+                        .ToList(),
             Title = p.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Title)
@@ -62,7 +71,7 @@ public class ProductsController : ControllerBase
                         .Select(t => t.Description)
                         .FirstOrDefault(),
         })
-                    .FirstOrDefault();
+                    .FirstOrDefaultAsync();
 
         if (product == null)
         {
@@ -73,7 +82,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<ProductDto> Create(CreateProductDto dto, string lang = "ro")
+    public async Task<ActionResult<ProductDto>> CreateAsync(CreateProductDto dto, string lang = "ro")
     {
         var product = new Product
         {
@@ -93,7 +102,7 @@ public class ProductsController : ControllerBase
         }
 
         _db.Products.Add(product);
-        _db.SaveChanges();
+        await _db.SaveChangesAsync();
 
         var result = new ProductDto()
         {
