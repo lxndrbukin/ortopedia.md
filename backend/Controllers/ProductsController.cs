@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
@@ -74,7 +73,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<Product> Create(CreateProductDto dto)
+    public ActionResult<ProductDto> Create(CreateProductDto dto, string lang = "ro")
     {
         var product = new Product
         {
@@ -96,6 +95,21 @@ public class ProductsController : ControllerBase
         _db.Products.Add(product);
         _db.SaveChanges();
 
-        return product;
+        var result = new ProductDto()
+        {
+            Id = product.Id,
+            Price = product.Price,
+            CategoryId = product.CategoryId,
+            Title = product.Translations
+                            .Where(t => t.Language == lang)
+                            .Select(t => t.Title)
+                            .FirstOrDefault() ?? "",
+            Description = product.Translations
+                            .Where(t => t.Language == lang)
+                            .Select(t => t.Description)
+                            .FirstOrDefault()
+        };
+
+        return Created($"/api/products/{product.Id}", result);
     }
 }
