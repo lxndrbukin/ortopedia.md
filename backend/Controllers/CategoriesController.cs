@@ -91,6 +91,6 @@ public class CategoriesController : ControllerBase
                             ?? ""
         };
 
-        return Created($"/api/products/{category.Id}", result);
+        return Created($"/api/categories/{category.Id}", result);
     }
 }
