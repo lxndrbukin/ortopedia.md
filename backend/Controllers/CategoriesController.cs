@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Ortopedia.Api.Data;
-using Ortopedia.Api.Models;
+using Ortopedia.Api.Dtos;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -17,8 +16,19 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet]
-    public List<Category> GetAll()
+    public List<CategoryDto> GetAll(string lang = "ro")
     {
-        return _db.Categories.Include(c => c.Translations).ToList();
+        return _db.Categories
+            .Select(c => new CategoryDto
+            {
+                Id = c.Id,
+                Slug = c.Slug,
+                Name = c.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Name)
+                        .FirstOrDefault()
+                        ?? ""
+            })
+            .ToList();
     }
 }
