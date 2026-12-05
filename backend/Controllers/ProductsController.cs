@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
+using Ortopedia.Api.Models;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -16,24 +18,84 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public List<ProductDto> GetAll(string lang = "ro")
+    public List<ProductDto> GetAll(string lang = "ro", int? categoryId = null)
     {
-        return _db.Products
-            .Select(p => new ProductDto
-            {
-                Id = p.Id,
-                Price = p.Price,
-                CategoryId = p.CategoryId,
-                Title = p.Translations
+        IQueryable<Product> query = _db.Products;
+        if (categoryId != null)
+        {
+            query = query.Where(p => p.CategoryId == categoryId);
+        }
+
+        return query.Select(p => new ProductDto
+        {
+            Id = p.Id,
+            Price = p.Price,
+            CategoryId = p.CategoryId,
+            Title = p.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Title)
                         .FirstOrDefault()
                         ?? "",
-                Description = p.Translations
+            Description = p.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Description)
                         .FirstOrDefault(),
-            })
-            .ToList();
+        })
+                    .ToList();
+    }
+
+    [HttpGet("{id}")]
+    public ActionResult<ProductDto> GetById(int id, string lang = "ro")
+    {
+        IQueryable<Product> query = _db.Products.Where(p => p.Id == id);
+        var product = query.Select(p => new ProductDto
+        {
+            Id = p.Id,
+            Price = p.Price,
+            CategoryId = p.CategoryId,
+            Title = p.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Title)
+                        .FirstOrDefault()
+                        ?? "",
+            Description = p.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Description)
+                        .FirstOrDefault(),
+        })
+                    .FirstOrDefault();
+
+        if (product == null)
+        {
+            return NotFound();
+        }
+
+        return product;
+    }
+
+    [HttpPost]
+    public ActionResult<Product> Create(CreateProductDto dto)
+    {
+        var product = new Product
+        {
+            Price = dto.Price,
+            CategoryId = dto.CategoryId
+        };
+
+        foreach (var t in dto.Translations)
+        {
+            var translation = new ProductTranslation(t.Language)
+            {
+                Title = t.Title,
+                Description = t.Description
+            };
+
+            product.Translations.Add(translation);
+        }
+
+        _db.Products.Add(product);
+        _db.SaveChanges();
+
+        return product;
     }
 }

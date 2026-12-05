@@ -1,3 +1,5 @@
+using Ortopedia.Api.Models;
+
 namespace Ortopedia.Api.Dtos;
 
 public class ProductDto
