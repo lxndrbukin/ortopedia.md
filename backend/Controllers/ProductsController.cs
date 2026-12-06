@@ -43,6 +43,11 @@ public class ProductsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ProductDto>> CreateAsync(CreateProductDto dto, string lang = "ro")
     {
+        if (!await _db.Categories.AnyAsync(c => c.Id == dto.CategoryId))
+        {
+            return BadRequest("Category does not exist");
+        }
+
         var product = new Product
         {
             Price = dto.Price,
@@ -103,6 +108,11 @@ public class ProductsController : ControllerBase
                         .FirstOrDefaultAsync();
 
         if (product == null) return NotFound();
+
+        if (!await _db.Categories.AnyAsync(c => c.Id == dto.CategoryId))
+        {
+            return BadRequest("Category does not exist");
+        }
 
         product.Price = dto.Price;
         product.CategoryId = dto.CategoryId;
