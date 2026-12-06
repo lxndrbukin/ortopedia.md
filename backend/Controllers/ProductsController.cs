@@ -35,10 +35,7 @@ public class ProductsController : ControllerBase
         IQueryable<Product> query = _db.Products.Where(p => p.Id == id);
         var product = await ToProductDtos(query, lang).FirstOrDefaultAsync();
 
-        if (product == null)
-        {
-            return NotFound();
-        }
+        if (product == null) return NotFound();
 
         return product;
     }
@@ -82,6 +79,51 @@ public class ProductsController : ControllerBase
         };
 
         return Created($"/api/products/{product.Id}", result);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteAsync(int id)
+    {
+        var product = await _db.Products.FindAsync(id);
+
+        if (product == null) return NotFound();
+
+        _db.Products.Remove(product);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult<ProductDto>> UpdateAsync(int id, CreateProductDto dto, string lang = "ro")
+    {
+        var product = await _db.Products
+                        .Include(p => p.Translations)
+                        .Where(p => p.Id == id)
+                        .FirstOrDefaultAsync();
+
+        if (product == null) return NotFound();
+
+        product.Price = dto.Price;
+        product.CategoryId = dto.CategoryId;
+
+        product.Translations.Clear();
+
+        foreach (var t in dto.Translations)
+        {
+            var translation = new ProductTranslation(t.Language)
+            {
+                Title = t.Title,
+                Description = t.Description
+            };
+
+            product.Translations.Add(translation);
+        }
+
+        await _db.SaveChangesAsync();
+
+        var result = await ToProductDtos(_db.Products.Where(p => p.Id == id), lang).FirstAsync();
+        return result;
     }
 
     private static IQueryable<ProductDto> ToProductDtos(IQueryable<Product> query, string lang)
