@@ -20,7 +20,7 @@ public class CategoriesController : ControllerBase
     [HttpGet]
     public async Task<List<CategoryDto>> GetAllAsync(string lang = "ro")
     {
-        IQueryable<Category> query = _db.Categories;
+        IQueryable<Category> query = _db.Categories.OrderBy(c => c.Order);
         return await ToCategoryDtos(query, lang).ToListAsync();
     }
 
@@ -38,30 +38,20 @@ public class CategoriesController : ControllerBase
         return category;
     }
 
-    [HttpDelete("{id}")]
-    public async Task<ActionResult> DeleteAsync(int id)
-    {
-        var category = await _db.Categories.FindAsync(id);
-
-        if (category == null) return NotFound();
-
-        if (await _db.Products.AnyAsync(p => p.CategoryId == id))
-        {
-            return Conflict("Category still has products");
-        }
-
-        _db.Categories.Remove(category);
-        await _db.SaveChangesAsync();
-
-        return NoContent();
-    }
-
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> CreateAsync(CreateCategoryDto dto, string lang = "ro")
     {
+        int nextOrder = 1;
+
+        if (await _db.Categories.AnyAsync())
+        {
+            nextOrder = await _db.Categories.MaxAsync(c => c.Order) + 1;
+        }
+
         var category = new Category
         {
-            Slug = dto.Slug
+            Slug = dto.Slug,
+            Order = nextOrder
         };
 
         foreach (var t in dto.Translations)
@@ -89,6 +79,55 @@ public class CategoriesController : ControllerBase
         };
 
         return Created($"/api/categories/{category.Id}", result);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult<CategoryDto>> UpdateAsync(int id, CreateCategoryDto dto, string lang = "ro")
+    {
+        var category = await _db.Categories
+                                .Include(c => c.Translations)
+                                .Where(c => c.Id == id)
+                                .FirstOrDefaultAsync();
+
+        if (category == null) return NotFound();
+
+        category.Slug = dto.Slug;
+
+        category.Translations.Clear();
+
+        foreach (var t in dto.Translations)
+        {
+            var translation = new CategoryTranslation(t.Language)
+            {
+                Name = t.Name
+            };
+
+            category.Translations.Add(translation);
+        }
+
+        await _db.SaveChangesAsync();
+
+        var result = await ToCategoryDtos(_db.Categories.Where(c => c.Id == id), lang).FirstAsync();
+
+        return result;
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteAsync(int id)
+    {
+        var category = await _db.Categories.FindAsync(id);
+
+        if (category == null) return NotFound();
+
+        if (await _db.Products.AnyAsync(p => p.CategoryId == id))
+        {
+            return Conflict("Category still has products");
+        }
+
+        _db.Categories.Remove(category);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
     }
 
     private static IQueryable<CategoryDto> ToCategoryDtos(IQueryable<Category> query, string lang)
