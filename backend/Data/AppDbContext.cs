@@ -8,6 +8,12 @@ public class AppDbContext : DbContext
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
     public DbSet<Product> Products { get; set; }
+    public DbSet<ProductImage> ProductImages { get; set; }
+    public DbSet<ProductTranslation> ProductTranslations { get; set; }
+    public DbSet<Category> Categories { get; set; }
+    public DbSet<CategoryImage> CategoryImages { get; set; }
+    public DbSet<CategoryTranslation> CategoryTranslations { get; set; }
+    public DbSet<User> Users { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Product>()
@@ -15,10 +21,9 @@ public class AppDbContext : DbContext
             .WithMany(c => c.Products)
             .HasForeignKey(p => p.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
     }
-    public DbSet<ProductImage> ProductImages { get; set; }
-    public DbSet<ProductTranslation> ProductTranslations { get; set; }
-    public DbSet<Category> Categories { get; set; }
-    public DbSet<CategoryImage> CategoryImages { get; set; }
-    public DbSet<CategoryTranslation> CategoryTranslations { get; set; }
 }
