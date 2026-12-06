@@ -8,4 +8,3 @@ public class Category : BaseEntity
     public List<CategoryImage> Images { get; set; } = [];
     public List<Product> Products { get; set; } = [];
 }
-
