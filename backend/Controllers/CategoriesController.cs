@@ -38,6 +38,24 @@ public class CategoriesController : ControllerBase
         return category;
     }
 
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteAsync(int id)
+    {
+        var category = await _db.Categories.FindAsync(id);
+
+        if (category == null) return NotFound();
+
+        if (await _db.Products.AnyAsync(p => p.CategoryId == id))
+        {
+            return Conflict("Category still has products");
+        }
+
+        _db.Categories.Remove(category);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> CreateAsync(CreateCategoryDto dto, string lang = "ro")
     {
