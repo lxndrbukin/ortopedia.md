@@ -26,52 +26,14 @@ public class ProductsController : ControllerBase
             query = query.Where(p => p.CategoryId == categoryId);
         }
 
-        return await query.Select(p => new ProductDto
-        {
-            Id = p.Id,
-            Price = p.Price,
-            CategoryId = p.CategoryId,
-            Images = p.Images
-                        .OrderBy(i => i.Order)
-                        .Select(i => i.ImageUrl)
-                        .ToList(),
-            Title = p.Translations
-                        .Where(t => t.Language == lang)
-                        .Select(t => t.Title)
-                        .FirstOrDefault()
-                        ?? "",
-            Description = p.Translations
-                        .Where(t => t.Language == lang)
-                        .Select(t => t.Description)
-                        .FirstOrDefault(),
-        })
-                    .ToListAsync();
+        return await ToProductDtos(query, lang).ToListAsync();
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<ProductDto>> GetByIdAsync(int id, string lang = "ro")
     {
         IQueryable<Product> query = _db.Products.Where(p => p.Id == id);
-        var product = await query.Select(p => new ProductDto
-        {
-            Id = p.Id,
-            Price = p.Price,
-            CategoryId = p.CategoryId,
-            Images = p.Images
-                        .OrderBy(i => i.Order)
-                        .Select(i => i.ImageUrl)
-                        .ToList(),
-            Title = p.Translations
-                        .Where(t => t.Language == lang)
-                        .Select(t => t.Title)
-                        .FirstOrDefault()
-                        ?? "",
-            Description = p.Translations
-                        .Where(t => t.Language == lang)
-                        .Select(t => t.Description)
-                        .FirstOrDefault(),
-        })
-                    .FirstOrDefaultAsync();
+        var product = await ToProductDtos(query, lang).FirstOrDefaultAsync();
 
         if (product == null)
         {
@@ -120,5 +82,28 @@ public class ProductsController : ControllerBase
         };
 
         return Created($"/api/products/{product.Id}", result);
+    }
+
+    private static IQueryable<ProductDto> ToProductDtos(IQueryable<Product> query, string lang)
+    {
+        return query.Select(p => new ProductDto
+        {
+            Id = p.Id,
+            Price = p.Price,
+            CategoryId = p.CategoryId,
+            Images = p.Images
+                        .OrderBy(i => i.Order)
+                        .Select(i => i.ImageUrl)
+                        .ToList(),
+            Title = p.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Title)
+                        .FirstOrDefault()
+                        ?? "",
+            Description = p.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Description)
+                        .FirstOrDefault(),
+        });
     }
 }

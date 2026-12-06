@@ -20,36 +20,15 @@ public class CategoriesController : ControllerBase
     [HttpGet]
     public async Task<List<CategoryDto>> GetAllAsync(string lang = "ro")
     {
-        return await _db.Categories
-            .Select(c => new CategoryDto
-            {
-                Id = c.Id,
-                Slug = c.Slug,
-                Name = c.Translations
-                        .Where(t => t.Language == lang)
-                        .Select(t => t.Name)
-                        .FirstOrDefault()
-                        ?? ""
-            })
-            .ToListAsync();
+        IQueryable<Category> query = _db.Categories;
+        return await ToCategoryDtos(query, lang).ToListAsync();
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<CategoryDto>> GetByIdAsync(int id, string lang = "ro")
     {
         IQueryable<Category> query = _db.Categories.Where(c => c.Id == id);
-        var category = await query.Select(c => new CategoryDto
-        {
-            Id = c.Id,
-            Slug = c.Slug,
-            Name = c.Translations
-                    .Where(t => t.Language == lang)
-                    .Select(t => t.Name)
-                    .FirstOrDefault()
-                    ?? ""
-
-        })
-                .FirstOrDefaultAsync();
+        var category = await ToCategoryDtos(query, lang).FirstOrDefaultAsync();
 
         if (category == null)
         {
@@ -92,5 +71,19 @@ public class CategoriesController : ControllerBase
         };
 
         return Created($"/api/categories/{category.Id}", result);
+    }
+
+    private static IQueryable<CategoryDto> ToCategoryDtos(IQueryable<Category> query, string lang)
+    {
+        return query.Select(c => new CategoryDto
+        {
+            Id = c.Id,
+            Slug = c.Slug,
+            Name = c.Translations
+                    .Where(t => t.Language == lang)
+                    .Select(t => t.Name)
+                    .FirstOrDefault()
+                    ?? ""
+        });
     }
 }
