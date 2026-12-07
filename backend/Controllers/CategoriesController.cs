@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Models;
 using Ortopedia.Api.Data;
@@ -38,6 +39,7 @@ public class CategoriesController : ControllerBase
         return category;
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> CreateAsync(CreateCategoryDto dto, string lang = "ro")
     {
@@ -81,6 +83,7 @@ public class CategoriesController : ControllerBase
         return Created($"/api/categories/{category.Id}", result);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
     public async Task<ActionResult<CategoryDto>> UpdateAsync(int id, CreateCategoryDto dto, string lang = "ro")
     {
@@ -112,6 +115,7 @@ public class CategoriesController : ControllerBase
         return result;
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
@@ -40,6 +41,7 @@ public class ProductsController : ControllerBase
         return product;
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<ProductDto>> CreateAsync(CreateProductDto dto, string lang = "ro")
     {
@@ -86,6 +88,7 @@ public class ProductsController : ControllerBase
         return Created($"/api/products/{product.Id}", result);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {
@@ -99,6 +102,7 @@ public class ProductsController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
     public async Task<ActionResult<ProductDto>> UpdateAsync(int id, CreateProductDto dto, string lang = "ro")
     {
