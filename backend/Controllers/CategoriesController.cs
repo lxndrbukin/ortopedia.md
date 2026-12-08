@@ -43,6 +43,11 @@ public class CategoriesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> CreateAsync(CreateCategoryDto dto, string lang = "ro")
     {
+        if (await _db.Categories.AnyAsync(c => c.Slug == dto.Slug))
+        {
+            return Conflict("Slug already in use");
+        }
+
         int nextOrder = 1;
 
         if (await _db.Categories.AnyAsync())
@@ -93,6 +98,11 @@ public class CategoriesController : ControllerBase
                                 .FirstOrDefaultAsync();
 
         if (category == null) return NotFound();
+
+        if (await _db.Categories.AnyAsync(c => c.Slug == dto.Slug && c.Id != id))
+        {
+            return Conflict("Slug already in use");
+        }
 
         category.Slug = dto.Slug;
 
