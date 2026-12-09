@@ -8,6 +8,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -22,6 +23,40 @@ public class AuthController : ControllerBase
     {
         _db = db;
         _config = config;
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpGet("users")]
+    public async Task<ActionResult<List<UserDto>>> GetAllAsync()
+    {
+        return await _db.Users.OrderBy(u => u.Id)
+                            .Select(u => new UserDto
+                            {
+                                Id = u.Id,
+                                Email = u.Email,
+                                Role = u.Role
+                            })
+                            .ToListAsync();
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<ActionResult<UserDto>> GetMeAsync()
+    {
+        var email = User.FindFirstValue(ClaimTypes.Email);
+
+        var user = await _db.Users
+                            .Where(u => u.Email == email)
+                            .FirstOrDefaultAsync();
+
+        if (user == null) return NotFound();
+
+        return new UserDto
+        {
+            Id = user.Id,
+            Email = user.Email,
+            Role = user.Role
+        };
     }
 
     [HttpPost("register")]
@@ -74,6 +109,50 @@ public class AuthController : ControllerBase
         var token = CreateToken(user);
 
         return Ok(new { token });
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpDelete("users/{id}")]
+    public async Task<ActionResult> DeleteUserAsync(int id)
+    {
+        var user = await _db.Users.FindAsync(id);
+
+        if (user == null) return NotFound();
+
+        if (user.Email == User.FindFirstValue(ClaimTypes.Email))
+        {
+            return BadRequest("You can't delete your own account");
+        }
+
+        _db.Users.Remove(user);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPut("users/{id}/role")]
+    public async Task<ActionResult<UserDto>> UpdateUserRoleAsync(int id, UpdateRoleDto dto)
+    {
+        var user = await _db.Users.FindAsync(id);
+
+        if (user == null) return NotFound();
+
+        if (user.Email == User.FindFirstValue(ClaimTypes.Email))
+        {
+            return BadRequest("You can't change your own role");
+        }
+
+        user.Role = dto.Role;
+
+        await _db.SaveChangesAsync();
+
+        return new UserDto
+        {
+            Id = user.Id,
+            Email = user.Email,
+            Role = user.Role
+        };
     }
 
     private string CreateToken(User user)
