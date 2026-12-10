@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
 using Ortopedia.Api.Models;
+using Ortopedia.Api.Services;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -12,10 +13,12 @@ namespace Ortopedia.Api.Controllers;
 public class ProductsController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly IImageStorage _storage;
 
-    public ProductsController(AppDbContext db)
+    public ProductsController(AppDbContext db, IImageStorage storage)
     {
         _db = db;
+        _storage = storage;
     }
 
     [HttpGet]
@@ -138,6 +141,73 @@ public class ProductsController : ControllerBase
 
         var result = await ToProductDtos(_db.Products.Where(p => p.Id == id), lang).FirstAsync();
         return result;
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPost("{id}/images")]
+    public async Task<ActionResult<ProductDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
+    {
+        var product = await _db.Products.FindAsync(id);
+
+        if (product == null) return NotFound();
+
+        List<string> contentTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!contentTypes.Contains(file.ContentType))
+        {
+            return BadRequest("Incorrect file format");
+        }
+
+        if (file.Length > 5 * 1024 * 1024)
+        {
+            return BadRequest("File is too large");
+        }
+
+        var url = await _storage.SaveAsync(file);
+
+        int nextOrder = 1;
+
+        if (await _db.ProductImages.Where(i => i.ProductId == id).AnyAsync())
+        {
+            nextOrder = await _db.ProductImages
+                                    .Where(i => i.ProductId == id)
+                                    .MaxAsync(i => i.Order) + 1;
+        }
+
+        var productImage = new ProductImage
+        {
+            ProductId = product.Id,
+            ImageUrl = url,
+            Order = nextOrder
+        };
+
+        _db.ProductImages.Add(productImage);
+        await _db.SaveChangesAsync();
+
+        return await ToProductDtos(_db.Products
+                                    .Where(p => p.Id == id), lang)
+                                    .FirstAsync();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpDelete("{id}/images/{imageId}")]
+    public async Task<ActionResult<ProductDto>> DeleteImageAsync(int id, int imageId, string lang = "ro")
+    {
+        var image = await _db.ProductImages
+                                .Where(i => i.ProductId == id &&
+                                    i.Id == imageId)
+                                .FirstOrDefaultAsync();
+
+        if (image == null) return NotFound();
+
+        _db.ProductImages.Remove(image);
+        await _db.SaveChangesAsync();
+
+        await _storage.DeleteAsync(image.ImageUrl);
+
+        return await ToProductDtos(_db.Products
+                                .Where(p => p.Id == id), lang)
+                                .FirstAsync();
     }
 
     private static IQueryable<ProductDto> ToProductDtos(IQueryable<Product> query, string lang)
