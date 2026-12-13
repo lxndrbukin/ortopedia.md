@@ -1,6 +1,7 @@
 # backend
 bin/
 obj/
+backend/wwwroot/uploads/
 
 # frontend
 frontend/assets/
@@ -8,3 +9,6 @@ node_modules/
 
 # project-wide
 .env
+
+# general
+.vscode

@@ -30,12 +30,7 @@ public class AuthController : ControllerBase
     public async Task<ActionResult<List<UserDto>>> GetAllAsync()
     {
         return await _db.Users.OrderBy(u => u.Id)
-                            .Select(u => new UserDto
-                            {
-                                Id = u.Id,
-                                Email = u.Email,
-                                Role = u.Role
-                            })
+                            .Select(u => ToUserDto(u))
                             .ToListAsync();
     }
 
@@ -51,12 +46,7 @@ public class AuthController : ControllerBase
 
         if (user == null) return NotFound();
 
-        return new UserDto
-        {
-            Id = user.Id,
-            Email = user.Email,
-            Role = user.Role
-        };
+        return ToUserDto(user);
     }
 
     [HttpPost("register")]
@@ -147,12 +137,7 @@ public class AuthController : ControllerBase
 
         await _db.SaveChangesAsync();
 
-        return new UserDto
-        {
-            Id = user.Id,
-            Email = user.Email,
-            Role = user.Role
-        };
+        return ToUserDto(user);
     }
 
     private string CreateToken(User user)
@@ -173,5 +158,15 @@ public class AuthController : ControllerBase
         var token = new JsonWebTokenHandler().CreateToken(descriptor);
 
         return token;
+    }
+
+    private static UserDto ToUserDto(User user)
+    {
+        return new UserDto
+        {
+            Id = user.Id,
+            Email = user.Email,
+            Role = user.Role
+        };
     }
 }

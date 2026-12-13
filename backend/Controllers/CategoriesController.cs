@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Ortopedia.Api.Models;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
+using Ortopedia.Api.Services;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -12,10 +13,12 @@ namespace Ortopedia.Api.Controllers;
 public class CategoriesController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly IImageStorage _storage;
 
-    public CategoriesController(AppDbContext db)
+    public CategoriesController(AppDbContext db, IImageStorage storage)
     {
         _db = db;
+        _storage = storage;
     }
 
     [HttpGet]
@@ -129,7 +132,10 @@ public class CategoriesController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {
-        var category = await _db.Categories.FindAsync(id);
+        var category = await _db.Categories
+                                .Include(c => c.Images)
+                                .Where(c => c.Id == id)
+                                .FirstOrDefaultAsync();
 
         if (category == null) return NotFound();
 
@@ -138,10 +144,84 @@ public class CategoriesController : ControllerBase
             return Conflict("Category still has products");
         }
 
+        var imageUrls = category.Images.Select(i => i.ImageUrl).ToList();
+
         _db.Categories.Remove(category);
         await _db.SaveChangesAsync();
 
+        foreach (var url in imageUrls)
+        {
+            await _storage.DeleteAsync(url);
+        }
+
         return NoContent();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPost("{id}/images")]
+    public async Task<ActionResult<CategoryDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
+    {
+        var category = await _db.Categories.FindAsync(id);
+
+        if (category == null) return NotFound();
+
+        List<string> contentTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!contentTypes.Contains(file.ContentType))
+        {
+            return BadRequest("Incorrect file format");
+        }
+
+        if (file.Length > 5 * 1024 * 1024)
+        {
+            return BadRequest("File is too large");
+        }
+
+        var url = await _storage.SaveAsync(file);
+
+        int nextOrder = 1;
+
+        if (await _db.CategoryImages.Where(i => i.CategoryId == id).AnyAsync())
+        {
+            nextOrder = await _db.CategoryImages
+                                    .Where(i => i.CategoryId == id)
+                                    .MaxAsync(i => i.Order) + 1;
+        }
+
+        var categoryImage = new CategoryImage
+        {
+            CategoryId = category.Id,
+            ImageUrl = url,
+            Order = nextOrder
+        };
+
+        _db.CategoryImages.Add(categoryImage);
+        await _db.SaveChangesAsync();
+
+        return await ToCategoryDtos(_db.Categories
+                                        .Where(c => c.Id == id), lang)
+                                        .FirstAsync();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpDelete("{id}/images/{imageId}")]
+    public async Task<ActionResult<CategoryDto>> DeleteImageAsync(int id, int imageId, string lang = "ro")
+    {
+        var image = await _db.CategoryImages
+                                    .Where(i => i.Id == imageId
+                                        && i.CategoryId == id)
+                                    .FirstOrDefaultAsync();
+
+        if (image == null) return NotFound();
+
+        _db.CategoryImages.Remove(image);
+        await _db.SaveChangesAsync();
+
+        await _storage.DeleteAsync(image.ImageUrl);
+
+        return await ToCategoryDtos(_db.Categories
+                                        .Where(c => c.Id == id), lang)
+                                        .FirstAsync();
     }
 
     private static IQueryable<CategoryDto> ToCategoryDtos(IQueryable<Category> query, string lang)
@@ -154,7 +234,11 @@ public class CategoriesController : ControllerBase
                     .Where(t => t.Language == lang)
                     .Select(t => t.Name)
                     .FirstOrDefault()
-                    ?? ""
+                    ?? "",
+            Images = c.Images
+                    .OrderBy(i => i.Order)
+                    .Select(i => i.ImageUrl)
+                    .ToList()
         });
     }
 }
