@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,15 +23,43 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<List<ProductDto>> GetAllAsync(string lang = "ro", int? categoryId = null)
+    public async Task<PagedProductsDto> GetAllAsync(
+                                            string lang = "ro",
+                                            int? categoryId = null,
+                                            string? search = null,
+                                            [Range(1, int.MaxValue)] int page = 1)
     {
-        IQueryable<Product> query = _db.Products;
+        IQueryable<Product> query = _db.Products.OrderBy(p => p.Id);
+
         if (categoryId != null)
         {
             query = query.Where(p => p.CategoryId == categoryId);
         }
 
-        return await ToProductDtos(query, lang).ToListAsync();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(p => p.Translations.Any(t =>
+                t.Language == lang &&
+                EF.Functions.ILike(t.Title, $"%{search}%")));
+        }
+
+        var totalCount = await query.CountAsync();
+
+        int pageSize = 10;
+
+        query = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize);
+
+        var productsList = await ToProductDtos(query, lang).ToListAsync();
+
+        return new PagedProductsDto
+        {
+            Items = productsList,
+            TotalCount = totalCount,
+            Page = page,
+            PageSize = pageSize
+        };
     }
 
     [HttpGet("{id}")]
