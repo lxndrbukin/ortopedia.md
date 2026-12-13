@@ -1,6 +1,6 @@
 import { type JSX } from 'react';
-import type { Category } from '../types';
 import { PLACEHOLDER_GUIDES, PLACEHOLDER_PRODUCTS } from '../data/placeholder';
+import type { CategoryProps } from '../store';
 import Hero from '../components/Static/Hero';
 import SizeShop from '../components/Static/SizeShop';
 import WhyOrtopedia from '../components/Static/WhyOrtopedia';
@@ -11,7 +11,7 @@ import NewArrivals from '../components/Products/NewArrivals';
 import Guides from '../components/Guides/Guides';
 
 interface HomeProps {
-  categories: Category[];
+  categories: CategoryProps[];
 }
 
 export default function Home({ categories }: HomeProps): JSX.Element {

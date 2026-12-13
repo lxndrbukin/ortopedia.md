@@ -64,7 +64,8 @@
   },
   "categories": {
     "title": "Категории",
-    "imagePlaceholder": "Фото категории"
+    "imagePlaceholder": "Фото категории",
+    "loadError": "Не удалось загрузить категории."
   },
   "why": {
     "eyebrow": "Почему ORTOPEDIA",

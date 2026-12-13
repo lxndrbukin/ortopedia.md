@@ -60,7 +60,8 @@
   },
   "categories": {
     "title": "Categories",
-    "imagePlaceholder": "Category photo"
+    "imagePlaceholder": "Category photo",
+    "loadError": "Couldn't load categories."
   },
   "why": {
     "eyebrow": "Why ORTOPEDIA",
