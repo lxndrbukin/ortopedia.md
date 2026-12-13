@@ -95,12 +95,22 @@ public class ProductsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {
-        var product = await _db.Products.FindAsync(id);
+        var product = await _db.Products
+                                .Include(p => p.Images)
+                                .Where(p => p.Id == id)
+                                .FirstOrDefaultAsync();
 
         if (product == null) return NotFound();
 
+        var imageUrls = product.Images.Select(i => i.ImageUrl).ToList();
+
         _db.Products.Remove(product);
         await _db.SaveChangesAsync();
+
+        foreach (var url in imageUrls)
+        {
+            await _storage.DeleteAsync(url);
+        }
 
         return NoContent();
     }
