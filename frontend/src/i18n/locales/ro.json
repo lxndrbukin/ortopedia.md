@@ -62,7 +62,8 @@
   },
   "categories": {
     "title": "Categorii",
-    "imagePlaceholder": "Foto categorie"
+    "imagePlaceholder": "Foto categorie",
+    "loadError": "Nu am putut încărca categoriile."
   },
   "why": {
     "eyebrow": "De ce ORTOPEDIA",
