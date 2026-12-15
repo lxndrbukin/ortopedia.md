@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<ProductImage> ProductImages { get; set; }
     public DbSet<ProductTranslation> ProductTranslations { get; set; }
     public DbSet<Category> Categories { get; set; }
+    public DbSet<Brand> Brands { get; set; }
     public DbSet<CategoryImage> CategoryImages { get; set; }
     public DbSet<CategoryTranslation> CategoryTranslations { get; set; }
     public DbSet<User> Users { get; set; }
@@ -22,12 +23,22 @@ public class AppDbContext : DbContext
             .HasForeignKey(p => p.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<Product>()
+            .HasOne(p => p.Brand)
+            .WithMany(b => b.Products)
+            .HasForeignKey(p => p.BrandId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();
 
         modelBuilder.Entity<Category>()
             .HasIndex(c => c.Slug)
+            .IsUnique();
+
+        modelBuilder.Entity<Brand>()
+            .HasIndex(b => b.Name)
             .IsUnique();
     }
 }
