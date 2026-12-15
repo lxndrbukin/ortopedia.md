@@ -11,4 +11,5 @@ public class CreateProductDto
     public List<CreateProductTranslationDto> Translations { get; set; } = [];
     [RegularExpression("^(spring|summer|autumn|winter)$")]
     public string? Season { get; set; }
+    public int? BrandId { get; set; }
 }

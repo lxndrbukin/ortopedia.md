@@ -103,21 +103,7 @@ public class ProductsController : ControllerBase
         _db.Products.Add(product);
         await _db.SaveChangesAsync();
 
-        var result = new ProductDto
-        {
-            Id = product.Id,
-            Price = product.Price,
-            CategoryId = product.CategoryId,
-            Title = product.Translations
-                            .Where(t => t.Language == lang)
-                            .Select(t => t.Title)
-                            .FirstOrDefault() ?? "",
-            Description = product.Translations
-                            .Where(t => t.Language == lang)
-                            .Select(t => t.Description)
-                            .FirstOrDefault(),
-            Season = product.Season
-        };
+        var result = await ToProductDtos(_db.Products.Where(p => p.Id == product.Id), lang).FirstAsync();
 
         return Created($"/api/products/{product.Id}", result);
     }
@@ -259,6 +245,11 @@ public class ProductsController : ControllerBase
             Id = p.Id,
             Price = p.Price,
             CategoryId = p.CategoryId,
+            CategoryName = p.Category!.Translations
+                        .Where(t => t.Language == lang)
+                        .Select(t => t.Name)
+                        .FirstOrDefault()
+                        ?? "",
             Images = p.Images
                         .OrderBy(i => i.Order)
                         .Select(i => i.ImageUrl)
@@ -272,7 +263,9 @@ public class ProductsController : ControllerBase
                         .Where(t => t.Language == lang)
                         .Select(t => t.Description)
                         .FirstOrDefault(),
-            Season = p.Season
+            Season = p.Season,
+            BrandId = p.BrandId,
+            BrandName = p.Brand != null ? p.Brand.Name : null
         });
     }
 }
