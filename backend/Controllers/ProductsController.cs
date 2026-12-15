@@ -29,7 +29,7 @@ public class ProductsController : ControllerBase
                                             string? search = null,
                                             [Range(1, int.MaxValue)] int page = 1)
     {
-        IQueryable<Product> query = _db.Products.OrderBy(p => p.Id);
+        IQueryable<Product> query = _db.Products.OrderByDescending(p => p.Id);
 
         if (categoryId != null)
         {
@@ -85,7 +85,8 @@ public class ProductsController : ControllerBase
         var product = new Product
         {
             Price = dto.Price,
-            CategoryId = dto.CategoryId
+            CategoryId = dto.CategoryId,
+            Season = dto.Season
         };
 
         foreach (var t in dto.Translations)
@@ -102,7 +103,7 @@ public class ProductsController : ControllerBase
         _db.Products.Add(product);
         await _db.SaveChangesAsync();
 
-        var result = new ProductDto()
+        var result = new ProductDto
         {
             Id = product.Id,
             Price = product.Price,
@@ -114,7 +115,8 @@ public class ProductsController : ControllerBase
             Description = product.Translations
                             .Where(t => t.Language == lang)
                             .Select(t => t.Description)
-                            .FirstOrDefault()
+                            .FirstOrDefault(),
+            Season = product.Season
         };
 
         return Created($"/api/products/{product.Id}", result);
@@ -161,6 +163,7 @@ public class ProductsController : ControllerBase
         }
 
         product.Price = dto.Price;
+        product.Season = dto.Season;
         product.CategoryId = dto.CategoryId;
 
         product.Translations.Clear();
@@ -269,6 +272,7 @@ public class ProductsController : ControllerBase
                         .Where(t => t.Language == lang)
                         .Select(t => t.Description)
                         .FirstOrDefault(),
+            Season = p.Season
         });
     }
 }
