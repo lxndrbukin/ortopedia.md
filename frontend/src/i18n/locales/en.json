@@ -98,6 +98,12 @@
     "price": "{{price}} lei",
     "priceFrom": "from {{price}} lei"
   },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
+  },
   "brands": {
     "label": "Brands",
     "ortopedia": "Our own brand, with the Shock Point system and tested materials.",

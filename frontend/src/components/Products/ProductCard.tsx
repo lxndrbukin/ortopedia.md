@@ -16,13 +16,17 @@ export default function ProductCard({
   const last = product.sizes[product.sizes.length - 1];
 
   return (
-    <a href={`/produs/${product.id}`} className="card-link product-card">
+    <a href={`/product/${product.id}`} className="card-link product-card">
       <ImagePlaceholder
         className="product-card-image"
         iconSize={72}
         label={t("product.imagePlaceholder")}
       >
-        <span className="product-card-badge">{product.season}</span>
+        {product.season !== null && (
+          <span className="product-card-badge">
+            {t(`season.${product.season}`)}
+          </span>
+        )}
       </ImagePlaceholder>
       <span className="product-card-meta">{product.brandName}</span>
       <span className="product-card-name">{product.title}</span>

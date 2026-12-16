@@ -1,5 +1,6 @@
 export type Language = "en" | "ro" | "ru";
 export type Status = "idle" | "loading" | "succeeded" | "failed";
+export type Season = "winter" | "spring" | "summer" | "autumn";
 
 export type SystemState = {
   lang: Language;
@@ -31,7 +32,7 @@ export type ProductProps = {
   sizes: Array<ProductSize>;
   categoryId: number;
   categoryName: string;
-  season: string | null;
+  season: Season | null;
   brandId: number | null;
   brandName: string | null;
   images: Array<string>;

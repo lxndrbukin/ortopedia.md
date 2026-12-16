@@ -100,6 +100,12 @@
     "price": "{{price}} lei",
     "priceFrom": "de la {{price}} lei"
   },
+  "season": {
+    "spring": "Primăvară",
+    "summer": "Vară",
+    "autumn": "Toamnă",
+    "winter": "Iarnă"
+  },
   "brands": {
     "label": "Branduri",
     "ortopedia": "Brandul nostru, cu sistemul Shock Point și materiale testate.",
