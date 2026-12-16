@@ -82,11 +82,17 @@ public class ProductsController : ControllerBase
             return BadRequest("Category does not exist");
         }
 
+        if (dto.BrandId != null && !await _db.Brands.AnyAsync(b => b.Id == dto.BrandId))
+        {
+            return BadRequest("Brand does not exist");
+        }
+
         var product = new Product
         {
             Price = dto.Price,
             CategoryId = dto.CategoryId,
-            Season = dto.Season
+            Season = dto.Season,
+            BrandId = dto.BrandId
         };
 
         foreach (var t in dto.Translations)
@@ -148,9 +154,15 @@ public class ProductsController : ControllerBase
             return BadRequest("Category does not exist");
         }
 
+        if (dto.BrandId != null && !await _db.Brands.AnyAsync(b => b.Id == dto.BrandId))
+        {
+            return BadRequest("Brand does not exist");
+        }
+
         product.Price = dto.Price;
         product.Season = dto.Season;
         product.CategoryId = dto.CategoryId;
+        product.BrandId = dto.BrandId;
 
         product.Translations.Clear();
 
