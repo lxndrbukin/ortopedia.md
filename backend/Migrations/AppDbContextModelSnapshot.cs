@@ -145,9 +145,6 @@ namespace Ortopedia.Api.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("numeric");
-
                     b.Property<string>("Season")
                         .HasColumnType("text");
 
@@ -186,6 +183,36 @@ namespace Ortopedia.Api.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductImages");
+                });
+
+            modelBuilder.Entity("Ortopedia.Api.Models.ProductSize", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SizeFrom")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SizeTo")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductSizes");
                 });
 
             modelBuilder.Entity("Ortopedia.Api.Models.ProductTranslation", b =>
@@ -300,6 +327,15 @@ namespace Ortopedia.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Ortopedia.Api.Models.ProductSize", b =>
+                {
+                    b.HasOne("Ortopedia.Api.Models.Product", null)
+                        .WithMany("Sizes")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Ortopedia.Api.Models.ProductTranslation", b =>
                 {
                     b.HasOne("Ortopedia.Api.Models.Product", null)
@@ -326,6 +362,8 @@ namespace Ortopedia.Api.Migrations
             modelBuilder.Entity("Ortopedia.Api.Models.Product", b =>
                 {
                     b.Navigation("Images");
+
+                    b.Navigation("Sizes");
 
                     b.Navigation("Translations");
                 });
