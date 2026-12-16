@@ -6,20 +6,48 @@ export type SystemState = {
 };
 
 export type CatalogState = {
-  categories: Array<CategoryProps>,
+  categories: Array<CategoryProps>;
+  products: Array<ProductProps>;
   status: {
-    categories: Status,
-    products: Status
-  },
+    categories: Status;
+    products: Status;
+  };
   error: {
-    categories: string | null,
-    products: string | null
-  }
-}
+    categories: string | null;
+    products: string | null;
+  };
+};
 
 export type CategoryProps = {
   id: number;
   slug: string;
   name: string;
   images: Array<string>;
-}
+};
+
+export type ProductProps = {
+  id: number;
+  minPrice: number | null;
+  sizes: Array<ProductSize>;
+  categoryId: number;
+  categoryName: string;
+  season: string | null;
+  brandId: number | null;
+  brandName: string | null;
+  images: Array<string>;
+  title: string;
+  description: string | null;
+};
+
+export type PaginatedProducts = {
+  items: Array<ProductProps>;
+  totalCount: number;
+  page: number;
+  pageSize: number;
+};
+
+export type ProductSize = {
+  sizeFrom: number;
+  sizeTo: number;
+  price: number;
+};

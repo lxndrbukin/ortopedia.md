@@ -99,7 +99,8 @@
     "imagePlaceholder": "Фото товара",
     "code": "код {{code}}",
     "sizes": "Размеры {{sizes}}",
-    "price": "{{price}} лей"
+    "price": "{{price}} лей",
+    "priceFrom": "от {{price}} лей"
   },
   "brands": {
     "label": "Бренды",

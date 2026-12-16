@@ -95,7 +95,8 @@
     "imagePlaceholder": "Product photo",
     "code": "code {{code}}",
     "sizes": "Sizes {{sizes}}",
-    "price": "{{price}} lei"
+    "price": "{{price}} lei",
+    "priceFrom": "from {{price}} lei"
   },
   "brands": {
     "label": "Brands",

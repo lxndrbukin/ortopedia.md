@@ -97,7 +97,8 @@
     "imagePlaceholder": "Foto produs",
     "code": "cod {{code}}",
     "sizes": "Mărimi {{sizes}}",
-    "price": "{{price}} lei"
+    "price": "{{price}} lei",
+    "priceFrom": "de la {{price}} lei"
   },
   "brands": {
     "label": "Branduri",
