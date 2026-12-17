@@ -17,7 +17,7 @@ export default function Home(): JSX.Element {
   const lang = useAppSelector((state) => state.system.lang);
 
   useEffect(() => {
-    dispatch(getProducts(lang));
+    dispatch(getProducts({ lang }));
   }, [dispatch, lang]);
 
   return (

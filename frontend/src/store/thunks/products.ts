@@ -5,10 +5,10 @@ import type { PaginatedProducts } from "../slices/types";
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",
-  async (lang: string) => {
-    const res = await axios.get<PaginatedProducts>(
-      `${API_URL}/api/products?lang=${lang}`,
-    );
+  async ({ lang, categoryId }: { lang: string; categoryId?: number }) => {
+    const res = await axios.get<PaginatedProducts>(`${API_URL}/api/products`, {
+      params: { lang, categoryId },
+    });
     return res.data;
   },
 );
