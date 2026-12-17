@@ -104,6 +104,9 @@
     "autumn": "Autumn",
     "winter": "Winter"
   },
+  "catalog": {
+    "title": "Catalog"
+  },
   "brands": {
     "label": "Brands",
     "ortopedia": "Our own brand, with the Shock Point system and tested materials.",

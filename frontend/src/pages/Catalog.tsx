@@ -1,10 +1,13 @@
 import { type JSX, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { useAppDispatch, useAppSelector, getProducts } from "../store";
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 
 export default function Catalog(): JSX.Element {
+  const { t } = useTranslation();
+
   const [searchParams] = useSearchParams();
   const category = searchParams.get("category");
 
@@ -13,7 +16,9 @@ export default function Catalog(): JSX.Element {
   const products = useAppSelector((state) => state.catalog.products);
   const categories = useAppSelector((state) => state.catalog.categories);
 
-  const categoryId = categories.find((c) => c.slug === category)?.id;
+  const selected = categories.find((c) => c.slug === category);
+  const categoryId = selected?.id;
+  const categoryName = selected?.name;
 
   useEffect(() => {
     if (category && categoryId === undefined) return;
@@ -22,8 +27,7 @@ export default function Catalog(): JSX.Element {
 
   return (
     <>
-      <SectionHeader title="Catalog" />
-      <h2>{category}</h2>
+      <SectionHeader title={categoryName || t("catalog.title")} />
       <div className="products-grid">
         {products.map((product) => {
           return <ProductCard key={product.id} product={product} />;
