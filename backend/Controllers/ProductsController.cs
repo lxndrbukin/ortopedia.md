@@ -82,12 +82,34 @@ public class ProductsController : ControllerBase
             return BadRequest("Category does not exist");
         }
 
+        if (dto.BrandId != null && !await _db.Brands.AnyAsync(b => b.Id == dto.BrandId))
+        {
+            return BadRequest("Brand does not exist");
+        }
+
+        if (dto.Sizes.Any(s => s.SizeFrom > s.SizeTo))
+        {
+            return BadRequest("'From' size can't be larger than 'To'");
+        }
+
         var product = new Product
         {
-            Price = dto.Price,
             CategoryId = dto.CategoryId,
-            Season = dto.Season
+            Season = dto.Season,
+            BrandId = dto.BrandId
         };
+
+        foreach (var s in dto.Sizes)
+        {
+            var size = new ProductSize
+            {
+                SizeFrom = s.SizeFrom,
+                SizeTo = s.SizeTo,
+                Price = s.Price
+            };
+
+            product.Sizes.Add(size);
+        }
 
         foreach (var t in dto.Translations)
         {
@@ -138,6 +160,7 @@ public class ProductsController : ControllerBase
     {
         var product = await _db.Products
                         .Include(p => p.Translations)
+                        .Include(p => p.Sizes)
                         .Where(p => p.Id == id)
                         .FirstOrDefaultAsync();
 
@@ -148,11 +171,34 @@ public class ProductsController : ControllerBase
             return BadRequest("Category does not exist");
         }
 
-        product.Price = dto.Price;
+        if (dto.BrandId != null && !await _db.Brands.AnyAsync(b => b.Id == dto.BrandId))
+        {
+            return BadRequest("Brand does not exist");
+        }
+
+        if (dto.Sizes.Any(s => s.SizeFrom > s.SizeTo))
+        {
+            return BadRequest("'From' size can't be larger than 'To'");
+        }
+
         product.Season = dto.Season;
         product.CategoryId = dto.CategoryId;
+        product.BrandId = dto.BrandId;
 
+        product.Sizes.Clear();
         product.Translations.Clear();
+
+        foreach (var s in dto.Sizes)
+        {
+            var size = new ProductSize
+            {
+                SizeFrom = s.SizeFrom,
+                SizeTo = s.SizeTo,
+                Price = s.Price
+            };
+
+            product.Sizes.Add(size);
+        }
 
         foreach (var t in dto.Translations)
         {
@@ -243,8 +289,9 @@ public class ProductsController : ControllerBase
         return query.Select(p => new ProductDto
         {
             Id = p.Id,
-            Price = p.Price,
             CategoryId = p.CategoryId,
+            MinPrice = p.Sizes
+                        .Min(s => (decimal?)s.Price),
             CategoryName = p.Category!.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Name)
@@ -263,6 +310,15 @@ public class ProductsController : ControllerBase
                         .Where(t => t.Language == lang)
                         .Select(t => t.Description)
                         .FirstOrDefault(),
+            Sizes = p.Sizes
+                        .OrderBy(s => s.SizeFrom)
+                        .Select(s => new ProductSizeDto
+                        {
+                            SizeFrom = s.SizeFrom,
+                            SizeTo = s.SizeTo,
+                            Price = s.Price
+                        })
+                        .ToList(),
             Season = p.Season,
             BrandId = p.BrandId,
             BrandName = p.Brand != null ? p.Brand.Name : null

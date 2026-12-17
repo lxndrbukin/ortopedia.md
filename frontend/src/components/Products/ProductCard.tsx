@@ -1,35 +1,46 @@
-import { type JSX } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { Product } from '../../types';
-import ImagePlaceholder from '../Static/ImagePlaceholder';
+import { type JSX } from "react";
+import { useTranslation } from "react-i18next";
+import ImagePlaceholder from "../Static/ImagePlaceholder";
+import type { ProductProps } from "../../store";
 
 interface ProductCardProps {
-  product: Product;
+  product: ProductProps;
 }
 
-export default function ProductCard({ product }: ProductCardProps): JSX.Element {
+export default function ProductCard({
+  product,
+}: ProductCardProps): JSX.Element {
   const { t } = useTranslation();
 
+  const first = product.sizes[0];
+  const last = product.sizes[product.sizes.length - 1];
+
   return (
-    <a href={`/produs/${product.id}`} className='card-link product-card'>
+    <a href={`/product/${product.id}`} className="card-link product-card">
       <ImagePlaceholder
-        className='product-card-image'
+        className="product-card-image"
         iconSize={72}
-        label={t('product.imagePlaceholder')}
+        label={t("product.imagePlaceholder")}
       >
-        <span className='product-card-badge'>{product.season}</span>
+        {product.season !== null && (
+          <span className="product-card-badge">
+            {t(`season.${product.season}`)}
+          </span>
+        )}
       </ImagePlaceholder>
-      <span className='product-card-meta'>
-        {product.brand} · {t('product.code', { code: product.code })}
-      </span>
-      <span className='product-card-name'>{product.name}</span>
-      <span className='product-card-footer'>
-        <span className='product-card-sizes'>
-          {t('product.sizes', { sizes: product.sizes })}
-        </span>
-        <span className='product-card-price'>
-          {t('product.price', { price: product.price ?? '[PREȚ]' })}
-        </span>
+      <span className="product-card-meta">{product.brandName}</span>
+      <span className="product-card-name">{product.title}</span>
+      <span className="product-card-footer">
+        {product.sizes.length > 0 && (
+          <span className="product-card-sizes">
+            {t("product.sizes", { sizes: `${first.sizeFrom}-${last.sizeTo}` })}
+          </span>
+        )}
+        {product.minPrice !== null && (
+          <span className="product-card-price">
+            {t("product.priceFrom", { price: product.minPrice })}
+          </span>
+        )}
       </span>
     </a>
   );

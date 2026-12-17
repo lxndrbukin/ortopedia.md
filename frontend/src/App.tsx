@@ -1,9 +1,9 @@
 import { type JSX, useEffect } from "react";
+import { Outlet } from "react-router";
 import { useAppDispatch, useAppSelector } from "./store/hooks";
 import { getCategories } from "./store";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import Home from "./pages/Home";
 
 export default function App(): JSX.Element {
   const dispatch = useAppDispatch();
@@ -12,13 +12,13 @@ export default function App(): JSX.Element {
 
   useEffect(() => {
     dispatch(getCategories(lang));
-  }, [dispatch, lang])
+  }, [dispatch, lang]);
 
   return (
     <div className="app">
       <Header categories={categories} />
       <main>
-        <Home categories={categories} />
+        <Outlet />
       </main>
       <Footer categories={categories} />
     </div>

@@ -5,7 +5,7 @@ import catalog from "./slices/catalogSlice";
 export const store = configureStore({
   reducer: {
     system,
-    catalog
+    catalog,
   },
 });
 
@@ -17,5 +17,6 @@ export * from "./slices/systemSlice";
 export * from "./slices/catalogSlice";
 
 export * from "./thunks/categories";
+export * from "./thunks/products";
 
 export * from "./hooks";

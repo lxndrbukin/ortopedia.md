@@ -95,7 +95,14 @@
     "imagePlaceholder": "Product photo",
     "code": "code {{code}}",
     "sizes": "Sizes {{sizes}}",
-    "price": "{{price}} lei"
+    "price": "{{price}} lei",
+    "priceFrom": "from {{price}} lei"
+  },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
   },
   "brands": {
     "label": "Brands",

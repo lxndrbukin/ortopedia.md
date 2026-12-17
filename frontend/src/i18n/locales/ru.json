@@ -99,7 +99,14 @@
     "imagePlaceholder": "Фото товара",
     "code": "код {{code}}",
     "sizes": "Размеры {{sizes}}",
-    "price": "{{price}} лей"
+    "price": "{{price}} лей",
+    "priceFrom": "от {{price}} лей"
+  },
+  "season": {
+    "spring": "Весна",
+    "summer": "Лето",
+    "autumn": "Осень",
+    "winter": "Зима"
   },
   "brands": {
     "label": "Бренды",

@@ -5,7 +5,8 @@ namespace Ortopedia.Api.Dtos;
 public class ProductDto
 {
     public int Id { get; set; }
-    public decimal Price { get; set; }
+    public decimal? MinPrice { get; set; }
+    public List<ProductSizeDto> Sizes { get; set; } = [];
     public int CategoryId { get; set; }
     public string CategoryName { get; set; } = "";
     public List<string> Images { get; set; } = [];
