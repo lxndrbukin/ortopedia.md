@@ -1150,3 +1150,34 @@ ol {
     border-top: 1px solid var(--color-border-on-dark);
     font-size: 0.8125rem;
 }
+
+/* =========================================================
+   CATALOG
+   ========================================================= */
+.catalog {
+    padding: var(--space-4) 0;
+}
+
+.catalog .pagination {
+    padding: var(--space-4) 0;
+}
+
+.catalog .pagination button {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgb(201, 214, 218);
+    color: rgb(27, 43, 51);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.catalog .pagination button.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    cursor: auto;
+}
