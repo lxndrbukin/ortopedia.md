@@ -1,4 +1,5 @@
 import { type JSX } from "react";
+import { Link } from "react-router";
 import { useAppSelector, type CategoryProps } from "../../store";
 import { useTranslation } from "react-i18next";
 import SectionHeader from "../Static/SectionHeader";
@@ -29,9 +30,9 @@ export default function Categories({
                 </div>
               ))
             : categories.map((category) => (
-                <a
+                <Link
                   key={category.slug}
-                  href={`/catalog?categorie=${category.slug}`}
+                  to={`/catalog?category=${category.slug}`}
                   className="card-link category-card"
                 >
                   <ImagePlaceholder
@@ -40,7 +41,7 @@ export default function Categories({
                     label={t("categories.imagePlaceholder")}
                   />
                   <span className="category-card-name">{category.name}</span>
-                </a>
+                </Link>
               ))}
         </div>
       )}

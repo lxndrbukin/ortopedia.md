@@ -1,4 +1,5 @@
 import { type JSX } from "react";
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import ImagePlaceholder from "../Static/ImagePlaceholder";
 import type { ProductProps } from "../../store";
@@ -16,7 +17,7 @@ export default function ProductCard({
   const last = product.sizes[product.sizes.length - 1];
 
   return (
-    <a href={`/product/${product.id}`} className="card-link product-card">
+    <Link to={`/product/${product.id}`} className="card-link product-card">
       <ImagePlaceholder
         className="product-card-image"
         iconSize={72}
@@ -42,6 +43,6 @@ export default function ProductCard({
           </span>
         )}
       </span>
-    </a>
+    </Link>
   );
 }
