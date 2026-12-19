@@ -8,7 +8,7 @@ export type SystemState = {
 
 export type CatalogState = {
   categories: Array<CategoryProps>;
-  products: Array<ProductProps>;
+  products: PaginatedProducts;
   status: {
     categories: Status;
     products: Status;

@@ -26,10 +26,10 @@ export default function Home(): JSX.Element {
       <SizeShop />
       <Categories categories={categories} />
       <WhyOrtopedia />
-      <NewArrivals products={products} />
+      <NewArrivals products={products.items} />
       <Brands />
       <Guides guides={PLACEHOLDER_GUIDES} />
-      <Stores />
+      <Stores />\
     </>
   );
 }

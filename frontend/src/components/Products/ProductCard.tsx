@@ -18,17 +18,21 @@ export default function ProductCard({
 
   return (
     <Link to={`/product/${product.id}`} className="card-link product-card">
-      <ImagePlaceholder
-        className="product-card-image"
-        iconSize={72}
-        label={t("product.imagePlaceholder")}
-      >
+      <div className="product-card-image">
         {product.season !== null && (
           <span className="product-card-badge">
             {t(`season.${product.season}`)}
           </span>
         )}
-      </ImagePlaceholder>
+        {product.images.length > 0 ? (
+          <img alt={product.title} src={product.images[0]} />
+        ) : (
+          <ImagePlaceholder
+            iconSize={72}
+            label={t("product.imagePlaceholder")}
+          />
+        )}
+      </div>
       <span className="product-card-meta">{product.brandName}</span>
       <span className="product-card-name">{product.title}</span>
       <span className="product-card-footer">

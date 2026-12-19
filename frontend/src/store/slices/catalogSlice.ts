@@ -5,7 +5,12 @@ import { getProducts } from "../thunks/products";
 
 const initialState: CatalogState = {
   categories: [],
-  products: [],
+  products: {
+    totalCount: 0,
+    items: [],
+    page: 1,
+    pageSize: 0,
+  },
   status: {
     categories: "idle",
     products: "idle",
@@ -34,7 +39,7 @@ const catalogSlice = createSlice({
       state.error.categories = action.error.message ?? "Unknown error";
     });
     builder.addCase(getProducts.fulfilled, (state, action) => {
-      state.products = action.payload.items;
+      state.products = action.payload;
       state.status.products = "succeeded";
     });
     builder.addCase(getProducts.pending, (state) => {

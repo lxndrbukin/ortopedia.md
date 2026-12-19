@@ -1,13 +1,14 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { API_URL } from "../../api";
+import type { PaginatedProductsParams } from "./types";
 import type { PaginatedProducts } from "../slices/types";
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",
-  async ({ lang, categoryId }: { lang: string; categoryId?: number }) => {
+  async (params: PaginatedProductsParams) => {
     const res = await axios.get<PaginatedProducts>(`${API_URL}/api/products`, {
-      params: { lang, categoryId },
+      params,
     });
     return res.data;
   },
