@@ -35,11 +35,19 @@ export default function Categories({
                   to={`/catalog?category=${category.slug}`}
                   className="card-link category-card"
                 >
-                  <ImagePlaceholder
-                    className="category-card-image"
-                    iconSize={56}
-                    label={t("categories.imagePlaceholder")}
-                  />
+                  {category.images.length > 0 ? (
+                    <img
+                      className="category-card-image"
+                      alt={category.name}
+                      src={category.images[0]}
+                    />
+                  ) : (
+                    <ImagePlaceholder
+                      className="category-card-image"
+                      iconSize={56}
+                      label={t("categories.imagePlaceholder")}
+                    />
+                  )}
                   <span className="category-card-name">{category.name}</span>
                 </Link>
               ))}

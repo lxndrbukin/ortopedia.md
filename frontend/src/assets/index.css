@@ -674,44 +674,6 @@ ol {
 }
 
 /* =========================================================
-   CATEGORIES
-   ========================================================= */
-.categories {
-    padding-block: var(--space-14);
-}
-
-.categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 160px));
-    gap: var(--space-5);
-}
-
-.category-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.category-card-image {
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface-soft);
-}
-
-.category-card-name {
-    font-size: var(--text-md);
-    font-weight: var(--weight-bold);
-    color: var(--color-text);
-}
-
-.category-card-name-skeleton {
-    height: 1.2rem;
-    width: 60%;
-    background-color: var(--color-surface-soft);
-    border-radius: var(--radius-lg);
-}
-
-/* =========================================================
    WHY ORTOPEDIA
    ========================================================= */
 .why {
@@ -801,79 +763,6 @@ ol {
 .feature-card-text {
     font-size: 0.9375rem;
     color: var(--color-text-on-dark-muted);
-}
-
-/* =========================================================
-   NEW ARRIVALS / PRODUCT CARD
-   ========================================================= */
-.new-arrivals {
-    padding-top: var(--space-18);
-    padding-bottom: var(--space-10);
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: var(--space-6);
-}
-
-.product-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.product-card-image {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface-product);
-    color: var(--color-icon-muted);
-}
-
-.product-card-badge {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    padding: var(--space-1) 10px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-bg);
-    color: var(--color-primary);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
-}
-
-.product-card-meta {
-    font-size: 0.8125rem;
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-}
-
-.product-card-name {
-    margin-top: -6px;
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
-    color: var(--color-text);
-}
-
-.product-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.product-card-sizes {
-    font-size: var(--text-sm);
-    color: var(--color-text-subtle);
-}
-
-.product-card-price {
-    font-family: var(--font-display);
-    font-weight: var(--weight-extrabold);
-    font-size: var(--text-lg);
-    color: var(--color-heading);
 }
 
 /* =========================================================
@@ -1155,7 +1044,7 @@ ol {
    CATALOG
    ========================================================= */
 .catalog {
-    padding: var(--space-4) 0;
+    padding: var(--space-4) var(--space-6);
 }
 
 .catalog .pagination {
@@ -1180,4 +1069,123 @@ ol {
     background-color: var(--color-primary);
     color: #ffffff;
     cursor: auto;
+}
+
+.categories {
+    padding-block: var(--space-14);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 160px));
+    gap: var(--space-5);
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.category-card-image {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-soft);
+    object-fit: cover;
+    width: 100%;
+}
+
+.category-card-name {
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+}
+
+.category-card-name-skeleton {
+    height: 1.2rem;
+    width: 60%;
+    background-color: var(--color-surface-soft);
+    border-radius: var(--radius-lg);
+}
+
+.new-arrivals {
+    padding-top: var(--space-18);
+    padding-bottom: var(--space-10);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-6);
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.product-card-image {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-product);
+    color: var(--color-icon-muted);
+    overflow: hidden;
+}
+
+.product-card-image img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.product-card-image .image-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.product-card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: var(--space-1) 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+}
+
+.product-card-meta {
+    font-size: 0.8125rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.product-card-name {
+    margin-top: -6px;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+}
+
+.product-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-card-sizes {
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
+.product-card-price {
+    font-family: var(--font-display);
+    font-weight: var(--weight-extrabold);
+    font-size: var(--text-lg);
+    color: var(--color-heading);
 }
