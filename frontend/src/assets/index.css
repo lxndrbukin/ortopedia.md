@@ -1409,3 +1409,43 @@ ol {
     margin: 0;
     padding: var(--space-3) 0;
 }
+
+/* =========================================================
+   REUSABLE
+   ========================================================= */
+.skeleton {
+    background-color: var(--color-surface-tint);
+}
+
+/* ---------- Product page skeleton ---------- */
+.skeleton {
+    background-color: var(--color-surface-soft);
+    border-radius: var(--radius-lg);
+}
+
+.skeleton-badge {
+    width: 80px;
+    height: 1.6rem;
+    border-radius: 999px;
+}
+
+.skeleton-title {
+    width: 70%;
+    height: 2.5rem;
+}
+
+.skeleton-price {
+    width: 30%;
+    height: 2rem;
+}
+
+.skeleton-text {
+    width: 40%;
+    height: 1.2rem;
+}
+
+.skeleton-size {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+}

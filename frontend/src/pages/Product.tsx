@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
 import { getProduct, useAppDispatch, useAppSelector } from "../store";
 import ImagePlaceholder from "../components/Static/ImagePlaceholder";
+import ProductSkeleton from "../components/Products/ProductSkeleton";
 import ortiF from "../assets/orti-f.png";
 import ortiM from "../assets/orti-m.png";
 import { STORES } from "../data/site";
@@ -25,7 +26,7 @@ export default function Product(): JSX.Element {
     dispatch(getProduct({ id: Number(id), lang }));
   }, [dispatch, id, lang]);
 
-  if (!product) return <p>Loading...</p>;
+  if (!product) return <ProductSkeleton />;
 
   const first = product.sizes[0];
   const last = product.sizes[product.sizes.length - 1];
