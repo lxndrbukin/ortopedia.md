@@ -138,7 +138,11 @@
     "phoneLabel": "Телефон для всех магазинов",
     "imagePlaceholder": "Карта / фото магазина",
     "hours": "Ежедневно, {{hours}}",
-    "directions": "Как добраться"
+    "directions": "Как добраться",
+    "place": "Этаж {{floor}}, бутик {{unit}}",
+    "listTitle": "Наши магазины",
+    "open": "Открыто",
+    "closed": "Закрыто"
   },
   "footer": {
     "tagline": "Ортопедическая обувь для детей. ORTOPEDIA, Dr. Mymi, Perlina.",

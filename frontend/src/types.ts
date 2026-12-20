@@ -21,10 +21,13 @@ export interface Guide {
 
 export interface Store {
   name: string;
-  place: string;
+  floor: number;
+  unit: number;
   address: string;
   hours: string;
   mapUrl: string;
+  openHour: number;
+  closeHour: number;
 }
 
 export interface SocialLink {

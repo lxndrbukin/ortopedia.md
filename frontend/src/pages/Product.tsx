@@ -5,6 +5,9 @@ import { getProduct, useAppDispatch, useAppSelector } from "../store";
 import ImagePlaceholder from "../components/Static/ImagePlaceholder";
 import ortiF from "../assets/orti-f.png";
 import ortiM from "../assets/orti-m.png";
+import { STORES } from "../data/site";
+import type { Store } from "../types";
+import { getHour } from "../helpers";
 
 export default function Product(): JSX.Element {
   const { id } = useParams();
@@ -77,6 +80,28 @@ export default function Product(): JSX.Element {
     });
   };
 
+  const renderStores = (stores: Array<Store>) => {
+    const hour = getHour();
+
+    return stores.map((store) => {
+      const isOpen = hour >= store.openHour && hour < store.closeHour;
+      return (
+        <div key={store.name} className="product-page-info-store">
+          <div className="store-details">
+            <b>{store.name}</b>
+            <span>
+              {t("stores.place", { floor: store.floor, unit: store.unit })} ·{" "}
+              {store.hours}
+            </span>
+          </div>
+          <span className={isOpen ? "open" : "closed"}>
+            {isOpen ? t("stores.open") : t("stores.closed")}
+          </span>
+        </div>
+      );
+    });
+  };
+
   return (
     <div className="product-page">
       <div className="container">
@@ -89,17 +114,32 @@ export default function Product(): JSX.Element {
                 alt={product.title}
               />
             ) : (
-              <ImagePlaceholder className="product-card-image" label={t("product.imagePlaceholder")} />
+              <ImagePlaceholder
+                className="product-card-image"
+                label={t("product.imagePlaceholder")}
+              />
             )}
             <div className="product-card-image-list">
               {product.images.length > 0 ? (
                 renderImages(product.images)
               ) : (
                 <>
-                  <ImagePlaceholder className="product-card-image" label={t("product.imagePlaceholder")} />
-                  <ImagePlaceholder className="product-card-image" label={t("product.imagePlaceholder")} />
-                  <ImagePlaceholder className="product-card-image" label={t("product.imagePlaceholder")} />
-                  <ImagePlaceholder className="product-card-image" label={t("product.imagePlaceholder")} />
+                  <ImagePlaceholder
+                    className="product-card-image"
+                    label={t("product.imagePlaceholder")}
+                  />
+                  <ImagePlaceholder
+                    className="product-card-image"
+                    label={t("product.imagePlaceholder")}
+                  />
+                  <ImagePlaceholder
+                    className="product-card-image"
+                    label={t("product.imagePlaceholder")}
+                  />
+                  <ImagePlaceholder
+                    className="product-card-image"
+                    label={t("product.imagePlaceholder")}
+                  />
                 </>
               )}
             </div>
@@ -149,6 +189,12 @@ export default function Product(): JSX.Element {
                   Sapiente quasi!
                 </p>
               </div>
+            </div>
+            <div className="product-page-info-stores">
+              <span className="stores-list-header">
+                {t("stores.listTitle")}
+              </span>
+              <div className="stores-list">{renderStores(STORES)}</div>
             </div>
           </div>
         </section>

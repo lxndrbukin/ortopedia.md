@@ -37,7 +37,8 @@
     /* ---------- Status ---------- */
     --color-success: #1e6b3a;
     --color-success-bg: #e7f4ec;
-
+    --color-danger: #b3261e;
+    --color-danger-bg: #fbeaea;
     /* ---------- Typography ---------- */
     --font-display:
         "Nunito", system-ui, sans-serif; /* headings, logo, prices */
@@ -1312,6 +1313,50 @@ ol {
 
 .product-page-info-tip-orti img:nth-child(2) {
     margin-left: -5px;
+}
+
+.product-page-info-stores {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.product-page-info-stores .stores-list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.product-page-info-stores .stores-list-header {
+    font-weight: bold;
+}
+
+.product-page-info-store {
+    display: flex;
+    gap: var(--space-2);
+    font-size: 0.9rem;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-surface-tint);
+    padding: var(--space-3) var(--space-4);
+}
+
+.product-page-info-store .store-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    justify-content: space-between;
+}
+
+.product-page-info-store span.open,
+.product-page-info-store span.closed {
+    align-self: center;
+    font-weight: 900;
+}
+.product-page-info-store span.open {
+    color: var(--color-success);
+}
+
+.product-page-info-store span.closed {
+    color: var(--color-danger);
 }
 
 .product-page-info-tip-text h4,

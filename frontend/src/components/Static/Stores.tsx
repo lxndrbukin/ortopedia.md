@@ -29,7 +29,7 @@ export default function Stores(): JSX.Element {
               label={t('stores.imagePlaceholder')}
             />
             <h3 className='store-card-name'>{store.name}</h3>
-            <span className='store-card-detail'>{store.place}</span>
+            <span className='store-card-detail'>{t('stores.place', { floor: store.floor, unit: store.unit })}</span>
             <span className='store-card-detail'>{store.address}</span>
             <span className='store-card-hours'>
               {t('stores.hours', { hours: store.hours })}

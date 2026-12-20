@@ -136,7 +136,11 @@
     "phoneLabel": "Telefon pentru toate magazinele",
     "imagePlaceholder": "Hartă / foto magazin",
     "hours": "Zilnic, {{hours}}",
-    "directions": "Cum ajung"
+    "directions": "Cum ajung",
+    "place": "Etajul {{floor}}, butic {{unit}}",
+    "listTitle": "Magazinele noastre",
+    "open": "Deschis",
+    "closed": "Închis"
   },
   "footer": {
     "tagline": "Încălțăminte ortopedică pentru copii. ORTOPEDIA, Dr. Mymi, Perlina.",

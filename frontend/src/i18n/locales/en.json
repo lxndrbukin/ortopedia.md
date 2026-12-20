@@ -134,7 +134,11 @@
     "phoneLabel": "Phone for all stores",
     "imagePlaceholder": "Map / store photo",
     "hours": "Daily, {{hours}}",
-    "directions": "Get directions"
+    "directions": "Get directions",
+    "place": "Floor {{floor}}, unit {{unit}}",
+    "listTitle": "Our stores",
+    "open": "Open",
+    "closed": "Closed"
   },
   "footer": {
     "tagline": "Orthopedic footwear for children. ORTOPEDIA, Dr. Mymi, Perlina.",
