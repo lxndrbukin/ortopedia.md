@@ -95,10 +95,20 @@
   },
   "product": {
     "imagePlaceholder": "Foto produs",
-    "code": "cod {{code}}",
+    "loadError": "Nu am putut încărca acest produs.",
+    "backToCatalog": "Înapoi la catalog",
     "sizes": "Mărimi {{sizes}}",
     "price": "{{price}} lei",
-    "priceFrom": "de la {{price}} lei"
+    "priceFrom": "de la {{price}} lei",
+    "priceRange": "{{min}} - {{max}} lei",
+    "size": "Mărime: {{size}}",
+    "selectSize": "Alege mărimea",
+    "ortiRecommends": "Orti recomandă",
+    "description": "Descriere",
+    "characteristics": "Caracteristici",
+    "brand": "Brand",
+    "sizesLabel": "Mărimi",
+    "seasonLabel": "Sezon"
   },
   "season": {
     "spring": "Primăvară",
@@ -128,7 +138,11 @@
     "phoneLabel": "Telefon pentru toate magazinele",
     "imagePlaceholder": "Hartă / foto magazin",
     "hours": "Zilnic, {{hours}}",
-    "directions": "Cum ajung"
+    "directions": "Cum ajung",
+    "place": "Etajul {{floor}}, butic {{unit}}",
+    "listTitle": "Magazinele noastre",
+    "open": "Deschis",
+    "closed": "Închis"
   },
   "footer": {
     "tagline": "Încălțăminte ortopedică pentru copii. ORTOPEDIA, Dr. Mymi, Perlina.",

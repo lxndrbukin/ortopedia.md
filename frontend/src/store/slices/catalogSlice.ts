@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { CatalogState } from "./types";
 import { getCategories } from "../thunks/categories";
-import { getProducts } from "../thunks/products";
+import { getProducts, getProduct } from "../thunks/products";
 
 const initialState: CatalogState = {
   categories: [],
@@ -11,13 +11,16 @@ const initialState: CatalogState = {
     page: 1,
     pageSize: 0,
   },
+  product: null,
   status: {
     categories: "idle",
     products: "idle",
+    product: "idle",
   },
   error: {
     categories: null,
     products: null,
+    product: null,
   },
 };
 
@@ -49,6 +52,19 @@ const catalogSlice = createSlice({
     builder.addCase(getProducts.rejected, (state, action) => {
       state.status.products = "failed";
       state.error.products = action.error.message ?? "Unknown error";
+    });
+    builder.addCase(getProduct.fulfilled, (state, action) => {
+      state.product = action.payload;
+      state.status.product = "succeeded";
+    });
+    builder.addCase(getProduct.pending, (state) => {
+      state.status.product = "loading";
+      state.error.product = null;
+      state.product = null;
+    });
+    builder.addCase(getProduct.rejected, (state, action) => {
+      state.status.product = "failed";
+      state.error.product = action.error.message ?? "Unknown error";
     });
   },
 });

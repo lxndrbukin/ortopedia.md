@@ -93,10 +93,20 @@
   },
   "product": {
     "imagePlaceholder": "Product photo",
-    "code": "code {{code}}",
+    "loadError": "Couldn't load this product.",
+    "backToCatalog": "Back to catalog",
     "sizes": "Sizes {{sizes}}",
     "price": "{{price}} lei",
-    "priceFrom": "from {{price}} lei"
+    "priceFrom": "from {{price}} lei",
+    "priceRange": "{{min}} - {{max}} lei",
+    "size": "Size: {{size}}",
+    "selectSize": "Select a size",
+    "ortiRecommends": "Orti recommends",
+    "description": "Description",
+    "characteristics": "Characteristics",
+    "brand": "Brand",
+    "sizesLabel": "Sizes",
+    "seasonLabel": "Season"
   },
   "season": {
     "spring": "Spring",
@@ -126,7 +136,11 @@
     "phoneLabel": "Phone for all stores",
     "imagePlaceholder": "Map / store photo",
     "hours": "Daily, {{hours}}",
-    "directions": "Get directions"
+    "directions": "Get directions",
+    "place": "Floor {{floor}}, unit {{unit}}",
+    "listTitle": "Our stores",
+    "open": "Open",
+    "closed": "Closed"
   },
   "footer": {
     "tagline": "Orthopedic footwear for children. ORTOPEDIA, Dr. Mymi, Perlina.",

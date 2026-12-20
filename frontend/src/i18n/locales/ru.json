@@ -97,10 +97,20 @@
   },
   "product": {
     "imagePlaceholder": "Фото товара",
-    "code": "код {{code}}",
+    "loadError": "Не удалось загрузить этот товар.",
+    "backToCatalog": "Вернуться в каталог",
     "sizes": "Размеры {{sizes}}",
     "price": "{{price}} лей",
-    "priceFrom": "от {{price}} лей"
+    "priceFrom": "от {{price}} лей",
+    "priceRange": "{{min}} - {{max}} лей",
+    "size": "Размер: {{size}}",
+    "selectSize": "Выберите размер",
+    "ortiRecommends": "Орти рекомендует",
+    "description": "Описание",
+    "characteristics": "Характеристики",
+    "brand": "Бренд",
+    "sizesLabel": "Размеры",
+    "seasonLabel": "Сезон"
   },
   "season": {
     "spring": "Весна",
@@ -130,7 +140,11 @@
     "phoneLabel": "Телефон для всех магазинов",
     "imagePlaceholder": "Карта / фото магазина",
     "hours": "Ежедневно, {{hours}}",
-    "directions": "Как добраться"
+    "directions": "Как добраться",
+    "place": "Этаж {{floor}}, бутик {{unit}}",
+    "listTitle": "Наши магазины",
+    "open": "Открыто",
+    "closed": "Закрыто"
   },
   "footer": {
     "tagline": "Ортопедическая обувь для детей. ORTOPEDIA, Dr. Mymi, Perlina.",

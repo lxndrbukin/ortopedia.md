@@ -9,13 +9,16 @@ export type SystemState = {
 export type CatalogState = {
   categories: Array<CategoryProps>;
   products: PaginatedProducts;
+  product: ProductProps | null;
   status: {
     categories: Status;
     products: Status;
+    product: Status;
   };
   error: {
     categories: string | null;
     products: string | null;
+    product: string | null;
   };
 };
 

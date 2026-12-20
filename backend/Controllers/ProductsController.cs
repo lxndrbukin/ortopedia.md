@@ -26,6 +26,9 @@ public class ProductsController : ControllerBase
     public async Task<PagedProductsDto> GetAllAsync(
                                             string lang = "ro",
                                             int? categoryId = null,
+                                            int? brandId = null,
+                                            [Range(1, 50)] int pageSize = 10,
+                                            int? excludeId = null,
                                             string? search = null,
                                             [Range(1, int.MaxValue)] int page = 1)
     {
@@ -36,6 +39,16 @@ public class ProductsController : ControllerBase
             query = query.Where(p => p.CategoryId == categoryId);
         }
 
+        if (brandId != null)
+        {
+            query = query.Where(p => p.BrandId == brandId);
+        }
+
+        if (excludeId != null)
+        {
+            query = query.Where(p => p.Id != excludeId);
+        }
+
         if (!string.IsNullOrWhiteSpace(search))
         {
             query = query.Where(p => p.Translations.Any(t =>
@@ -44,8 +57,6 @@ public class ProductsController : ControllerBase
         }
 
         var totalCount = await query.CountAsync();
-
-        int pageSize = 10;
 
         query = query
                 .Skip((page - 1) * pageSize)
