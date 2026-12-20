@@ -95,6 +95,8 @@
   },
   "product": {
     "imagePlaceholder": "Foto produs",
+    "loadError": "Nu am putut încărca acest produs.",
+    "backToCatalog": "Înapoi la catalog",
     "sizes": "Mărimi {{sizes}}",
     "price": "{{price}} lei",
     "priceFrom": "de la {{price}} lei",

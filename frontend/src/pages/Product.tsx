@@ -1,6 +1,6 @@
 import { type JSX, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { getProduct, useAppDispatch, useAppSelector } from "../store";
 import ImagePlaceholder from "../components/Static/ImagePlaceholder";
 import ProductSkeleton from "../components/Products/ProductSkeleton";
@@ -21,10 +21,20 @@ export default function Product(): JSX.Element {
   const dispatch = useAppDispatch();
   const product = useAppSelector((state) => state.catalog.product);
   const lang = useAppSelector((state) => state.system.lang);
+  const status = useAppSelector((state) => state.catalog.status.product);
 
   useEffect(() => {
     dispatch(getProduct({ id: Number(id), lang }));
   }, [dispatch, id, lang]);
+
+  if (status === "failed") {
+    return (
+      <div className="container product-page-error">
+        <p>{t("product.loadError")}</p>
+        <Link to="/catalog">{t("product.backToCatalog")}</Link>
+      </div>
+    );
+  }
 
   if (!product) return <ProductSkeleton />;
 

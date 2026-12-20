@@ -1449,3 +1449,8 @@ ol {
     height: 55px;
     border-radius: 12px;
 }
+
+.product-page-error {
+    padding: var(--space-12) 0;
+    text-align: center;
+}

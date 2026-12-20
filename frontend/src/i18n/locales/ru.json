@@ -97,6 +97,8 @@
   },
   "product": {
     "imagePlaceholder": "Фото товара",
+    "loadError": "Не удалось загрузить этот товар.",
+    "backToCatalog": "Вернуться в каталог",
     "sizes": "Размеры {{sizes}}",
     "price": "{{price}} лей",
     "priceFrom": "от {{price}} лей",
