@@ -97,10 +97,18 @@
   },
   "product": {
     "imagePlaceholder": "Фото товара",
-    "code": "код {{code}}",
     "sizes": "Размеры {{sizes}}",
     "price": "{{price}} лей",
-    "priceFrom": "от {{price}} лей"
+    "priceFrom": "от {{price}} лей",
+    "priceRange": "{{min}} - {{max}} лей",
+    "size": "Размер: {{size}}",
+    "selectSize": "Выберите размер",
+    "ortiRecommends": "Орти рекомендует",
+    "description": "Описание",
+    "characteristics": "Характеристики",
+    "brand": "Бренд",
+    "sizesLabel": "Размеры",
+    "seasonLabel": "Сезон"
   },
   "season": {
     "spring": "Весна",

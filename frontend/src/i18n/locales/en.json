@@ -93,10 +93,18 @@
   },
   "product": {
     "imagePlaceholder": "Product photo",
-    "code": "code {{code}}",
     "sizes": "Sizes {{sizes}}",
     "price": "{{price}} lei",
-    "priceFrom": "from {{price}} lei"
+    "priceFrom": "from {{price}} lei",
+    "priceRange": "{{min}} - {{max}} lei",
+    "size": "Size: {{size}}",
+    "selectSize": "Select a size",
+    "ortiRecommends": "Orti recommends",
+    "description": "Description",
+    "characteristics": "Characteristics",
+    "brand": "Brand",
+    "sizesLabel": "Sizes",
+    "seasonLabel": "Season"
   },
   "season": {
     "spring": "Spring",

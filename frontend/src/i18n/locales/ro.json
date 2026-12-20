@@ -95,10 +95,18 @@
   },
   "product": {
     "imagePlaceholder": "Foto produs",
-    "code": "cod {{code}}",
     "sizes": "Mărimi {{sizes}}",
     "price": "{{price}} lei",
-    "priceFrom": "de la {{price}} lei"
+    "priceFrom": "de la {{price}} lei",
+    "priceRange": "{{min}} - {{max}} lei",
+    "size": "Mărime: {{size}}",
+    "selectSize": "Alege mărimea",
+    "ortiRecommends": "Orti recomandă",
+    "description": "Descriere",
+    "characteristics": "Caracteristici",
+    "brand": "Brand",
+    "sizesLabel": "Mărimi",
+    "seasonLabel": "Sezon"
   },
   "season": {
     "spring": "Primăvară",
