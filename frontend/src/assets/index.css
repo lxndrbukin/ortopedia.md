@@ -1410,6 +1410,14 @@ ol {
     padding: var(--space-3) 0;
 }
 
+.product-page-other-products {
+    padding: var(--space-12) var(--space-6);
+}
+
+.product-page-other-products > h2 {
+    margin-top: 0;
+}
+
 /* =========================================================
    REUSABLE
    ========================================================= */

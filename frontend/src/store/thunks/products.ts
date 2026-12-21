@@ -14,6 +14,16 @@ export const getProducts = createAsyncThunk(
   },
 );
 
+export const getRelatedProducts = createAsyncThunk(
+  "products/getRelatedProducts",
+  async (params: PaginatedProductsParams) => {
+    const res = await axios.get<PaginatedProducts>(`${API_URL}/api/products`, {
+      params,
+    });
+    return res.data;
+  },
+);
+
 export const getProduct = createAsyncThunk(
   "products/getProduct",
   async ({ id, lang }: { id: number; lang: string }) => {

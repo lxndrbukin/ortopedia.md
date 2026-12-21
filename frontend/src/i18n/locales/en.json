@@ -95,6 +95,7 @@
     "imagePlaceholder": "Product photo",
     "loadError": "Couldn't load this product.",
     "backToCatalog": "Back to catalog",
+    "relatedTitle": "Other products from {{brand}}",
     "sizes": "Sizes {{sizes}}",
     "price": "{{price}} lei",
     "priceFrom": "from {{price}} lei",
