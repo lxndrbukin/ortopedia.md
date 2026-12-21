@@ -10,10 +10,14 @@ export default function Catalog(): JSX.Element {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("category");
+  const query = searchParams.get("q") || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
   const products = useAppSelector((state) => state.catalog.products);
+  const productsStatus = useAppSelector(
+    (state) => state.catalog.status.products,
+  );
   const categories = useAppSelector((state) => state.catalog.categories);
 
   const selected = categories.find((c) => c.slug === category);
@@ -30,8 +34,8 @@ export default function Catalog(): JSX.Element {
 
   useEffect(() => {
     if (category && categoryId === undefined) return;
-    dispatch(getProducts({ lang, categoryId, page }));
-  }, [dispatch, lang, categoryId, category, page]);
+    dispatch(getProducts({ lang, categoryId, page, search: query }));
+  }, [dispatch, lang, categoryId, category, page, query]);
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
@@ -41,12 +45,22 @@ export default function Catalog(): JSX.Element {
 
   return (
     <div className="container catalog">
-      <SectionHeader title={categoryName || t("catalog.title")} />
-      <div className="products-grid">
-        {products.items.map((product) => {
-          return <ProductCard key={product.id} product={product} />;
-        })}
-      </div>
+      <SectionHeader
+        title={
+          query
+            ? t("catalog.searchResults", { query })
+            : categoryName || t("catalog.title")
+        }
+      />
+      {productsStatus === "succeeded" && products.items.length === 0 ? (
+        <p>{t("catalog.noResults")}</p>
+      ) : (
+        <div className="products-grid">
+          {products.items.map((product) => {
+            return <ProductCard key={product.id} product={product} />;
+          })}
+        </div>
+      )}
       {totalPages > 1 && (
         <div className="pagination">
           {start < page && (

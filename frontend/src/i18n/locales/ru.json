@@ -18,7 +18,7 @@
     },
     "search": {
       "label": "Поиск",
-      "placeholder": "Поиск по модели или коду",
+      "placeholder": "Поиск по названию товара",
       "submit": "Найти"
     },
     "categoriesLabel": "Категории"
@@ -120,7 +120,9 @@
     "winter": "Зима"
   },
   "catalog": {
-    "title": "Каталог"
+    "title": "Каталог",
+    "searchResults": "Результаты по запросу «{{query}}»",
+    "noResults": "Товары не найдены."
   },
   "brands": {
     "label": "Бренды",

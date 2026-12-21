@@ -17,7 +17,7 @@
     },
     "search": {
       "label": "Caută",
-      "placeholder": "Caută după model sau cod",
+      "placeholder": "Caută după denumirea produsului",
       "submit": "Caută"
     },
     "categoriesLabel": "Categorii"
@@ -118,7 +118,9 @@
     "winter": "Iarnă"
   },
   "catalog": {
-    "title": "Catalog"
+    "title": "Catalog",
+    "searchResults": "Rezultate pentru „{{query}}”",
+    "noResults": "Nu am găsit niciun produs."
   },
   "brands": {
     "label": "Branduri",
