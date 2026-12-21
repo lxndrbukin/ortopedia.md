@@ -8,6 +8,7 @@ public class ProductDto
     public decimal? MinPrice { get; set; }
     public List<ProductSizeDto> Sizes { get; set; } = [];
     public int CategoryId { get; set; }
+    public string? Gender { get; set; }
     public string CategoryName { get; set; } = "";
     public List<string> Images { get; set; } = [];
     public string Title { get; set; } = "";
