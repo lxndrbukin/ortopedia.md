@@ -27,6 +27,9 @@ public class ProductsController : ControllerBase
                                             string lang = "ro",
                                             int? categoryId = null,
                                             int? brandId = null,
+                                            int? size = null,
+                                            [RegularExpression("^(spring|summer|autumn|winter)$")]
+                                            string? season = null,
                                             [Range(1, 50)] int pageSize = 10,
                                             int? excludeId = null,
                                             string? search = null,
@@ -42,6 +45,17 @@ public class ProductsController : ControllerBase
         if (brandId != null)
         {
             query = query.Where(p => p.BrandId == brandId);
+        }
+
+        if (size != null)
+        {
+            query = query.Where(p => p.Sizes
+                        .Any(s => s.SizeFrom <= size && size <= s.SizeTo));
+        }
+
+        if (season != null)
+        {
+            query = query.Where(p => p.Season == season);
         }
 
         if (excludeId != null)
