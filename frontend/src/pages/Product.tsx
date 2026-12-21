@@ -17,7 +17,7 @@ import type { Store } from "../types";
 import { getHour } from "../helpers";
 import ProductCard from "../components/Products/ProductCard";
 
-export default function Product(): JSX.Element {
+function ProductDetails(): JSX.Element {
   const { id } = useParams();
   const { t } = useTranslation();
 
@@ -283,4 +283,9 @@ export default function Product(): JSX.Element {
       )}
     </div>
   );
+}
+
+export default function Product(): JSX.Element {
+  const { id } = useParams();
+  return <ProductDetails key={id} />;
 }
