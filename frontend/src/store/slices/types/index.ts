@@ -9,15 +9,18 @@ export type SystemState = {
 export type CatalogState = {
   categories: Array<CategoryProps>;
   products: PaginatedProducts;
+  relatedProducts: Array<ProductProps>;
   product: ProductProps | null;
   status: {
     categories: Status;
     products: Status;
+    relatedProducts: Status;
     product: Status;
   };
   error: {
     categories: string | null;
     products: string | null;
+    relatedProducts: string | null;
     product: string | null;
   };
 };

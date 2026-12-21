@@ -1,7 +1,13 @@
 import { type JSX, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
-import { getProduct, useAppDispatch, useAppSelector } from "../store";
+import {
+  getProduct,
+  getRelatedProducts,
+  useAppDispatch,
+  useAppSelector,
+  type ProductProps,
+} from "../store";
 import ImagePlaceholder from "../components/Static/ImagePlaceholder";
 import ProductSkeleton from "../components/Products/ProductSkeleton";
 import ortiF from "../assets/orti-f.png";
@@ -9,8 +15,9 @@ import ortiM from "../assets/orti-m.png";
 import { STORES } from "../data/site";
 import type { Store } from "../types";
 import { getHour } from "../helpers";
+import ProductCard from "../components/Products/ProductCard";
 
-export default function Product(): JSX.Element {
+function ProductDetails(): JSX.Element {
   const { id } = useParams();
   const { t } = useTranslation();
 
@@ -20,12 +27,30 @@ export default function Product(): JSX.Element {
 
   const dispatch = useAppDispatch();
   const product = useAppSelector((state) => state.catalog.product);
+  const relatedProducts = useAppSelector(
+    (state) => state.catalog.relatedProducts,
+  );
   const lang = useAppSelector((state) => state.system.lang);
   const status = useAppSelector((state) => state.catalog.status.product);
+
+  const brandId = product?.brandId;
+  const productId = product?.id;
 
   useEffect(() => {
     dispatch(getProduct({ id: Number(id), lang }));
   }, [dispatch, id, lang]);
+
+  useEffect(() => {
+    if (!brandId || !productId) return;
+    dispatch(
+      getRelatedProducts({
+        lang,
+        pageSize: 4,
+        brandId,
+        excludeId: productId,
+      }),
+    );
+  }, [dispatch, lang, brandId, productId]);
 
   if (status === "failed") {
     return (
@@ -113,6 +138,21 @@ export default function Product(): JSX.Element {
     });
   };
 
+  const renderRelatedProducts = (products: Array<ProductProps>) => {
+    return products.map((product) => {
+      return <ProductCard key={product.id} product={product} />;
+    });
+  };
+
+  let priceLabel;
+  if (price) {
+    priceLabel = t("product.price", { price });
+  } else if (minPrice === maxPrice) {
+    priceLabel = t("product.price", { price: minPrice });
+  } else {
+    priceLabel = t("product.priceRange", { min: minPrice, max: maxPrice });
+  }
+
   return (
     <div className="product-page">
       <div className="container">
@@ -170,11 +210,7 @@ export default function Product(): JSX.Element {
             </div>
             <h1 className="product-page-info-title">{product.title}</h1>
             {product.sizes.length > 0 && (
-              <h2 className="product-page-info-price">
-                {price
-                  ? t("product.price", { price })
-                  : t("product.priceRange", { min: minPrice, max: maxPrice })}
-              </h2>
+              <h2 className="product-page-info-price">{priceLabel}</h2>
             )}
             {product.sizes.length > 0 && (
               <div className="product-page-info-sizes">
@@ -237,6 +273,19 @@ export default function Product(): JSX.Element {
           </div>
         </div>
       </section>
+      {relatedProducts.length > 0 && (
+        <section className="container product-page-other-products">
+          <h2>{t("product.relatedTitle", { brand: product.brandName })}</h2>
+          <div className="product-page-related-list products-grid">
+            {renderRelatedProducts(relatedProducts)}
+          </div>
+        </section>
+      )}
     </div>
   );
+}
+
+export default function Product(): JSX.Element {
+  const { id } = useParams();
+  return <ProductDetails key={id} />;
 }

@@ -17,7 +17,7 @@ export default function ProductCard({
   const last = product.sizes[product.sizes.length - 1];
 
   return (
-    <Link to={`/product/${product.id}`} className="card-link product-card">
+    <Link to={`/products/${product.id}`} className="card-link product-card">
       <div className="product-card-image">
         {product.season !== null && (
           <span className="product-card-badge">
