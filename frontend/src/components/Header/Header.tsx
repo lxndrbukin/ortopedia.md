@@ -22,7 +22,7 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
   const storeNames = STORES.map((store) => store.name).join(", ");
 
   const [searchParams] = useSearchParams();
-  const query = searchParams.get("q");
+  const query = searchParams.get("q") || undefined;
 
   return (
     <>
@@ -70,7 +70,7 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
               type="search"
               className="search-input"
               placeholder={t("header.search.placeholder")}
-              defaultValue={searchParams.get("q") ?? ""}
+              defaultValue={query ?? ""}
               required
             />
             <button
