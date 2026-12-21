@@ -57,7 +57,7 @@ public class ProductsController : ControllerBase
 
         if (gender != null)
         {
-            query = query.Where(p => p.Gender == gender);
+            query = query.Where(p => p.Gender == gender || p.Gender == null);
         }
 
         if (season != null)
