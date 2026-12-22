@@ -26,7 +26,7 @@ public class ProductsController : ControllerBase
     public async Task<PagedProductsDto> GetAllAsync(
                                             string lang = "ro",
                                             int? categoryId = null,
-                                            int? brandId = null,
+                                            [FromQuery] List<int?>? brandId = null,
                                             int? size = null,
                                             [RegularExpression("^(spring|summer|autumn|winter)$")]
                                             string? season = null,
@@ -46,7 +46,7 @@ public class ProductsController : ControllerBase
 
         if (brandId != null)
         {
-            query = query.Where(p => p.BrandId == brandId);
+            query = query.Where(p => brandId.Contains(p.BrandId));
         }
 
         if (size != null)
