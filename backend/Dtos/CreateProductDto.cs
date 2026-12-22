@@ -7,7 +7,7 @@ public class CreateProductDto
     public int CategoryId { get; set; }
     [MinLength(1)]
     public List<CreateProductTranslationDto> Translations { get; set; } = [];
-    [RegularExpression("^(spring|summer|autumn|winter)$")]
+    [RegularExpression("^(summer|autumn-spring|winter)$")]
     public string? Season { get; set; }
     [RegularExpression("^(F|M)$")]
     public string? Gender { get; set; }

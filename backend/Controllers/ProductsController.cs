@@ -28,7 +28,7 @@ public class ProductsController : ControllerBase
                                             int? categoryId = null,
                                             [FromQuery] List<int?>? brandId = null,
                                             int? size = null,
-                                            [RegularExpression("^(spring|summer|autumn|winter)$")]
+                                            [RegularExpression("^(summer|autumn-spring|winter)$")]
                                             string? season = null,
                                             [RegularExpression("^(F|M)$")]
                                             string? gender = null,
