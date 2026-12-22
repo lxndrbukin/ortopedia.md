@@ -114,10 +114,9 @@
     "seasonLabel": "Сезон"
   },
   "season": {
-    "spring": "Весна",
+    "winter": "Зима",
     "summer": "Лето",
-    "autumn": "Осень",
-    "winter": "Зима"
+    "autumn-spring": "Осень–Весна"
   },
   "catalog": {
     "title": "Каталог",

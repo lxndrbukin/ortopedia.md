@@ -110,10 +110,9 @@
     "seasonLabel": "Season"
   },
   "season": {
-    "spring": "Spring",
+    "winter": "Winter",
     "summer": "Summer",
-    "autumn": "Autumn",
-    "winter": "Winter"
+    "autumn-spring": "Autumn–Spring"
   },
   "catalog": {
     "title": "Catalog",

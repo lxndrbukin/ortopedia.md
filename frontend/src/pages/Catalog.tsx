@@ -1,7 +1,12 @@
 import { type JSX, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams, Link } from "react-router";
-import { useAppDispatch, useAppSelector, getProducts } from "../store";
+import {
+  useAppDispatch,
+  useAppSelector,
+  getProducts,
+  type Season,
+} from "../store";
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 import CatalogFilter from "../components/Catalog/CatalogFilter";
@@ -14,6 +19,8 @@ export default function Catalog(): JSX.Element {
   const query = searchParams.get("q") || undefined;
   const brandIds = searchParams.getAll("brandId");
   const brandKey = brandIds.join(",");
+  const seasons = searchParams.getAll("season");
+  const seasonKey = seasons.join(",");
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -37,6 +44,7 @@ export default function Catalog(): JSX.Element {
 
   useEffect(() => {
     const brandId = brandKey ? brandKey.split(",").map(Number) : [];
+    const season = seasonKey ? (seasonKey.split(",") as Array<Season>) : [];
     if (category && categoryId === undefined) return;
     dispatch(
       getProducts({
@@ -45,9 +53,10 @@ export default function Catalog(): JSX.Element {
         page,
         search: query,
         brandId,
+        season,
       }),
     );
-  }, [dispatch, lang, categoryId, category, page, query, brandKey]);
+  }, [dispatch, lang, categoryId, category, page, query, brandKey, seasonKey]);
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);

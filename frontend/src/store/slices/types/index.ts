@@ -1,6 +1,6 @@
 export type Language = "en" | "ro" | "ru";
 export type Status = "idle" | "loading" | "succeeded" | "failed";
-export type Season = "winter" | "spring" | "summer" | "autumn";
+export type Season = "winter" | "autumn-spring" | "summer";
 
 export type SystemState = {
   lang: Language;

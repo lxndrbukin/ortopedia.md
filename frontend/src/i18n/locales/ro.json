@@ -112,10 +112,9 @@
     "seasonLabel": "Sezon"
   },
   "season": {
-    "spring": "Primăvară",
+    "winter": "Iarnă",
     "summer": "Vară",
-    "autumn": "Toamnă",
-    "winter": "Iarnă"
+    "autumn-spring": "Toamnă–Primăvară"
   },
   "catalog": {
     "title": "Catalog",
