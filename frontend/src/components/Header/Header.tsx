@@ -1,5 +1,5 @@
 import { type JSX } from "react";
-import { Link } from "react-router";
+import { Link, Form, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { Category } from "../../types";
 import { CONTACT, STORES } from "../../data/site";
@@ -20,6 +20,9 @@ interface HeaderProps {
 export default function Header({ categories }: HeaderProps): JSX.Element {
   const { t } = useTranslation();
   const storeNames = STORES.map((store) => store.name).join(", ");
+
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get("q") || undefined;
 
   return (
     <>
@@ -57,7 +60,7 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
             ))}
           </nav>
 
-          <form className="search" role="search" action="/catalog" method="get">
+          <Form className="search" role="search" action="/catalog" method="get">
             <label htmlFor="search-query" className="sr-only">
               {t("header.search.label")}
             </label>
@@ -67,6 +70,8 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
               type="search"
               className="search-input"
               placeholder={t("header.search.placeholder")}
+              defaultValue={query ?? ""}
+              required
             />
             <button
               type="submit"
@@ -78,7 +83,7 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
                 aria-hidden="true"
               ></i>
             </button>
-          </form>
+          </Form>
         </div>
 
         <nav

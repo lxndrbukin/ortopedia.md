@@ -16,7 +16,7 @@
     },
     "search": {
       "label": "Search",
-      "placeholder": "Search by model or code",
+      "placeholder": "Search by product name",
       "submit": "Search"
     },
     "categoriesLabel": "Categories"
@@ -116,7 +116,9 @@
     "winter": "Winter"
   },
   "catalog": {
-    "title": "Catalog"
+    "title": "Catalog",
+    "searchResults": "Results for “{{query}}”",
+    "noResults": "No products found."
   },
   "brands": {
     "label": "Brands",

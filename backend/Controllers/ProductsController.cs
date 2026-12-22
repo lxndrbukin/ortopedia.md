@@ -26,7 +26,12 @@ public class ProductsController : ControllerBase
     public async Task<PagedProductsDto> GetAllAsync(
                                             string lang = "ro",
                                             int? categoryId = null,
-                                            int? brandId = null,
+                                            [FromQuery] List<int?>? brandId = null,
+                                            int? size = null,
+                                            [RegularExpression("^(spring|summer|autumn|winter)$")]
+                                            string? season = null,
+                                            [RegularExpression("^(F|M)$")]
+                                            string? gender = null,
                                             [Range(1, 50)] int pageSize = 10,
                                             int? excludeId = null,
                                             string? search = null,
@@ -41,7 +46,23 @@ public class ProductsController : ControllerBase
 
         if (brandId != null)
         {
-            query = query.Where(p => p.BrandId == brandId);
+            query = query.Where(p => brandId.Contains(p.BrandId));
+        }
+
+        if (size != null)
+        {
+            query = query.Where(p => p.Sizes
+                        .Any(s => s.SizeFrom <= size && size <= s.SizeTo));
+        }
+
+        if (gender != null)
+        {
+            query = query.Where(p => p.Gender == gender || p.Gender == null);
+        }
+
+        if (season != null)
+        {
+            query = query.Where(p => p.Season == season);
         }
 
         if (excludeId != null)
@@ -107,7 +128,8 @@ public class ProductsController : ControllerBase
         {
             CategoryId = dto.CategoryId,
             Season = dto.Season,
-            BrandId = dto.BrandId
+            BrandId = dto.BrandId,
+            Gender = dto.Gender
         };
 
         foreach (var s in dto.Sizes)
@@ -192,6 +214,7 @@ public class ProductsController : ControllerBase
             return BadRequest("'From' size can't be larger than 'To'");
         }
 
+        product.Gender = dto.Gender;
         product.Season = dto.Season;
         product.CategoryId = dto.CategoryId;
         product.BrandId = dto.BrandId;
@@ -317,6 +340,7 @@ public class ProductsController : ControllerBase
                         .Select(t => t.Title)
                         .FirstOrDefault()
                         ?? "",
+            Gender = p.Gender,
             Description = p.Translations
                         .Where(t => t.Language == lang)
                         .Select(t => t.Description)

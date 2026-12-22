@@ -145,6 +145,9 @@ namespace Ortopedia.Api.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Gender")
+                        .HasColumnType("text");
+
                     b.Property<string>("Season")
                         .HasColumnType("text");
 
