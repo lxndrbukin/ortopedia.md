@@ -4,6 +4,6 @@ export type PaginatedProductsParams = {
   page?: number;
   pageSize?: number;
   excludeId?: number;
-  brandId?: number;
+  brandId?: Array<number>;
   search?: string;
 };

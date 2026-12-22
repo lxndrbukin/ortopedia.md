@@ -10,17 +10,20 @@ export type CatalogState = {
   categories: Array<CategoryProps>;
   products: PaginatedProducts;
   relatedProducts: Array<ProductProps>;
+  brands: Array<BrandProps>;
   product: ProductProps | null;
   status: {
     categories: Status;
     products: Status;
     relatedProducts: Status;
+    brands: Status;
     product: Status;
   };
   error: {
     categories: string | null;
     products: string | null;
     relatedProducts: string | null;
+    brands: string | null;
     product: string | null;
   };
 };
@@ -44,6 +47,11 @@ export type ProductProps = {
   images: Array<string>;
   title: string;
   description: string | null;
+};
+
+export type BrandProps = {
+  id: number;
+  name: string;
 };
 
 export type PaginatedProducts = {

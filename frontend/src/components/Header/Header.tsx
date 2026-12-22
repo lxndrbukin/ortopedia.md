@@ -1,7 +1,6 @@
 import { type JSX } from "react";
 import { Link, Form, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { Category } from "../../types";
 import { CONTACT, STORES } from "../../data/site";
 import Logo from "../Static/Logo";
 import LanguageSwitch from "./LanguageSwitch";
@@ -13,11 +12,7 @@ const NAV_LINKS = [
   { href: "/#magazine", labelKey: "header.nav.stores" },
 ] as const;
 
-interface HeaderProps {
-  categories: Category[];
-}
-
-export default function Header({ categories }: HeaderProps): JSX.Element {
+export default function Header(): JSX.Element {
   const { t } = useTranslation();
   const storeNames = STORES.map((store) => store.name).join(", ");
 
@@ -85,21 +80,6 @@ export default function Header({ categories }: HeaderProps): JSX.Element {
             </button>
           </Form>
         </div>
-
-        <nav
-          className="container header-chips"
-          aria-label={t("header.categoriesLabel")}
-        >
-          {categories.map((category) => (
-            <Link
-              key={category.slug}
-              to={`/catalog?category=${category.slug}`}
-              className="chip"
-            >
-              {category.name}
-            </Link>
-          ))}
-        </nav>
       </header>
     </>
   );
