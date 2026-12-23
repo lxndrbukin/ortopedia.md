@@ -6,6 +6,7 @@ import {
   useAppSelector,
   getProducts,
   type Season,
+  type Gender,
 } from "../store";
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
@@ -21,6 +22,7 @@ export default function Catalog(): JSX.Element {
   const brandKey = brandIds.join(",");
   const seasons = searchParams.getAll("season");
   const seasonKey = seasons.join(",");
+  const gender = (searchParams.get("gender") as Gender) || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -54,9 +56,20 @@ export default function Catalog(): JSX.Element {
         search: query,
         brandId,
         season,
+        gender,
       }),
     );
-  }, [dispatch, lang, categoryId, category, page, query, brandKey, seasonKey]);
+  }, [
+    dispatch,
+    lang,
+    categoryId,
+    category,
+    page,
+    query,
+    brandKey,
+    seasonKey,
+    gender,
+  ]);
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
@@ -84,27 +97,39 @@ export default function Catalog(): JSX.Element {
           </Link>
         ))}
       </nav>
-      <CatalogFilter />
-      {productsStatus === "succeeded" && products.items.length === 0 ? (
-        <p>{t("catalog.noResults")}</p>
-      ) : (
-        <div className="products-grid">
-          {products.items.map((product) => {
-            return <ProductCard key={product.id} product={product} />;
-          })}
-        </div>
-      )}
-      {totalPages > 1 && (
-        <div className="pagination">
-          {start < page && (
-            <button onClick={() => goToPage(start)}>{start}</button>
+      <div className="catalog-layout">
+        <aside>
+          <CatalogFilter />
+        </aside>
+        <div>
+          {productsStatus === "succeeded" && products.items.length === 0 ? (
+            <p>{t("catalog.noResults")}</p>
+          ) : (
+            <div className="products-grid">
+              {products.items.map((product) => {
+                return <ProductCard key={product.id} product={product} />;
+              })}
+            </div>
           )}
-          <button className="active" onClick={() => goToPage(page)} disabled>
-            {page}
-          </button>
-          {end > page && <button onClick={() => goToPage(end)}>{end}</button>}
+          {totalPages > 1 && (
+            <div className="pagination">
+              {start < page && (
+                <button onClick={() => goToPage(start)}>{start}</button>
+              )}
+              <button
+                className="active"
+                onClick={() => goToPage(page)}
+                disabled
+              >
+                {page}
+              </button>
+              {end > page && (
+                <button onClick={() => goToPage(end)}>{end}</button>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

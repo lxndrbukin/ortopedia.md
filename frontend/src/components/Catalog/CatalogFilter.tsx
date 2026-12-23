@@ -8,6 +8,8 @@ import {
   getBrands,
   type BrandProps,
 } from "../../store";
+import ortiF from "../../assets/orti-f.png";
+import ortiM from "../../assets/orti-m.png";
 
 export default function CatalogFilter(): JSX.Element {
   const { t } = useTranslation();
@@ -18,6 +20,7 @@ export default function CatalogFilter(): JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedBrands = searchParams.getAll("brandId");
   const selectedSeasons = searchParams.getAll("season");
+  const selectedGender = searchParams.get("gender");
 
   useEffect(() => {
     dispatch(getBrands());
@@ -43,6 +46,39 @@ export default function CatalogFilter(): JSX.Element {
     }
     next.delete("page");
     setSearchParams(next);
+  };
+
+  const toggleGender = (gender: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (selectedGender === gender) {
+      next.delete("gender");
+    } else {
+      next.set("gender", gender);
+    }
+    next.delete("page");
+    setSearchParams(next);
+  };
+
+  const genders = [
+    { gender: "F", mascot: ortiF, label: t("catalog.filters.genderF") },
+    { gender: "M", mascot: ortiM, label: t("catalog.filters.genderM") },
+  ];
+
+  const renderGenderSelectors = () => {
+    return genders.map((g) => {
+      const isActive = selectedGender === g.gender;
+      return (
+        <button
+          key={g.gender}
+          type="button"
+          className={isActive ? "active" : ""}
+          onClick={() => toggleGender(g.gender)}
+        >
+          <img src={g.mascot} alt="Orti" />
+          <span>{g.label}</span>
+        </button>
+      );
+    });
   };
 
   const renderBrands = (brands: Array<BrandProps>) => {
@@ -83,12 +119,18 @@ export default function CatalogFilter(): JSX.Element {
 
   return (
     <div className="catalog-filter">
+      <div className="catalog-filter-gender">
+        <h4>{t("catalog.filters.gender")}</h4>
+        <div className="catalog-filter-gender-options">
+          {renderGenderSelectors()}
+        </div>
+      </div>
       <div>
-        <h3>Brands</h3>
+        <h4>{t("catalog.filters.brands")}</h4>
         <ul>{renderBrands(brands)}</ul>
       </div>
       <div>
-        <h3>Season</h3>
+        <h4>{t("catalog.filters.season")}</h4>
         <ul>{renderSeasons(seasons)}</ul>
       </div>
     </div>

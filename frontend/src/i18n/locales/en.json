@@ -117,7 +117,14 @@
   "catalog": {
     "title": "Catalog",
     "searchResults": "Results for “{{query}}”",
-    "noResults": "No products found."
+    "noResults": "No products found.",
+    "filters": {
+      "gender": "Shopping for",
+      "brands": "Brands",
+      "season": "Season",
+      "genderF": "Girls",
+      "genderM": "Boys"
+    }
   },
   "brands": {
     "label": "Brands",

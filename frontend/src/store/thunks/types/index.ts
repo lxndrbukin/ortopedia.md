@@ -1,4 +1,4 @@
-import type { Season } from "../../slices/types";
+import type { Gender, Season } from "../../slices/types";
 
 export type PaginatedProductsParams = {
   lang: string;
@@ -9,4 +9,5 @@ export type PaginatedProductsParams = {
   brandId?: Array<number>;
   search?: string;
   season?: Array<Season>;
+  gender?: Gender;
 };
