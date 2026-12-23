@@ -8,4 +8,6 @@ axios.interceptors.request.use((config) => {
   return config;
 });
 
+axios.defaults.paramsSerializer = { indexes: null };
+
 export const API_URL = import.meta.env.VITE_API_URL;

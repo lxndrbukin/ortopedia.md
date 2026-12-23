@@ -46,7 +46,7 @@ function ProductDetails(): JSX.Element {
       getRelatedProducts({
         lang,
         pageSize: 4,
-        brandId,
+        brandId: [brandId],
         excludeId: productId,
       }),
     );

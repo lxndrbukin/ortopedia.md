@@ -18,5 +18,6 @@ export * from "./slices/catalogSlice";
 
 export * from "./thunks/categories";
 export * from "./thunks/products";
+export * from "./thunks/brands";
 
 export * from "./hooks";

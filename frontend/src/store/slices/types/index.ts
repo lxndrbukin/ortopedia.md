@@ -1,6 +1,7 @@
 export type Language = "en" | "ro" | "ru";
 export type Status = "idle" | "loading" | "succeeded" | "failed";
-export type Season = "winter" | "spring" | "summer" | "autumn";
+export type Season = "winter" | "autumn-spring" | "summer";
+export type Gender = "F" | "M";
 
 export type SystemState = {
   lang: Language;
@@ -10,17 +11,20 @@ export type CatalogState = {
   categories: Array<CategoryProps>;
   products: PaginatedProducts;
   relatedProducts: Array<ProductProps>;
+  brands: Array<BrandProps>;
   product: ProductProps | null;
   status: {
     categories: Status;
     products: Status;
     relatedProducts: Status;
+    brands: Status;
     product: Status;
   };
   error: {
     categories: string | null;
     products: string | null;
     relatedProducts: string | null;
+    brands: string | null;
     product: string | null;
   };
 };
@@ -44,6 +48,11 @@ export type ProductProps = {
   images: Array<string>;
   title: string;
   description: string | null;
+};
+
+export type BrandProps = {
+  id: number;
+  name: string;
 };
 
 export type PaginatedProducts = {

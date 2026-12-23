@@ -1,9 +1,16 @@
 import { type JSX, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
-import { useAppDispatch, useAppSelector, getProducts } from "../store";
+import { useSearchParams, Link } from "react-router";
+import {
+  useAppDispatch,
+  useAppSelector,
+  getProducts,
+  type Season,
+  type Gender,
+} from "../store";
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
+import CatalogFilter from "../components/Catalog/CatalogFilter";
 
 export default function Catalog(): JSX.Element {
   const { t } = useTranslation();
@@ -11,6 +18,11 @@ export default function Catalog(): JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("category");
   const query = searchParams.get("q") || undefined;
+  const brandIds = searchParams.getAll("brandId");
+  const brandKey = brandIds.join(",");
+  const seasons = searchParams.getAll("season");
+  const seasonKey = seasons.join(",");
+  const gender = (searchParams.get("gender") as Gender) || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -33,9 +45,31 @@ export default function Catalog(): JSX.Element {
   if (end > totalPages) end = totalPages;
 
   useEffect(() => {
+    const brandId = brandKey ? brandKey.split(",").map(Number) : [];
+    const season = seasonKey ? (seasonKey.split(",") as Array<Season>) : [];
     if (category && categoryId === undefined) return;
-    dispatch(getProducts({ lang, categoryId, page, search: query }));
-  }, [dispatch, lang, categoryId, category, page, query]);
+    dispatch(
+      getProducts({
+        lang,
+        categoryId,
+        page,
+        search: query,
+        brandId,
+        season,
+        gender,
+      }),
+    );
+  }, [
+    dispatch,
+    lang,
+    categoryId,
+    category,
+    page,
+    query,
+    brandKey,
+    seasonKey,
+    gender,
+  ]);
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
@@ -52,26 +86,50 @@ export default function Catalog(): JSX.Element {
             : categoryName || t("catalog.title")
         }
       />
-      {productsStatus === "succeeded" && products.items.length === 0 ? (
-        <p>{t("catalog.noResults")}</p>
-      ) : (
-        <div className="products-grid">
-          {products.items.map((product) => {
-            return <ProductCard key={product.id} product={product} />;
-          })}
-        </div>
-      )}
-      {totalPages > 1 && (
-        <div className="pagination">
-          {start < page && (
-            <button onClick={() => goToPage(start)}>{start}</button>
+      <nav className="catalog-chips">
+        {categories.map((c) => (
+          <Link
+            key={c.slug}
+            to={`/catalog?category=${c.slug}`}
+            className={`chip ${c.slug === category ? "active" : ""}`}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </nav>
+      <div className="catalog-layout">
+        <aside>
+          <CatalogFilter />
+        </aside>
+        <div>
+          {productsStatus === "succeeded" && products.items.length === 0 ? (
+            <p>{t("catalog.noResults")}</p>
+          ) : (
+            <div className="products-grid">
+              {products.items.map((product) => {
+                return <ProductCard key={product.id} product={product} />;
+              })}
+            </div>
           )}
-          <button className="active" onClick={() => goToPage(page)} disabled>
-            {page}
-          </button>
-          {end > page && <button onClick={() => goToPage(end)}>{end}</button>}
+          {totalPages > 1 && (
+            <div className="pagination">
+              {start < page && (
+                <button onClick={() => goToPage(start)}>{start}</button>
+              )}
+              <button
+                className="active"
+                onClick={() => goToPage(page)}
+                disabled
+              >
+                {page}
+              </button>
+              {end > page && (
+                <button onClick={() => goToPage(end)}>{end}</button>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

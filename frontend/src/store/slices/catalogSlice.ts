@@ -6,6 +6,7 @@ import {
   getProduct,
   getRelatedProducts,
 } from "../thunks/products";
+import { getBrands } from "../thunks/brands";
 
 const initialState: CatalogState = {
   categories: [],
@@ -16,17 +17,20 @@ const initialState: CatalogState = {
     pageSize: 0,
   },
   relatedProducts: [],
+  brands: [],
   product: null,
   status: {
     categories: "idle",
     products: "idle",
     product: "idle",
+    brands: "idle",
     relatedProducts: "idle",
   },
   error: {
     categories: null,
     products: null,
     product: null,
+    brands: null,
     relatedProducts: null,
   },
 };
@@ -36,6 +40,18 @@ const catalogSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder) => {
+    builder.addCase(getBrands.fulfilled, (state, action) => {
+      state.brands = action.payload;
+      state.status.brands = "succeeded";
+    });
+    builder.addCase(getBrands.pending, (state) => {
+      state.status.brands = "loading";
+      state.error.brands = null;
+    });
+    builder.addCase(getBrands.rejected, (state, action) => {
+      state.status.brands = "failed";
+      state.error.brands = action.error.message ?? "Unknown error";
+    });
     builder.addCase(getCategories.fulfilled, (state, action) => {
       state.categories = action.payload;
       state.status.categories = "succeeded";

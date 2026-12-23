@@ -112,15 +112,21 @@
     "seasonLabel": "Sezon"
   },
   "season": {
-    "spring": "Primăvară",
+    "winter": "Iarnă",
     "summer": "Vară",
-    "autumn": "Toamnă",
-    "winter": "Iarnă"
+    "autumn-spring": "Toamnă–Primăvară"
   },
   "catalog": {
     "title": "Catalog",
     "searchResults": "Rezultate pentru „{{query}}”",
-    "noResults": "Nu am găsit niciun produs."
+    "noResults": "Nu am găsit niciun produs.",
+    "filters": {
+      "gender": "Pentru cine",
+      "brands": "Branduri",
+      "season": "Sezon",
+      "genderF": "Fete",
+      "genderM": "Băieți"
+    }
   },
   "brands": {
     "label": "Branduri",

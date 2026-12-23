@@ -23,13 +23,12 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<PagedProductsDto> GetAllAsync(
+    public async Task<ActionResult<PagedProductsDto>> GetAllAsync(
                                             string lang = "ro",
                                             int? categoryId = null,
                                             [FromQuery] List<int?>? brandId = null,
                                             int? size = null,
-                                            [RegularExpression("^(spring|summer|autumn|winter)$")]
-                                            string? season = null,
+                                            [FromQuery] List<string?>? season = null,
                                             [RegularExpression("^(F|M)$")]
                                             string? gender = null,
                                             [Range(1, 50)] int pageSize = 10,
@@ -62,7 +61,9 @@ public class ProductsController : ControllerBase
 
         if (season != null)
         {
-            query = query.Where(p => p.Season == season);
+            List<string?> allowed = ["winter", "summer", "autumn-spring"];
+            if (season.Any(s => !allowed.Contains(s))) return BadRequest("Invalid season");
+            query = query.Where(p => season.Contains(p.Season));
         }
 
         if (excludeId != null)

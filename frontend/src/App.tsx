@@ -16,7 +16,7 @@ export default function App(): JSX.Element {
 
   return (
     <div className="app">
-      <Header categories={categories} />
+      <Header />
       <main>
         <Outlet />
       </main>

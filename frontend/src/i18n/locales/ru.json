@@ -114,15 +114,21 @@
     "seasonLabel": "Сезон"
   },
   "season": {
-    "spring": "Весна",
+    "winter": "Зима",
     "summer": "Лето",
-    "autumn": "Осень",
-    "winter": "Зима"
+    "autumn-spring": "Осень–Весна"
   },
   "catalog": {
     "title": "Каталог",
     "searchResults": "Результаты по запросу «{{query}}»",
-    "noResults": "Товары не найдены."
+    "noResults": "Товары не найдены.",
+    "filters": {
+      "gender": "Для кого",
+      "brands": "Бренды",
+      "season": "Сезон",
+      "genderF": "Девочки",
+      "genderM": "Мальчики"
+    }
   },
   "brands": {
     "label": "Бренды",
