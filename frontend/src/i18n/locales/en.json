@@ -126,6 +126,12 @@
       "season": "Season",
       "genderF": "Girls",
       "genderM": "Boys"
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low"
     }
   },
   "brands": {

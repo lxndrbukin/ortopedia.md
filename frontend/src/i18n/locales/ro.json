@@ -129,6 +129,12 @@
       "season": "Sezon",
       "genderF": "Fete",
       "genderM": "Băieți"
+    },
+    "sort": {
+      "label": "Sortează după",
+      "newest": "Cele mai noi",
+      "price-asc": "Preț: crescător",
+      "price-desc": "Preț: descrescător"
     }
   },
   "brands": {

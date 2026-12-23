@@ -1083,10 +1083,40 @@ ol {
     gap: var(--space-6);
 }
 
+.catalog-top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
 .catalog-count {
-    margin: 0 0 var(--space-4) 0;
     font-size: var(--text-sm);
     color: var(--color-text-subtle);
+}
+
+.catalog-sort {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
+.catalog-sort select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.catalog-sort select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
 .catalog-filter {
