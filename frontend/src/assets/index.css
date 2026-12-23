@@ -1083,6 +1083,12 @@ ol {
     gap: var(--space-6);
 }
 
+.catalog-count {
+    margin: 0 0 var(--space-4) 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
 .catalog-filter {
     display: flex;
     flex-direction: column;

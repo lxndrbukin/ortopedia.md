@@ -120,6 +120,9 @@
     "title": "Catalog",
     "searchResults": "Rezultate pentru „{{query}}”",
     "noResults": "Nu am găsit niciun produs.",
+    "modelsFound_one": "{{count}} model găsit",
+    "modelsFound_few": "{{count}} modele găsite",
+    "modelsFound_other": "{{count}} de modele găsite",
     "filters": {
       "gender": "Pentru cine",
       "brands": "Branduri",

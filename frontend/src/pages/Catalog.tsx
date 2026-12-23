@@ -102,6 +102,11 @@ export default function Catalog(): JSX.Element {
           <CatalogFilter />
         </aside>
         <div>
+          {productsStatus === "succeeded" && products.totalCount > 0 && (
+            <p className="catalog-count">
+              {t("catalog.modelsFound", { count: products.totalCount })}
+            </p>
+          )}
           {productsStatus === "succeeded" && products.items.length === 0 ? (
             <p>{t("catalog.noResults")}</p>
           ) : (

@@ -118,6 +118,8 @@
     "title": "Catalog",
     "searchResults": "Results for “{{query}}”",
     "noResults": "No products found.",
+    "modelsFound_one": "{{count}} model found",
+    "modelsFound_other": "{{count}} models found",
     "filters": {
       "gender": "Shopping for",
       "brands": "Brands",
