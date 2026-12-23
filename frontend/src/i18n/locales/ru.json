@@ -122,12 +122,22 @@
     "title": "Каталог",
     "searchResults": "Результаты по запросу «{{query}}»",
     "noResults": "Товары не найдены.",
+    "modelsFound_one": "Найдена {{count}} модель",
+    "modelsFound_few": "Найдено {{count}} модели",
+    "modelsFound_many": "Найдено {{count}} моделей",
+    "modelsFound_other": "Найдено {{count}} модели",
     "filters": {
       "gender": "Для кого",
       "brands": "Бренды",
       "season": "Сезон",
       "genderF": "Девочки",
       "genderM": "Мальчики"
+    },
+    "sort": {
+      "label": "Сортировать",
+      "newest": "Сначала новые",
+      "price-asc": "Сначала дешевле",
+      "price-desc": "Сначала дороже"
     }
   },
   "brands": {

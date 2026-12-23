@@ -118,12 +118,20 @@
     "title": "Catalog",
     "searchResults": "Results for “{{query}}”",
     "noResults": "No products found.",
+    "modelsFound_one": "{{count}} model found",
+    "modelsFound_other": "{{count}} models found",
     "filters": {
       "gender": "Shopping for",
       "brands": "Brands",
       "season": "Season",
       "genderF": "Girls",
       "genderM": "Boys"
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low"
     }
   },
   "brands": {

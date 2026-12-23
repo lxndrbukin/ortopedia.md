@@ -7,10 +7,13 @@ import {
   getProducts,
   type Season,
   type Gender,
+  type Sort,
 } from "../store";
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 import CatalogFilter from "../components/Catalog/CatalogFilter";
+
+const SORTS: Array<Sort> = ["newest", "price-asc", "price-desc"];
 
 export default function Catalog(): JSX.Element {
   const { t } = useTranslation();
@@ -23,6 +26,7 @@ export default function Catalog(): JSX.Element {
   const seasons = searchParams.getAll("season");
   const seasonKey = seasons.join(",");
   const gender = (searchParams.get("gender") as Gender) || undefined;
+  const sort = (searchParams.get("sort") as Sort) || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -57,6 +61,7 @@ export default function Catalog(): JSX.Element {
         brandId,
         season,
         gender,
+        sort,
       }),
     );
   }, [
@@ -69,11 +74,19 @@ export default function Catalog(): JSX.Element {
     brandKey,
     seasonKey,
     gender,
+    sort,
   ]);
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
     next.set("page", String(newPage));
+    setSearchParams(next);
+  };
+
+  const setSort = (sort: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("sort", sort);
+    next.delete("page");
     setSearchParams(next);
   };
 
@@ -102,6 +115,26 @@ export default function Catalog(): JSX.Element {
           <CatalogFilter />
         </aside>
         <div>
+          <div className="catalog-top-line">
+            {productsStatus === "succeeded" && products.totalCount > 0 && (
+              <span className="catalog-count">
+                {t("catalog.modelsFound", { count: products.totalCount })}
+              </span>
+            )}
+            <label className="catalog-sort">
+              <span>{t("catalog.sort.label")}</span>
+              <select
+                value={sort ?? "newest"}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                {SORTS.map((s) => (
+                  <option key={s} value={s}>
+                    {t(`catalog.sort.${s}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           {productsStatus === "succeeded" && products.items.length === 0 ? (
             <p>{t("catalog.noResults")}</p>
           ) : (

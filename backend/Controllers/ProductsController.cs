@@ -32,11 +32,31 @@ public class ProductsController : ControllerBase
                                             [RegularExpression("^(F|M)$")]
                                             string? gender = null,
                                             [Range(1, 50)] int pageSize = 10,
+                                            [RegularExpression("^(newest|price-desc|price-asc)$")]
+                                            string sort = "newest",
                                             int? excludeId = null,
                                             string? search = null,
                                             [Range(1, int.MaxValue)] int page = 1)
     {
-        IQueryable<Product> query = _db.Products.OrderByDescending(p => p.Id);
+        IQueryable<Product> query = _db.Products;
+
+        if (sort == "price-asc")
+        {
+            query = query.OrderBy(p => p.Sizes
+                        .Min(s => (decimal?)s.Price))
+                        .ThenByDescending(p => p.Id);
+        }
+        else if (sort == "price-desc")
+        {
+            query = query.OrderBy(p => !p.Sizes.Any())
+                        .ThenByDescending(p => p.Sizes
+                            .Min(s => (decimal?)s.Price))
+                        .ThenByDescending(p => p.Id);
+        }
+        else
+        {
+            query = query.OrderByDescending(p => p.Id);
+        }
 
         if (categoryId != null)
         {
