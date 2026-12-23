@@ -48,8 +48,9 @@ public class ProductsController : ControllerBase
         }
         else if (sort == "price-desc")
         {
-            query = query.OrderByDescending(p => p.Sizes
-                        .Min(s => (decimal?)s.Price))
+            query = query.OrderBy(p => !p.Sizes.Any())
+                        .ThenByDescending(p => p.Sizes
+                            .Min(s => (decimal?)s.Price))
                         .ThenByDescending(p => p.Id);
         }
         else
