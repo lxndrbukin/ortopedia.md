@@ -4,7 +4,7 @@ import type { Season } from "../store";
 export const CONTACT = {
   phone: "(+373) 69 050 522",
   phoneHref: "tel:+37369050522",
-  email: "ortopediamoldova@gmail.com",
+  email: "contact@ortopedia.com",
 };
 
 export const STORES: Store[] = [
@@ -12,9 +12,9 @@ export const STORES: Store[] = [
     name: "Elat",
     floor: 4,
     unit: 40,
-    address: "[Adresa centrului comercial]",
+    address: "bd. Decebal 99, Chișinău",
     hours: "9:00–21:00",
-    mapUrl: "#",
+    mapUrl: "https://www.google.com/maps?q=Elat+Chisinau",
     openHour: 9,
     closeHour: 21,
   },
@@ -22,9 +22,9 @@ export const STORES: Store[] = [
     name: "Baby Hall",
     floor: 2,
     unit: 213,
-    address: "[Adresa centrului comercial]",
+    address: "bd. Negruzzi 2/4, Chișinău",
     hours: "9:00–21:00",
-    mapUrl: "#",
+    mapUrl: "https://www.google.com/maps?q=Baby+Hall+Chisinau",
     openHour: 9,
     closeHour: 21,
   },
