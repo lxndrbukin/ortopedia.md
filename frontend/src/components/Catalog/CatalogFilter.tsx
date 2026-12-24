@@ -10,6 +10,7 @@ import {
 } from "../../store";
 import ortiF from "../../assets/orti-f.png";
 import ortiM from "../../assets/orti-m.png";
+import { SEASONS } from "../../data/site";
 
 export default function CatalogFilter(): JSX.Element {
   const { t } = useTranslation();
@@ -98,8 +99,6 @@ export default function CatalogFilter(): JSX.Element {
     });
   };
 
-  const seasons: Array<Season> = ["winter", "autumn-spring", "summer"];
-
   const renderSeasons = (seasons: Array<Season>) => {
     return seasons.map((season) => {
       return (
@@ -131,7 +130,7 @@ export default function CatalogFilter(): JSX.Element {
       </div>
       <div>
         <h4>{t("catalog.filters.season")}</h4>
-        <ul>{renderSeasons(seasons)}</ul>
+        <ul>{renderSeasons(SEASONS)}</ul>
       </div>
     </div>
   );

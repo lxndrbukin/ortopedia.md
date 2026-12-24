@@ -1,6 +1,5 @@
 import type { SocialLink, Store } from "../types";
-
-// Business info shared by the header, stores section and footer.
+import type { Season } from "../store";
 
 export const CONTACT = {
   phone: "(+373) 69 050 522",
@@ -36,3 +35,5 @@ export const SOCIALS: SocialLink[] = [
   { label: "OK", href: "http://ok.ru/profile/566055639785" },
   { label: "VK", href: "https://vk.com/id259566450" },
 ];
+
+export const SEASONS: Array<Season> = ["winter", "autumn-spring", "summer"];
