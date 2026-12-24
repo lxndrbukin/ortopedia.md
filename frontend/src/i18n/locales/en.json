@@ -116,6 +116,7 @@
   },
   "catalog": {
     "title": "Catalog",
+    "allCategories": "All",
     "searchResults": "Results for “{{query}}”",
     "noResults": "No products found.",
     "modelsFound_one": "{{count}} model found",

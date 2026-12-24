@@ -155,6 +155,9 @@ export default function Catalog(): JSX.Element {
         }
       />
       <nav className="catalog-chips">
+        <Link to="/catalog" className={`chip ${!category ? "active" : ""}`}>
+          {t("catalog.allCategories")}
+        </Link>
         {categories.map((c) => (
           <Link
             key={c.slug}

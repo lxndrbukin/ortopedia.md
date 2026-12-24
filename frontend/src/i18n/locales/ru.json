@@ -120,6 +120,7 @@
   },
   "catalog": {
     "title": "Каталог",
+    "allCategories": "Все",
     "searchResults": "Результаты по запросу «{{query}}»",
     "noResults": "Товары не найдены.",
     "modelsFound_one": "Найдена {{count}} модель",

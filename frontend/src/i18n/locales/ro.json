@@ -118,6 +118,7 @@
   },
   "catalog": {
     "title": "Catalog",
+    "allCategories": "Toate",
     "searchResults": "Rezultate pentru „{{query}}”",
     "noResults": "Nu am găsit niciun produs.",
     "modelsFound_one": "{{count}} model găsit",
