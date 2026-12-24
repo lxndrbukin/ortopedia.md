@@ -13,6 +13,8 @@ import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 import CatalogFilter from "../components/Catalog/CatalogFilter";
 
+type ActiveFilter = { key: string; value: string; label: string };
+
 const SORTS: Array<Sort> = ["newest", "price-asc", "price-desc"];
 
 export default function Catalog(): JSX.Element {
@@ -31,6 +33,7 @@ export default function Catalog(): JSX.Element {
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
   const products = useAppSelector((state) => state.catalog.products);
+  const brands = useAppSelector((state) => state.catalog.brands);
   const productsStatus = useAppSelector(
     (state) => state.catalog.status.products,
   );
@@ -77,6 +80,30 @@ export default function Catalog(): JSX.Element {
     sort,
   ]);
 
+  const activeFilters: Array<ActiveFilter> = [];
+  brandIds.forEach((id) => {
+    const brand = brands.find((b) => String(b.id) === id);
+    activeFilters.push({
+      key: "brandId",
+      value: id,
+      label: brand?.name ?? id,
+    });
+  });
+  seasons.forEach((s) => {
+    activeFilters.push({
+      key: "season",
+      value: s,
+      label: t(`season.${s as Season}`),
+    });
+  });
+  if (gender) {
+    activeFilters.push({
+      key: "gender",
+      value: gender,
+      label: t(`catalog.filters.gender${gender}`),
+    });
+  }
+
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
     next.set("page", String(newPage));
@@ -88,6 +115,34 @@ export default function Catalog(): JSX.Element {
     next.set("sort", sort);
     next.delete("page");
     setSearchParams(next);
+  };
+
+  const removeFilter = (filter: ActiveFilter) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete(filter.key, filter.value);
+    next.delete("page");
+    setSearchParams(next);
+  };
+
+  const clearFilters = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete("brandId");
+    next.delete("season");
+    next.delete("gender");
+    next.delete("page");
+    setSearchParams(next);
+  };
+
+  const renderFilterChips = (filters: Array<ActiveFilter>) => {
+    return filters.map((f) => {
+      return (
+        <li key={`${f.key}-${f.value}`}>
+          <button type="button" onClick={() => removeFilter(f)}>
+            {f.label}
+          </button>
+        </li>
+      );
+    });
   };
 
   return (
@@ -116,7 +171,7 @@ export default function Catalog(): JSX.Element {
         </aside>
         <div>
           <div className="catalog-top-line">
-            {productsStatus === "succeeded" && products.totalCount > 0 && (
+            {products.totalCount > 0 && (
               <span className="catalog-count">
                 {t("catalog.modelsFound", { count: products.totalCount })}
               </span>
@@ -134,6 +189,20 @@ export default function Catalog(): JSX.Element {
                 ))}
               </select>
             </label>
+          </div>
+          <div className="catalog-active-filters">
+            {activeFilters.length > 0 && (
+              <>
+                <span>{t("catalog.filters.active")}:</span>
+                <ul>{renderFilterChips(activeFilters)}</ul>
+                <button
+                  onClick={clearFilters}
+                  className="catalog-clear-filters"
+                >
+                  {t("catalog.filters.clearAll")}
+                </button>
+              </>
+            )}
           </div>
           {productsStatus === "succeeded" && products.items.length === 0 ? (
             <p>{t("catalog.noResults")}</p>

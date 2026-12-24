@@ -125,7 +125,10 @@
       "brands": "Brands",
       "season": "Season",
       "genderF": "Girls",
-      "genderM": "Boys"
+      "genderM": "Boys",
+      "active": "Active filters",
+      "clearAll": "Clear all",
+      "remove": "Remove filter: {{label}}"
     },
     "sort": {
       "label": "Sort by",

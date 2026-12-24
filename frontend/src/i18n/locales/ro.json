@@ -128,7 +128,10 @@
       "brands": "Branduri",
       "season": "Sezon",
       "genderF": "Fete",
-      "genderM": "Băieți"
+      "genderM": "Băieți",
+      "active": "Filtre active",
+      "clearAll": "Șterge tot",
+      "remove": "Elimină filtrul: {{label}}"
     },
     "sort": {
       "label": "Sortează după",
