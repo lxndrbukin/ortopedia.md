@@ -4,7 +4,7 @@ import type { Season } from "../store";
 export const CONTACT = {
   phone: "(+373) 69 050 522",
   phoneHref: "tel:+37369050522",
-  email: "contact@ortopedia.com",
+  email: "contact@ortopedia.md",
 };
 
 export const STORES: Store[] = [
