@@ -186,5 +186,14 @@
       "about": "О нас"
     },
     "copyright": "© {{year}} Ortopedia SRL. Все права защищены."
+  },
+  "auth": {
+    "panelTitle": "Всё для сайта",
+    "panelText": "Товары, категории и бренды — всё в одном месте.",
+    "title": "Вход",
+    "subtitle": "Только для сотрудников Ortopedia",
+    "email": "E-mail",
+    "password": "Пароль",
+    "submit": "Продолжить"
   }
 }

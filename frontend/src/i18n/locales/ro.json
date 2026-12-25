@@ -183,5 +183,14 @@
       "about": "Despre noi"
     },
     "copyright": "© {{year}} Ortopedia SRL. Toate drepturile rezervate."
+  },
+  "auth": {
+    "panelTitle": "Totul pentru site",
+    "panelText": "Produse, categorii și branduri, toate într-un singur loc.",
+    "title": "Autentificare",
+    "subtitle": "Doar pentru echipa Ortopedia",
+    "email": "E-mail",
+    "password": "Parolă",
+    "submit": "Continuă"
   }
 }
