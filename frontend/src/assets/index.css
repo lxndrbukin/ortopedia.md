@@ -1218,6 +1218,56 @@ ol {
     cursor: pointer;
 }
 
+/* price slider (rc-slider overrides) */
+.catalog-filter-price {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 216px;
+}
+
+.catalog-filter-price .rc-slider {
+    /* half a handle on each side, so the handles don't stick out at the ends */
+    margin-inline: 9px;
+    width: auto;
+}
+
+.catalog-filter-price .rc-slider-rail {
+    height: 6px;
+    background-color: var(--color-border);
+}
+
+.catalog-filter-price .rc-slider-track {
+    height: 6px;
+    background-color: var(--color-primary);
+}
+
+.catalog-filter-price .rc-slider-handle {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border: 2px solid var(--color-primary);
+    background-color: var(--color-bg);
+    opacity: 1;
+    cursor: grab;
+}
+
+.catalog-filter-price .rc-slider-handle:hover {
+    border-color: var(--color-primary-hover);
+}
+
+.catalog-filter-price .rc-slider-handle:focus-visible,
+.catalog-filter-price .rc-slider-handle.rc-slider-handle-dragging.rc-slider-handle-dragging {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-surface-accent);
+}
+
+.catalog-filter-price-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+}
+
 .catalog-filter-gender-options {
     display: flex;
     gap: var(--space-2);

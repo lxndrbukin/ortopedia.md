@@ -1,4 +1,4 @@
-import { type JSX, useEffect } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { type Season } from "../../store";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
@@ -7,28 +7,37 @@ import {
   useAppSelector,
   getBrands,
   getSizes,
+  getPriceRange,
   type BrandProps,
 } from "../../store";
 import ortiF from "../../assets/orti-f.png";
 import ortiM from "../../assets/orti-m.png";
 import { SEASONS } from "../../data/site";
+import Slider from "rc-slider";
+import "rc-slider/assets/index.css";
 
 export default function CatalogFilter(): JSX.Element {
+  const [range, setRange] = useState<Array<number> | null>(null);
+
   const { t } = useTranslation();
 
   const dispatch = useAppDispatch();
   const brands = useAppSelector((state) => state.catalog.brands);
   const sizes = useAppSelector((state) => state.catalog.sizes);
+  const priceRange = useAppSelector((state) => state.catalog.priceRange);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedBrands = searchParams.getAll("brandId");
   const selectedSeasons = searchParams.getAll("season");
   const selectedGender = searchParams.get("gender");
   const selectedSize = searchParams.get("size");
+  const selectedMinPrice = searchParams.get("minPrice");
+  const selectedMaxPrice = searchParams.get("maxPrice");
 
   useEffect(() => {
     dispatch(getBrands());
     dispatch(getSizes());
+    dispatch(getPriceRange());
   }, [dispatch]);
 
   const toggleBrand = (id: string) => {
@@ -73,6 +82,19 @@ export default function CatalogFilter(): JSX.Element {
     }
     next.delete("page");
     setSearchParams(next);
+  };
+
+  const setPrice = (values: Array<number>) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("minPrice", String(values[0]));
+    next.set("maxPrice", String(values[1]));
+    next.delete("page");
+    if (values[0] === priceRange.min && values[1] === priceRange.max) {
+      next.delete("minPrice");
+      next.delete("maxPrice");
+    }
+    setSearchParams(next);
+    setRange(null);
   };
 
   const genders = [
@@ -147,6 +169,11 @@ export default function CatalogFilter(): JSX.Element {
     });
   };
 
+  const handles = range ?? [
+    Number(selectedMinPrice) || priceRange.min || 0,
+    Number(selectedMaxPrice) || priceRange.max || 0,
+  ];
+
   return (
     <div className="catalog-filter">
       <div className="catalog-filter-gender">
@@ -166,6 +193,23 @@ export default function CatalogFilter(): JSX.Element {
       <div>
         <h4>{t("catalog.filters.season")}</h4>
         <ul>{renderSeasons(SEASONS)}</ul>
+      </div>
+      <div className="catalog-filter-price">
+        <h4>{t("catalog.filters.price")}</h4>
+        {priceRange.min !== null && priceRange.max !== null && (
+          <Slider
+            range
+            min={priceRange.min}
+            max={priceRange.max}
+            value={handles}
+            step={50}
+            onChange={(v) => setRange(v as Array<number>)}
+            onChangeComplete={(v) => setPrice(v as Array<number>)}
+          />
+        )}
+        <span className="catalog-filter-price-label">
+          {t("product.priceRange", { min: handles[0], max: handles[1] })}
+        </span>
       </div>
     </div>
   );
