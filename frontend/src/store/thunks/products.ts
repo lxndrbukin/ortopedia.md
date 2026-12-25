@@ -33,3 +33,8 @@ export const getProduct = createAsyncThunk(
     return res.data;
   },
 );
+
+export const getSizes = createAsyncThunk("products/getSizes", async () => {
+  const res = await axios.get<Array<number>>(`${API_URL}/api/products/sizes`);
+  return res.data;
+});

@@ -126,6 +126,8 @@
     "modelsFound_other": "{{count}} de modele găsite",
     "filters": {
       "gender": "Pentru cine",
+      "sizes": "Mărimi",
+      "sizeChip": "Mărimea {{size}}",
       "brands": "Branduri",
       "season": "Sezon",
       "genderF": "Fete",

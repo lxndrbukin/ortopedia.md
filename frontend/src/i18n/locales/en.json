@@ -123,6 +123,8 @@
     "modelsFound_other": "{{count}} models found",
     "filters": {
       "gender": "Shopping for",
+      "sizes": "Sizes",
+      "sizeChip": "Size {{size}}",
       "brands": "Brands",
       "season": "Season",
       "genderF": "Girls",

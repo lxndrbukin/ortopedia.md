@@ -6,6 +6,7 @@ import {
   useAppDispatch,
   useAppSelector,
   getBrands,
+  getSizes,
   type BrandProps,
 } from "../../store";
 import ortiF from "../../assets/orti-f.png";
@@ -17,14 +18,17 @@ export default function CatalogFilter(): JSX.Element {
 
   const dispatch = useAppDispatch();
   const brands = useAppSelector((state) => state.catalog.brands);
+  const sizes = useAppSelector((state) => state.catalog.sizes);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedBrands = searchParams.getAll("brandId");
   const selectedSeasons = searchParams.getAll("season");
   const selectedGender = searchParams.get("gender");
+  const selectedSize = searchParams.get("size");
 
   useEffect(() => {
     dispatch(getBrands());
+    dispatch(getSizes());
   }, [dispatch]);
 
   const toggleBrand = (id: string) => {
@@ -55,6 +59,17 @@ export default function CatalogFilter(): JSX.Element {
       next.delete("gender");
     } else {
       next.set("gender", gender);
+    }
+    next.delete("page");
+    setSearchParams(next);
+  };
+
+  const toggleSize = (size: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (selectedSize === size) {
+      next.delete("size");
+    } else {
+      next.set("size", size);
     }
     next.delete("page");
     setSearchParams(next);
@@ -116,6 +131,22 @@ export default function CatalogFilter(): JSX.Element {
     });
   };
 
+  const renderSizes = (sizes: Array<number>) => {
+    return sizes.map((size) => {
+      return (
+        <li key={size}>
+          <button
+            type="button"
+            className={selectedSize === String(size) ? "active" : ""}
+            onClick={() => toggleSize(String(size))}
+          >
+            {size}
+          </button>
+        </li>
+      );
+    });
+  };
+
   return (
     <div className="catalog-filter">
       <div className="catalog-filter-gender">
@@ -123,6 +154,10 @@ export default function CatalogFilter(): JSX.Element {
         <div className="catalog-filter-gender-options">
           {renderGenderSelectors()}
         </div>
+      </div>
+      <div className="catalog-filter-sizes">
+        <h4>{t("catalog.filters.sizes")}</h4>
+        <ul>{renderSizes(sizes)}</ul>
       </div>
       <div>
         <h4>{t("catalog.filters.brands")}</h4>

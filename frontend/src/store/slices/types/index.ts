@@ -14,6 +14,7 @@ export type CatalogState = {
   relatedProducts: Array<ProductProps>;
   brands: Array<BrandProps>;
   product: ProductProps | null;
+  sizes: Array<number>;
   status: {
     categories: Status;
     products: Status;
