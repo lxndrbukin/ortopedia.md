@@ -28,6 +28,8 @@ public class ProductsController : ControllerBase
                                             int? categoryId = null,
                                             [FromQuery] List<int?>? brandId = null,
                                             int? size = null,
+                                            decimal? minPrice = null,
+                                            decimal? maxPrice = null,
                                             [FromQuery] List<string?>? season = null,
                                             [RegularExpression("^(F|M)$")]
                                             string? gender = null,
@@ -72,6 +74,18 @@ public class ProductsController : ControllerBase
         {
             query = query.Where(p => p.Sizes
                         .Any(s => s.SizeFrom <= size && size <= s.SizeTo));
+        }
+
+        if (minPrice != null)
+        {
+            query = query.Where(p => p.Sizes
+                        .Any(s => s.Price >= minPrice));
+        }
+
+        if (maxPrice != null)
+        {
+            query = query.Where(p => p.Sizes
+                        .Any(s => s.Price <= maxPrice));
         }
 
         if (gender != null)
@@ -337,6 +351,19 @@ public class ProductsController : ControllerBase
         return await ToProductDtos(_db.Products
                                 .Where(p => p.Id == id), lang)
                                 .FirstAsync();
+    }
+
+    [HttpGet("price-range")]
+    public async Task<PriceRangeDto> GetPriceRangeAsync()
+    {
+        var min = await _db.ProductSizes.MinAsync(s => (decimal?)s.Price);
+        var max = await _db.ProductSizes.MaxAsync(s => (decimal?)s.Price);
+
+        return new PriceRangeDto
+        {
+            Min = min,
+            Max = max
+        };
     }
 
     [HttpGet("sizes")]
