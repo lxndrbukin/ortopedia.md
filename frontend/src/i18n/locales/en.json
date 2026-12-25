@@ -116,12 +116,15 @@
   },
   "catalog": {
     "title": "Catalog",
+    "allCategories": "All",
     "searchResults": "Results for “{{query}}”",
     "noResults": "No products found.",
     "modelsFound_one": "{{count}} model found",
     "modelsFound_other": "{{count}} models found",
     "filters": {
       "gender": "Shopping for",
+      "sizes": "Sizes",
+      "sizeChip": "Size {{size}}",
       "brands": "Brands",
       "season": "Season",
       "genderF": "Girls",

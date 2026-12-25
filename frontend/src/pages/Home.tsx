@@ -29,7 +29,7 @@ export default function Home(): JSX.Element {
       <NewArrivals products={products.items} />
       <Brands />
       <Guides guides={PLACEHOLDER_GUIDES} />
-      <Stores />\
+      <Stores />
     </>
   );
 }

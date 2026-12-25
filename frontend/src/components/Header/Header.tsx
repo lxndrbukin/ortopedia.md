@@ -60,6 +60,7 @@ export default function Header(): JSX.Element {
               {t("header.search.label")}
             </label>
             <input
+              key={query}
               id="search-query"
               name="q"
               type="search"

@@ -5,6 +5,7 @@ import {
   getProducts,
   getProduct,
   getRelatedProducts,
+  getSizes,
 } from "../thunks/products";
 import { getBrands } from "../thunks/brands";
 
@@ -19,6 +20,7 @@ const initialState: CatalogState = {
   relatedProducts: [],
   brands: [],
   product: null,
+  sizes: [],
   status: {
     categories: "idle",
     products: "idle",
@@ -101,6 +103,9 @@ const catalogSlice = createSlice({
     builder.addCase(getProduct.rejected, (state, action) => {
       state.status.product = "failed";
       state.error.product = action.error.message ?? "Unknown error";
+    });
+    builder.addCase(getSizes.fulfilled, (state, action) => {
+      state.sizes = action.payload;
     });
   },
 });

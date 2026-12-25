@@ -29,6 +29,7 @@ export default function Catalog(): JSX.Element {
   const seasonKey = seasons.join(",");
   const gender = (searchParams.get("gender") as Gender) || undefined;
   const sort = (searchParams.get("sort") as Sort) || undefined;
+  const size = searchParams.get("size") || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -53,6 +54,7 @@ export default function Catalog(): JSX.Element {
 
   useEffect(() => {
     const brandId = brandKey ? brandKey.split(",").map(Number) : [];
+    const productSize = size ? Number(size) : undefined;
     const season = seasonKey ? (seasonKey.split(",") as Array<Season>) : [];
     if (category && categoryId === undefined) return;
     dispatch(
@@ -65,6 +67,7 @@ export default function Catalog(): JSX.Element {
         season,
         gender,
         sort,
+        size: productSize,
       }),
     );
   }, [
@@ -78,6 +81,7 @@ export default function Catalog(): JSX.Element {
     seasonKey,
     gender,
     sort,
+    size,
   ]);
 
   const activeFilters: Array<ActiveFilter> = [];
@@ -101,6 +105,13 @@ export default function Catalog(): JSX.Element {
       key: "gender",
       value: gender,
       label: t(`catalog.filters.gender${gender}`),
+    });
+  }
+  if (size) {
+    activeFilters.push({
+      key: "size",
+      value: size,
+      label: t("catalog.filters.sizeChip", { size }),
     });
   }
 
@@ -155,6 +166,9 @@ export default function Catalog(): JSX.Element {
         }
       />
       <nav className="catalog-chips">
+        <Link to="/catalog" className={`chip ${!category ? "active" : ""}`}>
+          {t("catalog.allCategories")}
+        </Link>
         {categories.map((c) => (
           <Link
             key={c.slug}

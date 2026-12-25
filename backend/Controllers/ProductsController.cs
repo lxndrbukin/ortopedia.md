@@ -115,7 +115,7 @@ public class ProductsController : ControllerBase
         };
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<ProductDto>> GetByIdAsync(int id, string lang = "ro")
     {
         IQueryable<Product> query = _db.Products.Where(p => p.Id == id);
@@ -185,7 +185,7 @@ public class ProductsController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {
         var product = await _db.Products
@@ -209,7 +209,7 @@ public class ProductsController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
-    [HttpPut("{id}")]
+    [HttpPut("{id:int}")]
     public async Task<ActionResult<ProductDto>> UpdateAsync(int id, CreateProductDto dto, string lang = "ro")
     {
         var product = await _db.Products
@@ -273,7 +273,7 @@ public class ProductsController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
-    [HttpPost("{id}/images")]
+    [HttpPost("{id:int}/images")]
     public async Task<ActionResult<ProductDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
     {
         var product = await _db.Products.FindAsync(id);
@@ -319,7 +319,7 @@ public class ProductsController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
-    [HttpDelete("{id}/images/{imageId}")]
+    [HttpDelete("{id:int}/images/{imageId}")]
     public async Task<ActionResult<ProductDto>> DeleteImageAsync(int id, int imageId, string lang = "ro")
     {
         var image = await _db.ProductImages
@@ -337,6 +337,30 @@ public class ProductsController : ControllerBase
         return await ToProductDtos(_db.Products
                                 .Where(p => p.Id == id), lang)
                                 .FirstAsync();
+    }
+
+    [HttpGet("sizes")]
+    public async Task<ActionResult<List<int>>> GetSizesAsync()
+    {
+        var sizeRanges = await _db.ProductSizes
+                                    .Select(s => new { s.SizeFrom, s.SizeTo })
+                                    .ToListAsync();
+
+        List<int> sizes = [];
+
+        foreach (var sizeRange in sizeRanges)
+        {
+            foreach (var size in Enumerable
+                                    .Range(
+                                        sizeRange.SizeFrom,
+                                        sizeRange.SizeTo - sizeRange.SizeFrom + 1)
+                                    )
+            {
+                sizes.Add(size);
+            }
+        }
+
+        return sizes.Distinct().OrderBy(s => s).ToList();
     }
 
     private static IQueryable<ProductDto> ToProductDtos(IQueryable<Product> query, string lang)

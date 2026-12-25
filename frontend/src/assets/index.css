@@ -904,12 +904,15 @@ ol {
 }
 
 .store-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.store-card-info {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: var(--space-6);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    padding: 0 var(--space-6) var(--space-6) var(--space-6);
 }
 
 .store-card-image {
@@ -1218,6 +1221,8 @@ ol {
 .catalog-filter-gender-options {
     display: flex;
     gap: var(--space-2);
+    width: 100%;
+    max-width: 216px;
 }
 
 .catalog-filter-gender-options button {
@@ -1233,7 +1238,7 @@ ol {
     flex: 1;
     font-weight: var(--weight-semibold);
     color: var(--color-text);
-    max-width: 92px;
+    width: 100%;
 }
 
 .catalog-filter-gender-options button.active {
@@ -1248,6 +1253,34 @@ ol {
 .catalog-filter-gender-options button img {
     width: 55px;
     border-radius: 999px;
+}
+
+.catalog-filter-sizes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.catalog-filter-sizes button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgb(201, 214, 218);
+    background-color: #ffffff;
+    color: rgb(27, 43, 51);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: var(--text-sm);
+}
+
+.catalog-filter-sizes button.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    cursor: pointer;
 }
 
 .categories {
