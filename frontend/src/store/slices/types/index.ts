@@ -10,8 +10,19 @@ export type SystemState = {
 };
 
 export type AuthState = {
+  user: UserProps | null;
   token: string | null;
   error: number | null;
+  status: {
+    auth: Status;
+    user: Status;
+  };
+};
+
+export type UserProps = {
+  id: number;
+  email: string;
+  role: string;
 };
 
 export type CatalogState = {

@@ -195,6 +195,7 @@
     "email": "E-mail",
     "password": "Пароль",
     "submit": "Продолжить",
+    "submitting": "Входим…",
     "errors": {
       "invalidCredentials": "Неверный e-mail или пароль.",
       "generic": "Что-то пошло не так. Попробуйте ещё раз."

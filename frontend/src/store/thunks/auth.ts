@@ -2,6 +2,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { API_URL } from "../../api";
 import type { AuthData } from "./types";
+import type { UserProps } from "../slices/types";
 
 export const login = createAsyncThunk(
   "auth/login",
@@ -21,3 +22,13 @@ export const login = createAsyncThunk(
     }
   },
 );
+
+export const getMe = createAsyncThunk("auth/getMe", async () => {
+  try {
+    const res = await axios.get<UserProps>(`${API_URL}/api/auth/me`);
+    return res.data;
+  } catch (err) {
+    localStorage.removeItem("token");
+    throw err;
+  }
+});

@@ -192,6 +192,7 @@
     "email": "E-mail",
     "password": "Parolă",
     "submit": "Continuă",
+    "submitting": "Se conectează…",
     "errors": {
       "invalidCredentials": "E-mail sau parolă greșită.",
       "generic": "Ceva n-a mers bine. Încearcă din nou."
