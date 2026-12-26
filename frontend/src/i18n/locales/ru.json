@@ -200,5 +200,17 @@
       "invalidCredentials": "Неверный e-mail или пароль.",
       "generic": "Что-то пошло не так. Попробуйте ещё раз."
     }
+  },
+  "admin": {
+    "nav": {
+      "brands": "Бренды",
+      "categories": "Категории",
+      "products": "Товары",
+      "visitWebsite": "Перейти на сайт",
+      "logout": "Выйти"
+    }
+  },
+  "common": {
+    "loading": "Загрузка…"
   }
 }

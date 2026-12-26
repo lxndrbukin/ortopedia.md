@@ -194,5 +194,17 @@
       "invalidCredentials": "Wrong email or password.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "admin": {
+    "nav": {
+      "brands": "Brands",
+      "categories": "Categories",
+      "products": "Products",
+      "visitWebsite": "Visit website",
+      "logout": "Log out"
+    }
+  },
+  "common": {
+    "loading": "Loading…"
   }
 }

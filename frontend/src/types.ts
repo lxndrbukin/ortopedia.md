@@ -34,3 +34,9 @@ export interface SocialLink {
   label: string;
   href: string;
 }
+
+export interface AdminLink {
+  href: string;
+  icon: string;
+  label: "brands" | "categories" | "products";
+}

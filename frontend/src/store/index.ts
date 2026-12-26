@@ -17,6 +17,7 @@ export type AppDispatch = typeof store.dispatch;
 export * from "./slices/types";
 export * from "./slices/systemSlice";
 export * from "./slices/catalogSlice";
+export * from "./slices/authSlice";
 
 export * from "./thunks/categories";
 export * from "./thunks/products";

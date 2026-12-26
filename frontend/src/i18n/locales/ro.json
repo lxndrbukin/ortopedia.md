@@ -197,5 +197,17 @@
       "invalidCredentials": "E-mail sau parolă greșită.",
       "generic": "Ceva n-a mers bine. Încearcă din nou."
     }
+  },
+  "admin": {
+    "nav": {
+      "brands": "Branduri",
+      "categories": "Categorii",
+      "products": "Produse",
+      "visitWebsite": "Vezi site-ul",
+      "logout": "Deconectare"
+    }
+  },
+  "common": {
+    "loading": "Se încarcă…"
   }
 }

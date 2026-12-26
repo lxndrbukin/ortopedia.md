@@ -3,7 +3,7 @@ import App from "../App";
 import Home from "../pages/Home";
 import Catalog from "../pages/Catalog";
 import Product from "../pages/Product";
-import Auth from "../pages/Auth";
+import Admin from "../pages/Admin";
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +26,6 @@ export const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    element: <Auth />,
+    element: <Admin />,
   },
 ]);

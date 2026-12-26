@@ -1,4 +1,4 @@
-import type { SocialLink, Store } from "../types";
+import type { SocialLink, Store, AdminLink } from "../types";
 import type { Season } from "../store";
 
 export const CONTACT = {
@@ -37,3 +37,21 @@ export const SOCIALS: SocialLink[] = [
 ];
 
 export const SEASONS: Array<Season> = ["winter", "autumn-spring", "summer"];
+
+export const ADMIN_LINKS: Array<AdminLink> = [
+  {
+    label: "brands",
+    icon: "fa-solid fa-tag",
+    href: "/admin/brands",
+  },
+  {
+    label: "categories",
+    icon: "fa-solid fa-layer-group",
+    href: "/admin/categories",
+  },
+  {
+    label: "products",
+    icon: "fa-solid fa-box-open",
+    href: "/admin/products",
+  },
+];
