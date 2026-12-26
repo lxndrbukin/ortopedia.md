@@ -6,6 +6,7 @@ import {
   getProduct,
   getRelatedProducts,
   getSizes,
+  getPriceRange,
 } from "../thunks/products";
 import { getBrands } from "../thunks/brands";
 
@@ -21,6 +22,10 @@ const initialState: CatalogState = {
   brands: [],
   product: null,
   sizes: [],
+  priceRange: {
+    min: null,
+    max: null,
+  },
   status: {
     categories: "idle",
     products: "idle",
@@ -106,6 +111,9 @@ const catalogSlice = createSlice({
     });
     builder.addCase(getSizes.fulfilled, (state, action) => {
       state.sizes = action.payload;
+    });
+    builder.addCase(getPriceRange.fulfilled, (state, action) => {
+      state.priceRange = action.payload;
     });
   },
 });

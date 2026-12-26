@@ -3,9 +3,15 @@ export type Status = "idle" | "loading" | "succeeded" | "failed";
 export type Season = "winter" | "autumn-spring" | "summer";
 export type Gender = "F" | "M";
 export type Sort = "newest" | "price-asc" | "price-desc";
+export type PriceRange = { min: number | null; max: number | null };
 
 export type SystemState = {
   lang: Language;
+};
+
+export type AuthState = {
+  token: string | null;
+  error: number | null;
 };
 
 export type CatalogState = {
@@ -15,6 +21,10 @@ export type CatalogState = {
   brands: Array<BrandProps>;
   product: ProductProps | null;
   sizes: Array<number>;
+  priceRange: {
+    min: number | null;
+    max: number | null;
+  };
   status: {
     categories: Status;
     products: Status;

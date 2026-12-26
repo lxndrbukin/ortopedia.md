@@ -30,6 +30,8 @@ export default function Catalog(): JSX.Element {
   const gender = (searchParams.get("gender") as Gender) || undefined;
   const sort = (searchParams.get("sort") as Sort) || undefined;
   const size = searchParams.get("size") || undefined;
+  const minPrice = Number(searchParams.get("minPrice")) || undefined;
+  const maxPrice = Number(searchParams.get("maxPrice")) || undefined;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -68,6 +70,8 @@ export default function Catalog(): JSX.Element {
         gender,
         sort,
         size: productSize,
+        minPrice,
+        maxPrice,
       }),
     );
   }, [
@@ -82,6 +86,8 @@ export default function Catalog(): JSX.Element {
     gender,
     sort,
     size,
+    minPrice,
+    maxPrice,
   ]);
 
   const activeFilters: Array<ActiveFilter> = [];
@@ -114,6 +120,13 @@ export default function Catalog(): JSX.Element {
       label: t("catalog.filters.sizeChip", { size }),
     });
   }
+  if (minPrice && maxPrice) {
+    activeFilters.push({
+      key: "priceRange",
+      value: `${minPrice}-${maxPrice}`,
+      label: t("product.priceRange", { min: minPrice, max: maxPrice }),
+    });
+  }
 
   const goToPage = (newPage: number) => {
     const next = new URLSearchParams(searchParams);
@@ -130,6 +143,10 @@ export default function Catalog(): JSX.Element {
 
   const removeFilter = (filter: ActiveFilter) => {
     const next = new URLSearchParams(searchParams);
+    if (filter.key === "priceRange") {
+      next.delete("minPrice");
+      next.delete("maxPrice");
+    }
     next.delete(filter.key, filter.value);
     next.delete("page");
     setSearchParams(next);
@@ -137,10 +154,13 @@ export default function Catalog(): JSX.Element {
 
   const clearFilters = () => {
     const next = new URLSearchParams(searchParams);
+    next.delete("minPrice");
+    next.delete("maxPrice");
     next.delete("brandId");
     next.delete("season");
     next.delete("gender");
     next.delete("page");
+    next.delete("size");
     setSearchParams(next);
   };
 

@@ -12,4 +12,11 @@ export type PaginatedProductsParams = {
   gender?: Gender;
   sort?: Sort;
   size?: number;
+  minPrice?: number;
+  maxPrice?: number;
+};
+
+export type AuthData = {
+  email: string;
+  password: string;
 };

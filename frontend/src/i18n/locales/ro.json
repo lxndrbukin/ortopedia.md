@@ -128,6 +128,7 @@
       "gender": "Pentru cine",
       "sizes": "Mărimi",
       "sizeChip": "Mărimea {{size}}",
+      "price": "Preț",
       "brands": "Branduri",
       "season": "Sezon",
       "genderF": "Fete",
@@ -182,5 +183,18 @@
       "about": "Despre noi"
     },
     "copyright": "© {{year}} Ortopedia SRL. Toate drepturile rezervate."
+  },
+  "auth": {
+    "panelTitle": "Totul pentru site",
+    "panelText": "Produse, categorii și branduri, toate într-un singur loc.",
+    "title": "Autentificare",
+    "subtitle": "Doar pentru echipa Ortopedia",
+    "email": "E-mail",
+    "password": "Parolă",
+    "submit": "Continuă",
+    "errors": {
+      "invalidCredentials": "E-mail sau parolă greșită.",
+      "generic": "Ceva n-a mers bine. Încearcă din nou."
+    }
   }
 }

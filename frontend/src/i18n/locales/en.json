@@ -125,6 +125,7 @@
       "gender": "Shopping for",
       "sizes": "Sizes",
       "sizeChip": "Size {{size}}",
+      "price": "Price",
       "brands": "Brands",
       "season": "Season",
       "genderF": "Girls",
@@ -179,5 +180,18 @@
       "about": "About us"
     },
     "copyright": "© {{year}} Ortopedia SRL. All rights reserved."
+  },
+  "auth": {
+    "panelTitle": "Everything for the website",
+    "panelText": "Products, categories and brands, all in one place.",
+    "title": "Sign in",
+    "subtitle": "Only for Ortopedia staff",
+    "email": "E-mail",
+    "password": "Password",
+    "submit": "Continue",
+    "errors": {
+      "invalidCredentials": "Wrong email or password.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
