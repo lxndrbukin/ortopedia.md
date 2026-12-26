@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 import system from "./slices/systemSlice";
+import auth from "./slices/authSlice";
 import catalog from "./slices/catalogSlice";
 
 export const store = configureStore({
   reducer: {
     system,
+    auth,
     catalog,
   },
 });
@@ -19,5 +21,6 @@ export * from "./slices/catalogSlice";
 export * from "./thunks/categories";
 export * from "./thunks/products";
 export * from "./thunks/brands";
+export * from "./thunks/auth";
 
 export * from "./hooks";

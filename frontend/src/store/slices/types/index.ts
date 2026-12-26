@@ -9,6 +9,11 @@ export type SystemState = {
   lang: Language;
 };
 
+export type AuthState = {
+  token: string | null;
+  error: number | null;
+};
+
 export type CatalogState = {
   categories: Array<CategoryProps>;
   products: PaginatedProducts;

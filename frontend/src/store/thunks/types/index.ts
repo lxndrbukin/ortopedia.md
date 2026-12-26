@@ -15,3 +15,8 @@ export type PaginatedProductsParams = {
   minPrice?: number;
   maxPrice?: number;
 };
+
+export type AuthData = {
+  email: string;
+  password: string;
+};

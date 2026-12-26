@@ -194,6 +194,10 @@
     "subtitle": "Только для сотрудников Ortopedia",
     "email": "E-mail",
     "password": "Пароль",
-    "submit": "Продолжить"
+    "submit": "Продолжить",
+    "errors": {
+      "invalidCredentials": "Неверный e-mail или пароль.",
+      "generic": "Что-то пошло не так. Попробуйте ещё раз."
+    }
   }
 }

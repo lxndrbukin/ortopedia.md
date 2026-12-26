@@ -188,6 +188,10 @@
     "subtitle": "Only for Ortopedia staff",
     "email": "E-mail",
     "password": "Password",
-    "submit": "Continue"
+    "submit": "Continue",
+    "errors": {
+      "invalidCredentials": "Wrong email or password.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

@@ -191,6 +191,10 @@
     "subtitle": "Doar pentru echipa Ortopedia",
     "email": "E-mail",
     "password": "Parolă",
-    "submit": "Continuă"
+    "submit": "Continuă",
+    "errors": {
+      "invalidCredentials": "E-mail sau parolă greșită.",
+      "generic": "Ceva n-a mers bine. Încearcă din nou."
+    }
   }
 }

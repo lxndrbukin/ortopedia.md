@@ -1771,6 +1771,7 @@ ol {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    margin-bottom: var(--space-3);
 }
 
 .auth form .form-input {
@@ -1804,6 +1805,12 @@ ol {
     color: #ffffff;
     font-size: var(--text-lg);
     cursor: pointer;
+}
+
+.error-message-box i {
+    flex-shrink: 0;
+    font-size: var(--text-base);
+    line-height: inherit;
 }
 
 /* =========================================================
@@ -1849,4 +1856,33 @@ ol {
 .product-page-error {
     padding: var(--space-12) 0;
     text-align: center;
+}
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
+}
+
+.alert.error {
+    border: 1px solid color-mix(in srgb, var(--color-danger) 25%, transparent);
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.alert.success {
+    border: 1px solid color-mix(in srgb, var(--color-success) 25%, transparent);
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.alert i {
+    flex-shrink: 0;
+    font-size: var(--text-base);
+    line-height: inherit;
 }
