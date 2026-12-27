@@ -34,12 +34,44 @@ public class CategoriesController : ControllerBase
         IQueryable<Category> query = _db.Categories.Where(c => c.Id == id);
         var category = await ToCategoryDtos(query, lang).FirstOrDefaultAsync();
 
-        if (category == null)
-        {
-            return NotFound();
-        }
+        if (category == null) return NotFound();
 
         return category;
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpGet("{id}/edit")]
+    public async Task<ActionResult<CategoryEditDto>> GetForEditAsync(int id)
+    {
+        var category = await _db.Categories.Where(c => c.Id == id)
+                                            .Include(c => c.Translations)
+                                            .Include(c => c.Images)
+                                            .FirstOrDefaultAsync();
+
+        if (category == null) return NotFound();
+
+        return new CategoryEditDto
+        {
+            Id = category.Id,
+            Slug = category.Slug,
+            Order = category.Order,
+            Translations = category.Translations
+                            .Select(t => new CreateCategoryTranslationDto
+                            {
+                                Language = t.Language,
+                                Name = t.Name
+                            })
+                            .ToList(),
+            Images = category.Images
+                            .OrderBy(i => i.Order)
+                            .Select(i => new ImageDto
+                            {
+                                Id = i.Id,
+                                ImageUrl = i.ImageUrl
+                            })
+                            .ToList()
+        };
+
     }
 
     [Authorize(Roles = "admin")]
