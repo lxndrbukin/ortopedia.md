@@ -1,6 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { CatalogState } from "./types";
-import { getCategories } from "../thunks/categories";
+import {
+  createCategory,
+  getCategories,
+  uploadCategoryImage,
+} from "../thunks/categories";
 import {
   getProducts,
   getProduct,
@@ -89,6 +93,17 @@ const catalogSlice = createSlice({
     builder.addCase(getCategories.rejected, (state, action) => {
       state.status.categories = "failed";
       state.error.categories = action.error.message ?? "Unknown error";
+    });
+    builder.addCase(createCategory.fulfilled, (state, action) => {
+      state.categories.push(action.payload);
+    });
+    builder.addCase(uploadCategoryImage.fulfilled, (state, action) => {
+      const updated = state.categories.map((cat) => {
+        return cat.id === action.meta.arg.id
+          ? { ...cat, images: [...cat.images, action.payload.imageUrl] }
+          : cat;
+      });
+      state.categories = updated;
     });
     builder.addCase(getProducts.fulfilled, (state, action) => {
       state.products = action.payload;

@@ -13,6 +13,7 @@ import Alert from "../../components/UI/Alert";
 
 export default function Brands(): JSX.Element {
   const { t } = useTranslation();
+
   const [error, setError] = useState<number | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [draftName, setDraftName] = useState<string>("");

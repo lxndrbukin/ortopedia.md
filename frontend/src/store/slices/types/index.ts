@@ -59,6 +59,13 @@ export type CategoryProps = {
   images: Array<string>;
 };
 
+export type CategoryEditProps = {
+  id: number;
+  slug: string;
+  translations: Array<{ language: string; name: string }>;
+  images: Array<{ id: number; imageUrl: string }>;
+};
+
 export type ProductProps = {
   id: number;
   minPrice: number | null;

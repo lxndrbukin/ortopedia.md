@@ -1842,6 +1842,7 @@ ol {
     display: grid;
     grid-template-columns: 250px 1fr;
     min-height: 100dvh;
+    background-color: var(--color-surface-tint);
 }
 
 .admin-sidebar {
@@ -1943,15 +1944,21 @@ ol {
 
 .admin-page-header button {
     padding: var(--space-4) var(--space-5);
-    border: 2px solid var(--color-primary);
     border-radius: var(--radius-md);
+    border: 0;
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    background-color: transparent;
-    display: flex;
+    background-color: var(--color-primary);
     gap: var(--space-2);
-    color: var(--color-primary);
+    color: #ffffff;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.admin-page-header button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .admin-page-header h1 {
@@ -1988,6 +1995,11 @@ ol {
     border-top: 1px solid var(--color-divider);
     color: var(--color-text);
     vertical-align: middle;
+}
+
+.admin-page td img {
+    height: 40px;
+    border-radius: var(--radius-xs);
 }
 
 .admin-page tbody tr {
@@ -2072,6 +2084,242 @@ ol {
 
 .admin-page tbody tr:has(input) {
     background-color: var(--color-surface-tint);
+}
+
+.admin-page section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6);
+}
+
+.admin-page-categories,
+.admin-page-form {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg);
+}
+
+.admin-page-categories {
+    flex: 1 1 320px;
+}
+
+.admin-page-form {
+    flex: 2 1 480px;
+}
+
+.admin-page-categories h2,
+.admin-page-form h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-black);
+    color: var(--color-heading);
+}
+
+.admin-page-categories p {
+    margin: var(--space-1) 0 var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.admin-page-categories ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+}
+
+.admin-page-categories li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    transition: background-color var(--transition-fast);
+    cursor: pointer;
+}
+
+.admin-page-categories li:hover {
+    background-color: var(--color-surface-tint);
+}
+
+.admin-page-categories li img {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface-product);
+}
+
+.admin-page-categories .order-actions {
+    display: flex;
+    gap: var(--space-1);
+    margin-left: auto;
+}
+
+.admin-page-categories .order-actions > * {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: var(--color-icon-muted);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.admin-page-categories .order-actions > *:hover {
+    background-color: var(--color-surface-accent);
+    color: var(--color-primary);
+}
+
+.admin-page-categories .order-actions > *:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: none;
+}
+
+.admin-page-form form {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
+}
+
+.admin-page-form-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.admin-page-form-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.admin-page-form-input label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-subtle);
+}
+
+.admin-page-form-input input {
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.admin-page-form-input input:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.admin-page-form-image {
+    position: relative;
+    display: block;
+    align-self: start;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.admin-page-form-image input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.admin-page-form-image:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.admin-page-form-image img {
+    transition: opacity var(--transition-fast);
+}
+
+.admin-page-form-image:hover img {
+    opacity: 0.85;
+}
+
+.admin-page-form-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-product);
+}
+
+.admin-page-form .image-placeholder {
+    aspect-ratio: 1;
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-tint);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.admin-page-form .image-placeholder:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-soft);
+}
+
+.admin-page-form form > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 44px;
+    padding: 0 var(--space-6);
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.admin-page-form form > button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+@media (max-width: 640px) {
+    .admin-page-form form {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page-form .image-placeholder,
+    .admin-page-form-image img {
+        max-width: 200px;
+    }
 }
 
 /* =========================================================
