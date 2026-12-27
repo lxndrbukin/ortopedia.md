@@ -205,6 +205,29 @@
       "products": "Produse",
       "visitWebsite": "Vezi site-ul",
       "logout": "Deconectare"
+    },
+    "table": {
+      "id": "ID",
+      "name": "Nume",
+      "actions": "Acțiuni",
+      "edit": "Editează {{name}}",
+      "delete": "Șterge {{name}}",
+      "save": "Salvează {{name}}",
+      "cancel": "Anulează editarea {{name}}"
+    },
+    "errors": {
+      "generic": "Ceva n-a mers bine. Încearcă din nou."
+    },
+    "brands": {
+      "title": "Branduri",
+      "new": "Brand nou",
+      "confirmCreate": "Adaugi brandul {{name}}?",
+      "confirmDelete": "Ștergi brandul {{name}}?",
+      "confirmUpdate": "Redenumești {{name}} în {{newName}}?",
+      "nameLabel": "Numele brandului",
+      "errors": {
+        "hasProducts": "Acest brand are încă produse. Mută-le sau șterge-le mai întâi."
+      }
     }
   },
   "common": {
