@@ -6,16 +6,21 @@ import Alert from "../UI/Alert";
 export default function AuthForm(): JSX.Element {
   const dispatch = useAppDispatch();
   const error = useAppSelector((state) => state.auth.error);
+  const status = useAppSelector((state) => state.auth.status.auth);
 
   const { t } = useTranslation();
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
-    dispatch(login({ email, password }));
+    try {
+      await dispatch(login({ email, password })).unwrap();
+    } catch {
+      // error is stored in the auth slice and shown by the <Alert />
+    }
   };
 
   return (
@@ -41,7 +46,9 @@ export default function AuthForm(): JSX.Element {
             required
           />
         </div>
-        <button type="submit">{t("auth.submit")}</button>
+        <button disabled={status === "loading"} type="submit">
+          {status === "loading" ? t("auth.submitting") : t("auth.submit")}
+        </button>
       </form>
       {error && (
         <Alert

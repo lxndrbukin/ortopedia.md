@@ -189,9 +189,45 @@
     "email": "E-mail",
     "password": "Password",
     "submit": "Continue",
+    "submitting": "Signing in…",
     "errors": {
       "invalidCredentials": "Wrong email or password.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "admin": {
+    "nav": {
+      "brands": "Brands",
+      "categories": "Categories",
+      "products": "Products",
+      "visitWebsite": "Visit website",
+      "logout": "Log out"
+    },
+    "table": {
+      "id": "ID",
+      "name": "Name",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}",
+      "save": "Save {{name}}",
+      "cancel": "Cancel editing {{name}}"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
+    "brands": {
+      "title": "Brands",
+      "new": "New brand",
+      "confirmCreate": "Add the brand {{name}}?",
+      "confirmDelete": "Delete the brand {{name}}?",
+      "confirmUpdate": "Rename {{name}} to {{newName}}?",
+      "nameLabel": "Brand name",
+      "errors": {
+        "hasProducts": "This brand still has products. Move or delete them first."
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading…"
   }
 }

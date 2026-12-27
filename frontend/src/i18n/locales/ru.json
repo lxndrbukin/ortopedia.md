@@ -195,9 +195,45 @@
     "email": "E-mail",
     "password": "Пароль",
     "submit": "Продолжить",
+    "submitting": "Входим…",
     "errors": {
       "invalidCredentials": "Неверный e-mail или пароль.",
       "generic": "Что-то пошло не так. Попробуйте ещё раз."
     }
+  },
+  "admin": {
+    "nav": {
+      "brands": "Бренды",
+      "categories": "Категории",
+      "products": "Товары",
+      "visitWebsite": "Перейти на сайт",
+      "logout": "Выйти"
+    },
+    "table": {
+      "id": "ID",
+      "name": "Название",
+      "actions": "Действия",
+      "edit": "Изменить {{name}}",
+      "delete": "Удалить {{name}}",
+      "save": "Сохранить {{name}}",
+      "cancel": "Отменить изменение {{name}}"
+    },
+    "errors": {
+      "generic": "Что-то пошло не так. Попробуйте ещё раз."
+    },
+    "brands": {
+      "title": "Бренды",
+      "new": "Новый бренд",
+      "confirmCreate": "Добавить бренд {{name}}?",
+      "confirmDelete": "Удалить бренд {{name}}?",
+      "confirmUpdate": "Переименовать {{name}} в {{newName}}?",
+      "nameLabel": "Название бренда",
+      "errors": {
+        "hasProducts": "У этого бренда ещё есть товары. Сначала перенесите или удалите их."
+      }
+    }
+  },
+  "common": {
+    "loading": "Загрузка…"
   }
 }

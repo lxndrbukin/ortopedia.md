@@ -8,7 +8,12 @@ import {
   getSizes,
   getPriceRange,
 } from "../thunks/products";
-import { getBrands } from "../thunks/brands";
+import {
+  getBrands,
+  createBrand,
+  deleteBrand,
+  updateBrand,
+} from "../thunks/brands";
 
 const initialState: CatalogState = {
   categories: [],
@@ -58,6 +63,20 @@ const catalogSlice = createSlice({
     builder.addCase(getBrands.rejected, (state, action) => {
       state.status.brands = "failed";
       state.error.brands = action.error.message ?? "Unknown error";
+    });
+    builder.addCase(createBrand.fulfilled, (state, action) => {
+      state.brands.push(action.payload);
+    });
+    builder.addCase(updateBrand.fulfilled, (state, action) => {
+      const updated = state.brands.map((brand) => {
+        return brand.id === action.payload.id
+          ? { ...brand, name: action.payload.name }
+          : brand;
+      });
+      state.brands = updated;
+    });
+    builder.addCase(deleteBrand.fulfilled, (state, action) => {
+      state.brands = state.brands.filter((b) => b.id !== action.payload);
     });
     builder.addCase(getCategories.fulfilled, (state, action) => {
       state.categories = action.payload;
