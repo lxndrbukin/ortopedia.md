@@ -21,7 +21,7 @@ public class BrandsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<BrandDto>>> GetAllAsync()
     {
-        IQueryable<Brand> query = _db.Brands.OrderBy(b => b.Name);
+        IQueryable<Brand> query = _db.Brands.OrderBy(b => b.Id);
         return await ToBrandDtos(query).ToListAsync();
     }
 
