@@ -191,7 +191,7 @@ public class CategoriesController : ControllerBase
 
     [Authorize(Roles = "admin")]
     [HttpPost("{id}/images")]
-    public async Task<ActionResult<CategoryDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
+    public async Task<ActionResult<ImageDto>> AddImageAsync(int id, IFormFile file)
     {
         var category = await _db.Categories.FindAsync(id);
 
@@ -230,14 +230,16 @@ public class CategoriesController : ControllerBase
         _db.CategoryImages.Add(categoryImage);
         await _db.SaveChangesAsync();
 
-        return await ToCategoryDtos(_db.Categories
-                                        .Where(c => c.Id == id), lang)
-                                        .FirstAsync();
+        return new ImageDto
+        {
+            Id = categoryImage.Id,
+            ImageUrl = categoryImage.ImageUrl
+        };
     }
 
     [Authorize(Roles = "admin")]
     [HttpDelete("{id}/images/{imageId}")]
-    public async Task<ActionResult<CategoryDto>> DeleteImageAsync(int id, int imageId, string lang = "ro")
+    public async Task<ActionResult> DeleteImageAsync(int id, int imageId)
     {
         var image = await _db.CategoryImages
                                     .Where(i => i.Id == imageId
@@ -251,9 +253,7 @@ public class CategoriesController : ControllerBase
 
         await _storage.DeleteAsync(image.ImageUrl);
 
-        return await ToCategoryDtos(_db.Categories
-                                        .Where(c => c.Id == id), lang)
-                                        .FirstAsync();
+        return NoContent();
     }
 
     private static IQueryable<CategoryDto> ToCategoryDtos(IQueryable<Category> query, string lang)
