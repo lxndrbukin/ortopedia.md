@@ -20,3 +20,8 @@ export type AuthData = {
   email: string;
   password: string;
 };
+
+export type CreateCategoryProps = {
+  slug: string;
+  translations: Array<{ language: string; name: string }>;
+};
