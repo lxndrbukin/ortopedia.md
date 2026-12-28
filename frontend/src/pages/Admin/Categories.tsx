@@ -4,6 +4,7 @@ import {
   useAppDispatch,
   useAppSelector,
   getCategories,
+  reorderCategories,
   type CategoryProps,
 } from "../../store";
 import CategoryForm from "./CategoryForm";
@@ -23,17 +24,45 @@ export default function Categories(): JSX.Element {
     dispatch(getCategories(lang));
   }, [dispatch, lang]);
 
+  const handleMove = async (from: number, to: number) => {
+    const ids = categories.map((c) => c.id);
+    const temp = ids[from];
+    ids[from] = ids[to];
+    ids[to] = temp;
+
+    try {
+      await dispatch(reorderCategories({ categoryIds: ids })).unwrap();
+      setError(null);
+    } catch (err) {
+      setError(err as number);
+    }
+  };
+
   const renderCategories = (categories: Array<CategoryProps>) => {
-    return categories.map((cat) => {
+    return categories.map((cat, index) => {
       return (
         <li onClick={() => setEditingId(cat.id)} key={cat.id}>
           <img src={cat.images[0]} alt={cat.name} />
           <span>{cat.name}</span>
           <div className="order-actions">
-            <button type="button">
+            <button
+              disabled={index === 0}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleMove(index, index - 1);
+              }}
+              type="button"
+            >
               <i className="fa-solid fa-arrow-up"></i>
             </button>
-            <button type="button">
+            <button
+              disabled={index === categories.length - 1}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleMove(index, index + 1);
+              }}
+              type="button"
+            >
               <i className="fa-solid fa-arrow-down"></i>
             </button>
           </div>

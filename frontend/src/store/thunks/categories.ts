@@ -81,6 +81,24 @@ export const deleteCategory = createAsyncThunk(
   },
 );
 
+export const reorderCategories = createAsyncThunk(
+  "categories/reorderCategories",
+  async (
+    { categoryIds }: { categoryIds: Array<number> },
+    { rejectWithValue },
+  ) => {
+    try {
+      await axios.put(`${API_URL}/api/categories/order`, { categoryIds });
+      return categoryIds;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
 export const uploadCategoryImage = createAsyncThunk(
   "categories/uploadCategoryImage",
   async ({ id, file }: { id: number; file: File }, { rejectWithValue }) => {

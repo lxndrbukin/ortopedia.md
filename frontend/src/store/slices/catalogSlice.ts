@@ -4,6 +4,7 @@ import {
   createCategory,
   deleteCategory,
   getCategories,
+  reorderCategories,
   updateCategory,
   uploadCategoryImage,
 } from "../thunks/categories";
@@ -110,6 +111,11 @@ const catalogSlice = createSlice({
     builder.addCase(deleteCategory.fulfilled, (state, action) => {
       state.categories = state.categories.filter(
         (cat) => cat.id !== action.payload,
+      );
+    });
+    builder.addCase(reorderCategories.fulfilled, (state, action) => {
+      state.categories.sort(
+        (a, b) => action.payload.indexOf(a.id) - action.payload.indexOf(b.id),
       );
     });
     builder.addCase(uploadCategoryImage.fulfilled, (state, action) => {
