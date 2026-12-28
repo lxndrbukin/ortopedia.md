@@ -2,7 +2,9 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { CatalogState } from "./types";
 import {
   createCategory,
+  deleteCategory,
   getCategories,
+  updateCategory,
   uploadCategoryImage,
 } from "../thunks/categories";
 import {
@@ -97,10 +99,23 @@ const catalogSlice = createSlice({
     builder.addCase(createCategory.fulfilled, (state, action) => {
       state.categories.push(action.payload);
     });
+    builder.addCase(updateCategory.fulfilled, (state, action) => {
+      const updated = state.categories.map((cat) => {
+        return cat.id === action.payload.id
+          ? { ...cat, ...action.payload }
+          : cat;
+      });
+      state.categories = updated;
+    });
+    builder.addCase(deleteCategory.fulfilled, (state, action) => {
+      state.categories = state.categories.filter(
+        (cat) => cat.id !== action.payload,
+      );
+    });
     builder.addCase(uploadCategoryImage.fulfilled, (state, action) => {
       const updated = state.categories.map((cat) => {
         return cat.id === action.meta.arg.id
-          ? { ...cat, images: [...cat.images, action.payload.imageUrl] }
+          ? { ...cat, images: [action.payload.imageUrl] }
           : cat;
       });
       state.categories = updated;

@@ -225,6 +225,24 @@
       "errors": {
         "hasProducts": "This brand still has products. Move or delete them first."
       }
+    },
+    "categories": {
+      "title": "Categories",
+      "new": "New category",
+      "editTitle": "Edit category",
+      "orderTitle": "Order on site",
+      "orderText": "The arrows change the order in the menu and on the main page.",
+      "nameRo": "Name in Romanian",
+      "nameRu": "Name in Russian",
+      "slug": "Slug",
+      "photo": "Photo",
+      "submit": "Save",
+      "delete": "Delete",
+      "confirmDelete": "Delete the category {{name}}?",
+      "errors": {
+        "slugTaken": "This slug is already used by another category.",
+        "hasProducts": "This category still has products. Move or delete them first."
+      }
     }
   },
   "common": {
