@@ -5,6 +5,7 @@ using Ortopedia.Api.Models;
 using Ortopedia.Api.Data;
 using Ortopedia.Api.Dtos;
 using Ortopedia.Api.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ortopedia.Api.Controllers;
 
@@ -158,6 +159,35 @@ public class CategoriesController : ControllerBase
         var result = await ToCategoryDtos(_db.Categories.Where(c => c.Id == id), lang).FirstAsync();
 
         return result;
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPut("order")]
+    public async Task<ActionResult> UpdateOrderAsync(
+        ReorderCategoriesDto dto
+    )
+    {
+        var categories = await _db.Categories.ToListAsync();
+
+        if (categories.Count != dto.CategoryIds.Count)
+        {
+            return BadRequest("The list must contain every category once");
+        }
+
+        if (!categories.All(c => dto.CategoryIds.Contains(c.Id)))
+        {
+            return BadRequest("The list must contain every category once");
+        }
+
+        for (int i = 0; i < dto.CategoryIds.Count; i++)
+        {
+            var category = categories.First(c => c.Id == dto.CategoryIds[i]);
+            category.Order = i + 1;
+        }
+
+        await _db.SaveChangesAsync();
+
+        return NoContent();
     }
 
     [Authorize(Roles = "admin")]
