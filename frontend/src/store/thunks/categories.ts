@@ -2,7 +2,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { API_URL } from "../../api";
 import type { CategoryProps } from "../slices/types";
-import type { CreateCategoryProps } from "./types";
+import type { CategoryBodyProps } from "./types";
 
 export const getCategories = createAsyncThunk(
   "categories/getCategories",
@@ -17,7 +17,7 @@ export const getCategories = createAsyncThunk(
 export const createCategory = createAsyncThunk(
   "categories/createCategory",
   async (
-    { data, lang }: { data: CreateCategoryProps; lang: string },
+    { data, lang }: { data: CategoryBodyProps; lang: string },
     { rejectWithValue },
   ) => {
     try {
@@ -40,6 +40,47 @@ export const createCategory = createAsyncThunk(
   },
 );
 
+export const updateCategory = createAsyncThunk(
+  "categories/updateCategory",
+  async (
+    { id, data, lang }: { id: number; data: CategoryBodyProps; lang: string },
+    { rejectWithValue },
+  ) => {
+    try {
+      const res = await axios.put<CategoryProps>(
+        `${API_URL}/api/categories/${id}`,
+        data,
+        {
+          params: {
+            lang,
+          },
+        },
+      );
+      return res.data;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
+export const deleteCategory = createAsyncThunk(
+  "categories/deleteCategory",
+  async (id: number, { rejectWithValue }) => {
+    try {
+      await axios.delete(`${API_URL}/api/categories/${id}`);
+      return id;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
 export const uploadCategoryImage = createAsyncThunk(
   "categories/uploadCategoryImage",
   async ({ id, file }: { id: number; file: File }, { rejectWithValue }) => {
@@ -51,6 +92,24 @@ export const uploadCategoryImage = createAsyncThunk(
         formData,
       );
       return res.data;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
+export const deleteCategoryImage = createAsyncThunk(
+  "categories/deleteCategoryImage",
+  async (
+    { id, imageId }: { id: number; imageId: number },
+    { rejectWithValue },
+  ) => {
+    try {
+      await axios.delete(`${API_URL}/api/categories/${id}/images/${imageId}`);
+      return id;
     } catch (err) {
       if (axios.isAxiosError(err) && err.response) {
         return rejectWithValue(err.response.status);

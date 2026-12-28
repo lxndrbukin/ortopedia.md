@@ -21,7 +21,7 @@ export type AuthData = {
   password: string;
 };
 
-export type CreateCategoryProps = {
+export type CategoryBodyProps = {
   slug: string;
   translations: Array<{ language: string; name: string }>;
 };

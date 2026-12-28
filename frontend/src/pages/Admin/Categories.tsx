@@ -45,26 +45,37 @@ export default function Categories(): JSX.Element {
   return (
     <div className="container admin-page">
       <header className="admin-page-header">
-        <h1>Categories</h1>
+        <h1>{t("admin.categories.title")}</h1>
         <button type="button" onClick={() => setEditingId(null)}>
           <i className="fa-solid fa-plus"></i>
-          <span>New Category</span>
+          <span>{t("admin.categories.new")}</span>
         </button>
       </header>
       {error && (
         <Alert
           className="error"
           icon="fa-regular fa-circle-xmark"
-          message={t("admin.errors.generic")}
+          message={
+            error === 409
+              ? t("admin.categories.errors.slugTaken")
+              : error === 4091
+                ? t("admin.categories.errors.hasProducts")
+                : t("admin.errors.generic")
+          }
         />
       )}
       <section>
         <div className="admin-page-categories">
-          <h2>Order on site</h2>
-          <p>The arrows change the order in the menu and on the main page.</p>
+          <h2>{t("admin.categories.orderTitle")}</h2>
+          <p>{t("admin.categories.orderText")}</p>
           <ul>{renderCategories(categories)}</ul>
         </div>
-        <CategoryForm key={editingId} id={editingId} setError={setError} />
+        <CategoryForm
+          key={editingId}
+          id={editingId}
+          setEditingId={setEditingId}
+          setError={setError}
+        />
       </section>
     </div>
   );

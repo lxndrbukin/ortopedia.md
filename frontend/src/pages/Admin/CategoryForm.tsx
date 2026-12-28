@@ -10,20 +10,27 @@ import {
   useAppDispatch,
   useAppSelector,
   createCategory,
+  updateCategory,
+  deleteCategory,
   uploadCategoryImage,
+  deleteCategoryImage,
 } from "../../store";
 import axios from "axios";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
 import { type CategoryEditProps } from "../../store";
 import { API_URL } from "../../api";
+import { useTranslation } from "react-i18next";
 
 export default function CategoryForm({
   id,
   setError,
+  setEditingId,
 }: {
   id: number | null;
   setError: Dispatch<SetStateAction<number | null>>;
+  setEditingId: Dispatch<SetStateAction<number | null>>;
 }): JSX.Element {
+  const { t } = useTranslation();
   const [form, setForm] = useState({ nameRO: "", nameRU: "", slug: "" });
   const [images, setImages] = useState<Array<{ id: number; imageUrl: string }>>(
     [],
@@ -34,30 +41,6 @@ export default function CategoryForm({
   const lang = useAppSelector((state) => state.system.lang);
 
   const previewUrl = file ? URL.createObjectURL(file) : images[0]?.imageUrl;
-
-  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const body = {
-      slug: form.slug,
-      translations: [
-        { language: "ro", name: form.nameRO },
-        { language: "ru", name: form.nameRU },
-      ],
-    };
-    try {
-      const created = await dispatch(
-        createCategory({ data: body, lang }),
-      ).unwrap();
-      if (file) {
-        await dispatch(uploadCategoryImage({ id: created.id, file })).unwrap();
-      }
-      setError(null);
-      setForm({ nameRO: "", nameRU: "", slug: "" });
-      setFile(null);
-    } catch (err) {
-      setError(err as number);
-    }
-  };
 
   useEffect(() => {
     if (id) {
@@ -87,13 +70,68 @@ export default function CategoryForm({
     }
   }, [id, setError]);
 
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const body = {
+      slug: form.slug,
+      translations: [
+        { language: "ro", name: form.nameRO },
+        { language: "ru", name: form.nameRU },
+      ],
+    };
+    try {
+      let categoryId: number;
+      if (id) {
+        await dispatch(updateCategory({ id, data: body, lang })).unwrap();
+        categoryId = id;
+      } else {
+        const created = await dispatch(
+          createCategory({ data: body, lang }),
+        ).unwrap();
+        categoryId = created.id;
+      }
+      if (file) {
+        const uploaded = await dispatch(
+          uploadCategoryImage({ id: categoryId, file }),
+        ).unwrap();
+        if (images[0]) {
+          await dispatch(
+            deleteCategoryImage({ id: categoryId, imageId: images[0].id }),
+          ).unwrap();
+        }
+        setImages([uploaded]);
+      }
+      setError(null);
+      if (!id) {
+        setForm({ nameRO: "", nameRU: "", slug: "" });
+        setImages([]);
+      }
+      setFile(null);
+    } catch (err) {
+      setError(err as number);
+    }
+  };
+
+  const handleDelete = async (id: number, name: string) => {
+    if (!window.confirm(t("admin.categories.confirmDelete", { name }))) return;
+    try {
+      await dispatch(deleteCategory(id)).unwrap();
+      setEditingId(null);
+      setError(null);
+    } catch (err) {
+      setError(err === 409 ? 4091 : (err as number));
+    }
+  };
+
   return (
     <div className="admin-page-form">
-      {id ? <h2>Edit category</h2> : <h2>New Category</h2>}
+      <h2>
+        {id ? t("admin.categories.editTitle") : t("admin.categories.new")}
+      </h2>
       <form onSubmit={handleSubmit}>
         <div className="admin-page-form-inputs">
           <div className="admin-page-form-input">
-            <label htmlFor="nameRO">Name in Romanian</label>
+            <label htmlFor="nameRO">{t("admin.categories.nameRo")}</label>
             <input
               onChange={(e) => setForm({ ...form, nameRO: e.target.value })}
               value={form.nameRO}
@@ -103,7 +141,7 @@ export default function CategoryForm({
             />
           </div>
           <div className="admin-page-form-input">
-            <label htmlFor="nameRU">Name in Russian</label>
+            <label htmlFor="nameRU">{t("admin.categories.nameRu")}</label>
             <input
               onChange={(e) => setForm({ ...form, nameRU: e.target.value })}
               value={form.nameRU}
@@ -113,7 +151,7 @@ export default function CategoryForm({
             />
           </div>
           <div className="admin-page-form-input">
-            <label htmlFor="slug">Slug</label>
+            <label htmlFor="slug">{t("admin.categories.slug")}</label>
             <input
               onChange={(e) => setForm({ ...form, slug: e.target.value })}
               value={form.slug}
@@ -127,7 +165,7 @@ export default function CategoryForm({
           {previewUrl ? (
             <img src={previewUrl} alt="image" />
           ) : (
-            <ImagePlaceholder label="photo" />
+            <ImagePlaceholder label={t("admin.categories.photo")} />
           )}
           <input
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
@@ -135,8 +173,20 @@ export default function CategoryForm({
             accept="image/jpeg,image/png,image/webp"
           />
         </label>
-        <button type="submit">Submit</button>
-        <button type="button">Delete</button>
+        <div className="admin-page-form-actions">
+          <button type="submit">{t("admin.categories.submit")}</button>
+          {id && (
+            <button
+              type="button"
+              className="danger"
+              onClick={() =>
+                handleDelete(id, form[lang === "ro" ? "nameRO" : "nameRU"])
+              }
+            >
+              {t("admin.categories.delete")}
+            </button>
+          )}
+        </div>
       </form>
     </div>
   );

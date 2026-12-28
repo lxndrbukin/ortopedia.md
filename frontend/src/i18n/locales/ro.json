@@ -228,6 +228,24 @@
       "errors": {
         "hasProducts": "Acest brand are încă produse. Mută-le sau șterge-le mai întâi."
       }
+    },
+    "categories": {
+      "title": "Categorii",
+      "new": "Categorie nouă",
+      "editTitle": "Editează categoria",
+      "orderTitle": "Ordinea pe site",
+      "orderText": "Săgețile schimbă ordinea în meniu și pe pagina principală.",
+      "nameRo": "Nume în română",
+      "nameRu": "Nume în rusă",
+      "slug": "Slug",
+      "photo": "Fotografie",
+      "submit": "Salvează",
+      "delete": "Șterge",
+      "confirmDelete": "Ștergi categoria {{name}}?",
+      "errors": {
+        "slugTaken": "Acest slug este deja folosit de altă categorie.",
+        "hasProducts": "Această categorie mai are produse. Mută-le sau șterge-le mai întâi."
+      }
     }
   },
   "common": {

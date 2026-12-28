@@ -59,6 +59,11 @@ export type CategoryProps = {
   images: Array<string>;
 };
 
+export type CategoryImageProps = {
+  id: number;
+  imageUrl: string;
+};
+
 export type CategoryEditProps = {
   id: number;
   slug: string;
