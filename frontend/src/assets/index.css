@@ -2,34 +2,34 @@
 
 :root {
     /* ---------- Brand colours ---------- */
-    --color-primary: #0f5a6b; /* buttons, links, logo */
+    --color-primary: #0f5a6b;
     --color-primary-hover: #0a3f4b;
-    --color-highlight: #f2b33d; /* sunflower: logo dot, badges, help cards (use dark text on it) */
+    --color-highlight: #f2b33d;
 
     /* ---------- Text ---------- */
     --color-heading: #10303a;
-    --color-text: #1b2b33; /* body text */
-    --color-text-muted: #3d4f57; /* paragraphs, descriptions */
-    --color-text-subtle: #4a5b63; /* labels, meta, breadcrumbs */
+    --color-text: #1b2b33;
+    --color-text-muted: #3d4f57;
+    --color-text-subtle: #4a5b63;
     --color-text-on-dark: #ffffff;
     --color-text-on-dark-muted: #c8d9de;
 
     /* ---------- Surfaces ---------- */
     --color-bg: #ffffff;
-    --color-surface-tint: #f4f9fa; /* hero, alternating sections */
-    --color-surface-soft: #eef5f6; /* chips, category tiles, selected states */
-    --color-surface-product: #f1f5f6; /* product image backgrounds */
-    --color-surface-accent: #dcebee; /* hero image, article images */
-    --color-surface-dark: #10303a; /* "Why ORTOPEDIA" section */
-    --color-surface-dark-raised: #17414d; /* cards inside the dark section */
+    --color-surface-tint: #f4f9fa;
+    --color-surface-soft: #eef5f6;
+    --color-surface-product: #f1f5f6;
+    --color-surface-accent: #dcebee;
+    --color-surface-dark: #10303a;
+    --color-surface-dark-raised: #17414d;
     --color-footer: #0a2a33;
 
     /* ---------- Borders ---------- */
-    --color-border: #dce6e9; /* cards */
-    --color-border-strong: #c9d6da; /* inputs, size buttons */
-    --color-divider: #e3eaec; /* header line, table rows */
+    --color-border: #dce6e9;
+    --color-border-strong: #c9d6da;
+    --color-divider: #e3eaec;
     --color-border-on-dark: #1f4550;
-    --color-border-on-dark-strong: #3b5c66; /* footer social buttons */
+    --color-border-on-dark-strong: #3b5c66;
 
     /* ---------- Placeholder / icons ---------- */
     --color-icon-muted: #5c7a82;
@@ -40,8 +40,7 @@
     --color-danger: #b3261e;
     --color-danger-bg: #fbeaea;
     /* ---------- Typography ---------- */
-    --font-display:
-        "Nunito", system-ui, sans-serif; /* headings, logo, prices */
+    --font-display: "Nunito", system-ui, sans-serif;
     --font-body: "Inter", system-ui, sans-serif;
 
     --weight-regular: 400;
@@ -49,25 +48,25 @@
     --weight-semibold: 600;
     --weight-bold: 700;
     --weight-extrabold: 800;
-    --weight-black: 900; /* Nunito headings */
+    --weight-black: 900;
 
-    --text-xs: 0.75rem; /* 12px  badges, small labels */
-    --text-sm: 0.875rem; /* 14px  meta, chips */
-    --text-base: 1rem; /* 16px  body */
-    --text-md: 1.0625rem; /* 17px  card titles, intro text */
-    --text-lg: 1.125rem; /* 18px  product names, hero paragraph */
-    --text-xl: 1.375rem; /* 22px  store names */
-    --text-2xl: 1.75rem; /* 28px  product-page section headings */
-    --text-3xl: 2.125rem; /* 34px  section headings */
-    --text-4xl: 2.75rem; /* 44px  page titles (catalogue) */
-    --text-hero: clamp(2.5rem, 5vw, 4rem); /* 40–64px homepage headline */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.0625rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.125rem;
+    --text-4xl: 2.75rem;
+    --text-hero: clamp(2.5rem, 5vw, 4rem);
 
     --leading-tight: 1.1;
     --leading-snug: 1.3;
     --leading-normal: 1.5;
 
-    --tracking-label: 0.04em; /* uppercase meta labels */
-    --tracking-eyebrow: 0.1em; /* uppercase section eyebrows */
+    --tracking-label: 0.04em;
+    --tracking-eyebrow: 0.1em;
 
     /* ---------- Spacing (4px scale) ---------- */
     --space-1: 0.25rem; /* 4px */
@@ -85,25 +84,25 @@
     --space-18: 4.5rem; /* 72px  section padding */
 
     /* ---------- Radius ---------- */
-    --radius-xs: 6px; /* language switch */
-    --radius-sm: 12px; /* inputs, small buttons, icon boxes */
-    --radius-md: 14px; /* main buttons */
-    --radius-lg: 20px; /* cards, product images */
-    --radius-xl: 28px; /* product gallery */
-    --radius-2xl: 32px; /* hero image */
-    --radius-pill: 999px; /* chips, badges, search */
+    --radius-xs: 6px;
+    --radius-sm: 12px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-2xl: 32px;
+    --radius-pill: 999px;
 
     /* ---------- Shadows ---------- */
-    --shadow-float: 0 12px 32px rgb(16 48 58 / 0.14); /* floating hero card */
-    --shadow-bar: 0 -8px 24px rgb(16 48 58 / 0.08); /* mobile bottom bar */
+    --shadow-float: 0 12px 32px rgb(16 48 58 / 0.14);
+    --shadow-bar: 0 -8px 24px rgb(16 48 58 / 0.08);
 
     /* ---------- Layout ---------- */
     --container-max: 1200px;
     --container-padding: var(--space-6);
-    --touch-target: 44px; /* minimum size for anything tappable */
+    --touch-target: 44px;
 
     /* ---------- Focus ---------- */
-    --focus-ring: 0 0 0 3px rgb(242 179 61 / 0.9); /* highlight-coloured, visible on teal and white */
+    --focus-ring: 0 0 0 3px rgb(242 179 61 / 0.9);
 
     /* ---------- Motion ---------- */
     --transition-fast: 150ms ease;
@@ -184,7 +183,6 @@ ol {
     transform: translateY(-2px);
 }
 
-/* Section heading row: title + optional subtitle + optional link */
 .section-header {
     display: flex;
     flex-wrap: wrap;
@@ -212,7 +210,6 @@ ol {
     font-weight: var(--weight-bold);
 }
 
-/* Buttons */
 .button {
     display: inline-flex;
     align-items: center;
@@ -253,7 +250,6 @@ ol {
     border-radius: var(--radius-sm);
 }
 
-/* Photo stand-in */
 .image-placeholder {
     display: flex;
     flex-direction: column;
@@ -269,7 +265,20 @@ ol {
     font-weight: var(--weight-semibold);
 }
 
-/* Logo */
+.thumb {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface-product);
+    color: var(--color-icon-muted);
+}
+
+.thumb .image-placeholder-label {
+    display: none;
+}
+
 .logo-name {
     font-family: var(--font-display);
     font-weight: var(--weight-black);
@@ -1997,7 +2006,7 @@ ol {
     vertical-align: middle;
 }
 
-.admin-page td img {
+.admin-page td img:not(.thumb) {
     height: 40px;
     border-radius: var(--radius-xs);
 }
@@ -2216,7 +2225,9 @@ ol {
     color: var(--color-text-subtle);
 }
 
-.admin-page-form-input input {
+.admin-page-form-input input,
+.admin-page-form-input textarea,
+.admin-page-form-input select {
     width: 100%;
     height: 44px;
     box-sizing: border-box;
@@ -2231,11 +2242,92 @@ ol {
         box-shadow var(--transition-fast);
 }
 
-.admin-page-form-input input:focus-visible {
+.admin-page-form-input input:focus-visible,
+.admin-page-form-input textarea:focus-visible,
+.admin-page-form-input select:focus-visible {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px
         color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.admin-page-form-input textarea {
+    height: auto;
+    min-height: 120px;
+    padding: var(--space-3);
+    resize: vertical;
+}
+
+.admin-page-form-input select {
+    cursor: pointer;
+}
+
+.admin-page section.product-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+}
+
+.product-form-main,
+.product-form-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.product-form-side {
+    position: sticky;
+    top: var(--space-6);
+}
+
+@media (max-width: 960px) {
+    .admin-page section.product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .product-form-side {
+        position: static;
+    }
+}
+
+.product-form .admin-page-form {
+    flex: none;
+}
+
+.product-form .admin-page-form h2 {
+    margin-bottom: var(--space-5);
+}
+
+.admin-page-form-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-5);
+}
+
+.admin-page-form-section + .admin-page-form-section {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-divider);
+}
+
+.admin-page-form-sizes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.admin-page-form-sizes-head,
+.admin-page-form-size {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.admin-page-form-sizes-head span {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-subtle);
 }
 
 .admin-page-form-image {
@@ -2341,6 +2433,20 @@ ol {
 
 .admin-page-form-actions button.danger:focus-visible {
     outline-color: var(--color-danger);
+}
+
+.admin-page-form-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 120px);
+    gap: var(--space-3);
+}
+
+.admin-page-form-photos img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
 }
 
 .products-table table td:nth-child(2) {

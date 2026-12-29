@@ -1,4 +1,5 @@
 import { type JSX, useEffect } from "react";
+import { Link } from "react-router";
 import {
   useAppDispatch,
   useAppSelector,
@@ -25,11 +26,12 @@ export default function Products(): JSX.Element {
           <td>{item.id}</td>
           <td>
             {item.images.length > 0 ? (
-              <img src={item.images[0]} alt="" />
+              <img className="thumb" src={item.images[0]} alt="" />
             ) : (
               <ImagePlaceholder
                 label="Product"
-                className="product-card-image"
+                className="thumb"
+                iconSize={22}
               />
             )}
             <div className="item-info">
@@ -60,10 +62,12 @@ export default function Products(): JSX.Element {
     <div className="container admin-page">
       <header className="admin-page-header">
         <h1>Products</h1>
-        <button type="button">
-          <i className="fa-solid fa-plus"></i>
-          <span>New product</span>
-        </button>
+        <Link to="/admin/products/new">
+          <button type="button">
+            <i className="fa-solid fa-plus"></i>
+            <span>New product</span>
+          </button>
+        </Link>
       </header>
       <section className="products-table">
         <table>
