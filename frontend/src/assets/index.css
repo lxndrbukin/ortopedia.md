@@ -2091,6 +2091,7 @@ ol {
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--space-6);
+    margin-top: var(--space-6);
 }
 
 .admin-page-categories,
@@ -2340,6 +2341,21 @@ ol {
 
 .admin-page-form-actions button.danger:focus-visible {
     outline-color: var(--color-danger);
+}
+
+.products-table table td:nth-child(2) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.products-table table td:nth-child(2) .item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.products-table table td:nth-child(2) .item-info span:nth-child(1) {
+    font-weight: var(--weight-bold);
 }
 
 @media (max-width: 640px) {
