@@ -1,0 +1,85 @@
+import { type JSX, useEffect } from "react";
+import {
+  useAppDispatch,
+  useAppSelector,
+  getProducts,
+  type ProductProps,
+} from "../../store";
+import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
+
+export default function Products(): JSX.Element {
+  // const [error, setError] = useState<number | null>(null);
+
+  const dispatch = useAppDispatch();
+  const lang = useAppSelector((state) => state.system.lang);
+  const { items } = useAppSelector((state) => state.catalog.products);
+
+  useEffect(() => {
+    dispatch(getProducts({ lang }));
+  }, [dispatch, lang]);
+
+  const renderItems = (items: Array<ProductProps>) => {
+    return items.map((item) => {
+      return (
+        <tr key={item.id}>
+          <td>{item.id}</td>
+          <td>
+            {item.images.length > 0 ? (
+              <img src={item.images[0]} alt="" />
+            ) : (
+              <ImagePlaceholder
+                label="Product"
+                className="product-card-image"
+              />
+            )}
+            <div className="item-info">
+              <span>{item.title}</span>
+              <span>{item.brandName}</span>
+            </div>
+          </td>
+          <td>
+            {item.sizes[0] ? item.sizes[0].sizeFrom : ""}-
+            {item.sizes[0] ? item.sizes[0].sizeTo : ""}
+          </td>
+          <td>{item.minPrice}</td>
+          <td>{item.categoryName}</td>
+          <td className="actions">
+            <button type="button">
+              <i className="fa-solid fa-pen"></i>
+            </button>
+            <button type="button" className="danger">
+              <i className="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      );
+    });
+  };
+
+  return (
+    <div className="container admin-page">
+      <header className="admin-page-header">
+        <h1>Products</h1>
+        <button type="button">
+          <i className="fa-solid fa-plus"></i>
+          <span>New product</span>
+        </button>
+      </header>
+      <section className="products-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product</th>
+              <th>Sizes</th>
+              <th>Prices</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>{renderItems(items)}</tbody>
+        </table>
+      </section>
+    </div>
+  );
+}

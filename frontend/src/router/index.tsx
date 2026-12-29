@@ -6,6 +6,7 @@ import Product from "../pages/Product";
 import Admin from "../pages/Admin";
 import Brands from "../pages/Admin/Brands";
 import Categories from "../pages/Admin/Categories";
+import Products from "../pages/Admin/Products";
 
 export const router = createBrowserRouter([
   {
@@ -37,6 +38,10 @@ export const router = createBrowserRouter([
       {
         path: "categories",
         element: <Categories />,
+      },
+      {
+        path: "products",
+        element: <Products />,
       },
     ],
   },
