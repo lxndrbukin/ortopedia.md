@@ -1,15 +1,17 @@
-import { type JSX, useEffect } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
   useAppDispatch,
   useAppSelector,
   getProducts,
+  deleteProduct,
   type ProductProps,
 } from "../../store";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
+import Alert from "../../components/UI/Alert";
 
 export default function Products(): JSX.Element {
-  // const [error, setError] = useState<number | null>(null);
+  const [error, setError] = useState<number | null>(null);
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -18,6 +20,16 @@ export default function Products(): JSX.Element {
   useEffect(() => {
     dispatch(getProducts({ lang }));
   }, [dispatch, lang]);
+
+  const handleDelete = async (id: number) => {
+    if (!window.confirm("Do you want to delete this item?")) return;
+    try {
+      await dispatch(deleteProduct(id)).unwrap();
+      setError(null);
+    } catch (err) {
+      setError(err as number);
+    }
+  };
 
   const renderItems = (items: Array<ProductProps>) => {
     return items.map((item) => {
@@ -46,10 +58,14 @@ export default function Products(): JSX.Element {
           <td>{item.minPrice}</td>
           <td>{item.categoryName}</td>
           <td className="actions">
-            <button type="button">
+            <Link to={`/admin/products/${item.id}`}>
               <i className="fa-solid fa-pen"></i>
-            </button>
-            <button type="button" className="danger">
+            </Link>
+            <button
+              onClick={() => handleDelete(item.id)}
+              type="button"
+              className="danger"
+            >
               <i className="fa-solid fa-trash"></i>
             </button>
           </td>
@@ -67,6 +83,7 @@ export default function Products(): JSX.Element {
           <span>New product</span>
         </Link>
       </header>
+      {error && <Alert message="" icon="" className="alert" />}
       <section className="products-table">
         <table>
           <thead>

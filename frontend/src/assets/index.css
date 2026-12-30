@@ -2043,11 +2043,13 @@ ol {
     text-align: right;
 }
 
-.admin-page td button + button {
+.admin-page td button + button,
+.admin-page td.actions > a + button {
     margin-left: var(--space-1);
 }
 
-.admin-page td button {
+.admin-page td button,
+.admin-page td.actions > a {
     display: inline-grid;
     place-items: center;
     width: 34px;
@@ -2056,13 +2058,16 @@ ol {
     border-radius: var(--radius-sm);
     background: none;
     color: var(--color-icon-muted);
+    text-decoration: none;
+    vertical-align: middle;
     cursor: pointer;
     transition:
         background-color var(--transition-fast),
         color var(--transition-fast);
 }
 
-.admin-page td button:hover {
+.admin-page td button:hover,
+.admin-page td.actions > a:hover {
     background-color: var(--color-surface-accent);
     color: var(--color-primary);
 }
@@ -2072,7 +2077,8 @@ ol {
     color: var(--color-danger);
 }
 
-.admin-page td button:focus-visible {
+.admin-page td button:focus-visible,
+.admin-page td.actions > a:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }

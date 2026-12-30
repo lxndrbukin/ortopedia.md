@@ -82,6 +82,21 @@ export const updateProduct = createAsyncThunk(
   },
 );
 
+export const deleteProduct = createAsyncThunk(
+  "products/deleteProduct",
+  async (id: number, { rejectWithValue }) => {
+    try {
+      await axios.delete(`${API_URL}/api/products/${id}`);
+      return id;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
 export const uploadProductImage = createAsyncThunk(
   "products/uploadProductImage",
   async ({ id, file }: { id: number; file: File }, { rejectWithValue }) => {

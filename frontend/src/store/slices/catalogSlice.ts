@@ -14,6 +14,7 @@ import {
   getRelatedProducts,
   getSizes,
   getPriceRange,
+  deleteProduct,
 } from "../thunks/products";
 import {
   getBrands,
@@ -163,6 +164,11 @@ const catalogSlice = createSlice({
     builder.addCase(getProduct.rejected, (state, action) => {
       state.status.product = "failed";
       state.error.product = action.error.message ?? "Unknown error";
+    });
+    builder.addCase(deleteProduct.fulfilled, (state, action) => {
+      state.products.items = state.products.items.filter(
+        (product) => product.id !== action.payload,
+      );
     });
     builder.addCase(getSizes.fulfilled, (state, action) => {
       state.sizes = action.payload;
