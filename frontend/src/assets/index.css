@@ -2399,8 +2399,43 @@ ol {
 .admin-page-form-sizes-head,
 .admin-page-form-size {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
     gap: var(--space-3);
+}
+
+.admin-page-form-size > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-icon-muted);
+    font: inherit;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.admin-page-form-size > button:hover:not(:disabled) {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.admin-page-form-size > button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.admin-page-form-size > button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 .admin-page-form-sizes-head span {

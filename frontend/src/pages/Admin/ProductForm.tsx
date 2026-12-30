@@ -5,6 +5,7 @@ import {
   type ChangeEvent,
   type SubmitEvent,
 } from "react";
+import { useParams, useNavigate } from "react-router";
 import {
   useAppDispatch,
   useAppSelector,
@@ -16,6 +17,7 @@ import {
 } from "../../store";
 import { getBrands, getCategories } from "../../store";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
+import Alert from "../../components/UI/Alert";
 
 type SizeRow = {
   sizeFrom: string;
@@ -39,6 +41,10 @@ export default function ProductForm(): JSX.Element {
     season: "",
   });
   const [error, setError] = useState<number | null>(null);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+
+  const navigate = useNavigate();
+  const { id } = useParams();
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -83,6 +89,10 @@ export default function ProductForm(): JSX.Element {
     });
   };
 
+  const removeSizeRow = (i: number) => {
+    setSizeRows(sizeRows.filter((_, index) => index !== i));
+  };
+
   const handleSizeChange = (i: number, e: ChangeEvent<HTMLInputElement>) => {
     setSizeRows(
       setSizeRow(sizeRows, i, e.target.name as keyof SizeRow, e.target.value),
@@ -114,6 +124,7 @@ export default function ProductForm(): JSX.Element {
     };
 
     try {
+      setIsSaving(true);
       let productId: number;
       const created = await dispatch(createProduct(body)).unwrap();
       productId = created.id;
@@ -121,10 +132,12 @@ export default function ProductForm(): JSX.Element {
       for (const file of files) {
         await dispatch(uploadProductImage({ id: productId, file })).unwrap();
       }
-
       setError(null);
+      navigate("/admin/products");
     } catch (err) {
       setError(err as number);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -133,6 +146,8 @@ export default function ProductForm(): JSX.Element {
       return (
         <div key={i} className="admin-page-form-input admin-page-form-size">
           <input
+            min="18"
+            required
             name="sizeFrom"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.sizeFrom}
@@ -140,6 +155,8 @@ export default function ProductForm(): JSX.Element {
             type="number"
           />
           <input
+            min={sizeRow.sizeFrom || 18}
+            required
             name="sizeTo"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.sizeTo}
@@ -147,12 +164,22 @@ export default function ProductForm(): JSX.Element {
             type="number"
           />
           <input
+            required
+            min="1"
             name="price"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.price}
             placeholder="Price"
             type="number"
           />
+
+          <button
+            disabled={sizeRows.length < 2}
+            type="button"
+            onClick={() => removeSizeRow(i)}
+          >
+            -
+          </button>
         </div>
       );
     });
@@ -163,6 +190,7 @@ export default function ProductForm(): JSX.Element {
       <header className="admin-page-header">
         <h1>New Product</h1>
       </header>
+      {error && <Alert icon={""} className="error" message="Error" />}
       <form onSubmit={handleSubmit}>
         <section className="product-form">
           <div className="product-form-main">
@@ -173,6 +201,7 @@ export default function ProductForm(): JSX.Element {
                   <div className="admin-page-form-input">
                     <label>Name Romanian</label>
                     <input
+                      required
                       value={form.titleRO}
                       onChange={handleFormChange}
                       name="titleRO"
@@ -192,6 +221,7 @@ export default function ProductForm(): JSX.Element {
                   <div className="admin-page-form-input">
                     <label>Name Russian</label>
                     <input
+                      required
                       value={form.titleRU}
                       onChange={handleFormChange}
                       name="titleRU"
@@ -212,6 +242,7 @@ export default function ProductForm(): JSX.Element {
                 <div className="admin-page-form-input">
                   <label>Category</label>
                   <select
+                    required
                     value={form.categoryId}
                     name="categoryId"
                     onChange={handleFormChange}
@@ -303,7 +334,9 @@ export default function ProductForm(): JSX.Element {
                 </label>
               </div>
             </div>
-            <button type="submit">Save</button>
+            <button disabled={isSaving} type="submit">
+              Save
+            </button>
           </aside>
         </section>
       </form>
