@@ -71,6 +71,17 @@ export type CategoryEditProps = {
   images: Array<{ id: number; imageUrl: string }>;
 };
 
+export type ProductEditProps = {
+  id: number;
+  categoryId: number;
+  brandId: number | null;
+  season: Season | null;
+  gender: Gender | null;
+  translations: Array<ProductTranslation>;
+  sizes: Array<ProductSize>;
+  images: Array<{ id: number; imageUrl: string }>;
+};
+
 export type ProductProps = {
   id: number;
   minPrice: number | null;
@@ -101,4 +112,10 @@ export type ProductSize = {
   sizeFrom: number;
   sizeTo: number;
   price: number;
+};
+
+export type ProductTranslation = {
+  language: Language;
+  title: string;
+  description: string | null;
 };

@@ -63,10 +63,8 @@ export default function Products(): JSX.Element {
       <header className="admin-page-header">
         <h1>Products</h1>
         <Link to="/admin/products/new">
-          <button type="button">
-            <i className="fa-solid fa-plus"></i>
-            <span>New product</span>
-          </button>
+          <i className="fa-solid fa-plus"></i>
+          <span>New product</span>
         </Link>
       </header>
       <section className="products-table">

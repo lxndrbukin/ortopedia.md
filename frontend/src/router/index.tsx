@@ -48,6 +48,10 @@ export const router = createBrowserRouter([
         path: "products/new",
         element: <ProductForm />,
       },
+      {
+        path: "products/:id",
+        element: <ProductForm />,
+      },
     ],
   },
 ]);

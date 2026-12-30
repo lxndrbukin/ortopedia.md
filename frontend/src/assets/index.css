@@ -1951,18 +1951,28 @@ ol {
     margin-bottom: var(--space-6);
 }
 
-.admin-page-header button {
+.admin-page-header button,
+.admin-page-header > a {
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-md);
     border: 0;
+    font-family: inherit;
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
+    line-height: 1.25;
     background-color: var(--color-primary);
     gap: var(--space-2);
     color: #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+}
+
+.admin-page-header button:hover:not(:disabled),
+.admin-page-header > a:hover {
+    background-color: var(--color-primary-hover);
 }
 
 .admin-page-header button:disabled {
@@ -2281,6 +2291,34 @@ ol {
     top: var(--space-6);
 }
 
+.product-form-side > button[type="submit"] {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.product-form-side > button[type="submit"]:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.product-form-side > button[type="submit"]:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.product-form-side > button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 @media (max-width: 960px) {
     .admin-page section.product-form {
         grid-template-columns: 1fr;
@@ -2297,6 +2335,47 @@ ol {
 
 .product-form .admin-page-form h2 {
     margin-bottom: var(--space-5);
+}
+
+.admin-page-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.product-form .admin-page-form-head h2 {
+    margin: 0;
+}
+
+.admin-page-form-add {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 36px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.admin-page-form-add:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-tint);
+}
+
+.admin-page-form-add:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
 .admin-page-form-section {
@@ -2320,8 +2399,43 @@ ol {
 .admin-page-form-sizes-head,
 .admin-page-form-size {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
     gap: var(--space-3);
+}
+
+.admin-page-form-size > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-icon-muted);
+    font: inherit;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.admin-page-form-size > button:hover:not(:disabled) {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.admin-page-form-size > button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.admin-page-form-size > button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 .admin-page-form-sizes-head span {
@@ -2442,11 +2556,59 @@ ol {
 }
 
 .admin-page-form-photos img {
+    display: block;
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
+}
+
+.admin-page-form-photo {
+    position: relative;
+}
+
+.admin-page-form-photo button {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: rgb(255 255 255 / 0.92);
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgb(16 48 58 / 0.18);
+    opacity: 0;
+    transition:
+        opacity var(--transition-fast),
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.admin-page-form-photo:hover button,
+.admin-page-form-photo button:focus-visible {
+    opacity: 1;
+}
+
+.admin-page-form-photo button:hover {
+    background-color: var(--color-danger);
+    color: #ffffff;
+}
+
+.admin-page-form-photo button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (hover: none) {
+    .admin-page-form-photo button {
+        opacity: 1;
+    }
 }
 
 .products-table table td:nth-child(2) {

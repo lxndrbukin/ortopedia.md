@@ -14,6 +14,7 @@ import {
   deleteCategory,
   uploadCategoryImage,
   deleteCategoryImage,
+  type CategoryBodyProps,
 } from "../../store";
 import axios from "axios";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
@@ -72,7 +73,7 @@ export default function CategoryForm({
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const body = {
+    const body: CategoryBodyProps = {
       slug: form.slug,
       translations: [
         { language: "ro", name: form.nameRO },
