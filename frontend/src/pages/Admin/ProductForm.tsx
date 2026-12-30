@@ -5,6 +5,8 @@ import {
   type ChangeEvent,
   type SubmitEvent,
 } from "react";
+import axios from "axios";
+import { API_URL } from "../../api";
 import { useParams, useNavigate } from "react-router";
 import {
   useAppDispatch,
@@ -12,8 +14,11 @@ import {
   type Gender,
   type Season,
   type ProductBodyProps,
+  type ProductEditProps,
   createProduct,
+  updateProduct,
   uploadProductImage,
+  deleteProductImage,
 } from "../../store";
 import { getBrands, getCategories } from "../../store";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
@@ -30,6 +35,9 @@ export default function ProductForm(): JSX.Element {
   const [sizeRows, setSizeRows] = useState<Array<SizeRow>>([
     { sizeFrom: "", sizeTo: "", price: "" },
   ]);
+  const [images, setImages] = useState<Array<{ id: number; imageUrl: string }>>(
+    [],
+  );
   const [form, setForm] = useState({
     titleRO: "",
     titleRU: "",
@@ -44,7 +52,8 @@ export default function ProductForm(): JSX.Element {
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const navigate = useNavigate();
-  const { id } = useParams();
+  const params = useParams();
+  const id = params.id ? Number(params.id) : null;
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -56,24 +65,45 @@ export default function ProductForm(): JSX.Element {
     dispatch(getCategories(lang));
   }, [dispatch, lang]);
 
-  const renderFiles = (files: Array<File>) => {
-    if (files.length === 0) return;
-    return files.map((file, i) => {
-      const url = URL.createObjectURL(file);
-
-      return <img key={i} src={url} />;
-    });
-  };
-
-  const renderOptions = (options: Array<{ id?: number; name?: string }>) => {
-    return options.map((option) => {
-      return (
-        <option key={option.id} value={option.id}>
-          {option.name}
-        </option>
-      );
-    });
-  };
+  useEffect(() => {
+    if (id) {
+      const fetchData = async (id: number) => {
+        try {
+          const res = await axios.get<ProductEditProps>(
+            `${API_URL}/api/products/${id}/edit`,
+          );
+          const ro = res.data.translations.find((t) => t.language === "ro");
+          const ru = res.data.translations.find((t) => t.language === "ru");
+          setForm({
+            titleRO: ro?.title ?? "",
+            titleRU: ru?.title ?? "",
+            descRO: ro?.description ?? "",
+            descRU: ru?.description ?? "",
+            brandId: res.data.brandId ? String(res.data.brandId) : "",
+            categoryId: String(res.data.categoryId),
+            season: res.data.season ?? "",
+            gender: res.data.gender ?? "",
+          });
+          setSizeRows(
+            res.data.sizes.map((row) => ({
+              sizeFrom: String(row.sizeFrom),
+              sizeTo: String(row.sizeTo),
+              price: String(row.price),
+            })),
+          );
+          setImages(res.data.images);
+          setError(null);
+        } catch (err) {
+          if (axios.isAxiosError(err) && err.response) {
+            setError(err.response.status);
+          } else {
+            setError(500);
+          }
+        }
+      };
+      fetchData(id);
+    }
+  }, [id, setError]);
 
   const setSizeRow = (
     sizeRows: Array<SizeRow>,
@@ -91,6 +121,21 @@ export default function ProductForm(): JSX.Element {
 
   const removeSizeRow = (i: number) => {
     setSizeRows(sizeRows.filter((_, index) => index !== i));
+  };
+
+  const removeFile = (i: number) => {
+    setFiles(files.filter((_, index) => index !== i));
+  };
+
+  const handleDeleteImage = async (imageId: number) => {
+    if (!id) return;
+    if (!window.confirm("Do you want to delete the image?")) return;
+    try {
+      await dispatch(deleteProductImage({ id, imageId })).unwrap();
+      setImages(images.filter((image) => image.id !== imageId));
+    } catch (err) {
+      setError(err as number);
+    }
   };
 
   const handleSizeChange = (i: number, e: ChangeEvent<HTMLInputElement>) => {
@@ -126,9 +171,13 @@ export default function ProductForm(): JSX.Element {
     try {
       setIsSaving(true);
       let productId: number;
-      const created = await dispatch(createProduct(body)).unwrap();
-      productId = created.id;
-
+      if (id) {
+        await dispatch(updateProduct({ id, data: body })).unwrap();
+        productId = id;
+      } else {
+        const created = await dispatch(createProduct(body)).unwrap();
+        productId = created.id;
+      }
       for (const file of files) {
         await dispatch(uploadProductImage({ id: productId, file })).unwrap();
       }
@@ -139,6 +188,46 @@ export default function ProductForm(): JSX.Element {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const renderFiles = (files: Array<File>) => {
+    if (files.length === 0) return;
+    return files.map((file, i) => {
+      const url = URL.createObjectURL(file);
+
+      return (
+        <div key={i} className="admin-page-form-photo">
+          <img src={url} />
+          <button type="button" onClick={() => removeFile(i)}>
+            <i className="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      );
+    });
+  };
+
+  const renderImages = (images: Array<{ id: number; imageUrl: string }>) => {
+    if (images.length === 0) return;
+    return images.map((image) => {
+      return (
+        <div key={image.id} className="admin-page-form-photo">
+          <img src={image.imageUrl} />
+          <button type="button" onClick={() => handleDeleteImage(image.id)}>
+            <i className="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      );
+    });
+  };
+
+  const renderOptions = (options: Array<{ id?: number; name?: string }>) => {
+    return options.map((option) => {
+      return (
+        <option key={option.id} value={option.id}>
+          {option.name}
+        </option>
+      );
+    });
   };
 
   const renderSizeInputRows = (sizeRows: Array<SizeRow>) => {
@@ -172,13 +261,12 @@ export default function ProductForm(): JSX.Element {
             placeholder="Price"
             type="number"
           />
-
           <button
             disabled={sizeRows.length < 2}
             type="button"
             onClick={() => removeSizeRow(i)}
           >
-            -
+            <i className="fa-solid fa-trash"></i>
           </button>
         </div>
       );
@@ -188,7 +276,7 @@ export default function ProductForm(): JSX.Element {
   return (
     <div className="container admin-page">
       <header className="admin-page-header">
-        <h1>New Product</h1>
+        <h1>{id ? "Edit Product" : "New Product"}</h1>
       </header>
       {error && <Alert icon={""} className="error" message="Error" />}
       <form onSubmit={handleSubmit}>
@@ -320,6 +408,7 @@ export default function ProductForm(): JSX.Element {
             <div className="admin-page-form">
               <h2>Photos</h2>
               <div className="admin-page-form-photos">
+                {renderImages(images)}
                 {renderFiles(files)}
                 <label className="admin-page-form-image">
                   <ImagePlaceholder label={"Photo"} />

@@ -64,6 +64,24 @@ export const createProduct = createAsyncThunk(
   },
 );
 
+export const updateProduct = createAsyncThunk(
+  "products/updateProduct",
+  async (
+    { id, data }: { id: number; data: ProductBodyProps },
+    { rejectWithValue },
+  ) => {
+    try {
+      const res = await axios.put(`${API_URL}/api/products/${id}`, data);
+      return res.data;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
 export const uploadProductImage = createAsyncThunk(
   "products/uploadProductImage",
   async ({ id, file }: { id: number; file: File }, { rejectWithValue }) => {
@@ -75,6 +93,24 @@ export const uploadProductImage = createAsyncThunk(
         formData,
       );
       return res.data;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response) {
+        return rejectWithValue(err.response.status);
+      }
+      throw err;
+    }
+  },
+);
+
+export const deleteProductImage = createAsyncThunk(
+  "products/deleteProductImage",
+  async (
+    { id, imageId }: { id: number; imageId: number },
+    { rejectWithValue },
+  ) => {
+    try {
+      await axios.delete(`${API_URL}/api/products/${id}/images/${imageId}`);
+      return id;
     } catch (err) {
       if (axios.isAxiosError(err) && err.response) {
         return rejectWithValue(err.response.status);
