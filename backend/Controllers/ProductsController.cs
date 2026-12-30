@@ -141,6 +141,52 @@ public class ProductsController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
+    [HttpGet("{id}/edit")]
+    public async Task<ActionResult<ProductEditDto>> GetForEditAsync(int id)
+    {
+        var product = await _db.Products.Where(p => p.Id == id)
+                                        .Include(p => p.Translations)
+                                        .Include(p => p.Sizes)
+                                        .Include(p => p.Images)
+                                        .FirstOrDefaultAsync();
+
+        if (product == null) return NotFound();
+
+        return new ProductEditDto
+        {
+            Id = product.Id,
+            CategoryId = product.CategoryId,
+            BrandId = product.BrandId,
+            Season = product.Season,
+            Gender = product.Gender,
+            Translations = product.Translations
+                                .Select(t => new CreateProductTranslationDto
+                                {
+                                    Language = t.Language,
+                                    Title = t.Title,
+                                    Description = t.Description
+                                })
+                                .ToList(),
+            Sizes = product.Sizes
+                                .OrderBy(s => s.SizeFrom)
+                                .Select(s => new CreateProductSizeDto
+                                {
+                                    SizeFrom = s.SizeFrom,
+                                    SizeTo = s.SizeTo,
+                                    Price = s.Price
+                                })
+                                .ToList(),
+            Images = product.Images
+                                .OrderBy(i => i.Order)
+                                .Select(i => new ImageDto{
+                                    Id = i.Id,
+                                    ImageUrl = i.ImageUrl
+                                })
+                                .ToList()
+        };
+    }
+
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<ProductDto>> CreateAsync(CreateProductDto dto, string lang = "ro")
     {
