@@ -23,5 +23,6 @@ export * from "./thunks/categories";
 export * from "./thunks/products";
 export * from "./thunks/brands";
 export * from "./thunks/auth";
+export * from "./thunks/types";
 
 export * from "./hooks";

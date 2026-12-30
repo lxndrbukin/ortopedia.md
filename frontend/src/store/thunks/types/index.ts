@@ -1,4 +1,4 @@
-import type { Gender, Season, Sort } from "../../slices/types";
+import type { Gender, Season, Sort, Language } from "../../slices/types";
 
 export type PaginatedProductsParams = {
   lang: string;
@@ -24,4 +24,25 @@ export type AuthData = {
 export type CategoryBodyProps = {
   slug: string;
   translations: Array<{ language: string; name: string }>;
+};
+
+export type ProductSizeBody = {
+  sizeFrom: number;
+  sizeTo: number;
+  price: number;
+};
+
+export type TranslationRow = {
+  language: Language;
+  title: string;
+  description: string | null;
+};
+
+export type ProductBodyProps = {
+  season: Season | null;
+  gender: Gender | null;
+  brandId: number | null;
+  categoryId: number;
+  translations: Array<TranslationRow>;
+  sizes: Array<ProductSizeBody>;
 };
