@@ -27,7 +27,7 @@ public class ProductsController : ControllerBase
                                             string lang = "ro",
                                             int? categoryId = null,
                                             [FromQuery] List<int?>? brandId = null,
-                                            int? size = null,
+                                            [FromQuery] List<int?>? size = null,
                                             decimal? minPrice = null,
                                             decimal? maxPrice = null,
                                             [FromQuery] List<string?>? season = null,
@@ -73,7 +73,7 @@ public class ProductsController : ControllerBase
         if (size != null)
         {
             query = query.Where(p => p.Sizes
-                        .Any(s => s.SizeFrom <= size && size <= s.SizeTo));
+                .Any(s => size.Any(x => s.SizeFrom <= x && x <= s.SizeTo)));
         }
 
         if (minPrice != null)
