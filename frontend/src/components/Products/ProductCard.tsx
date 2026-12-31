@@ -34,7 +34,7 @@ export default function ProductCard({
         )}
       </div>
       <span className="product-card-meta">{product.brandName}</span>
-      <span className="product-card-name">{product.title}</span>
+      <span className="product-card-name">Model {product.title}</span>
       <span className="product-card-footer">
         {product.sizes.length > 0 && (
           <span className="product-card-sizes">

@@ -32,8 +32,7 @@ export const STORES: Store[] = [
 
 export const SOCIALS: SocialLink[] = [
   { label: "Facebook", href: "https://www.facebook.com/ortopediamoldova" },
-  { label: "OK", href: "http://ok.ru/profile/566055639785" },
-  { label: "VK", href: "https://vk.com/id259566450" },
+  { label: "Telegram", href: "https://t.me/ortopediamd" },
 ];
 
 export const SEASONS: Array<Season> = ["winter", "autumn-spring", "summer"];

@@ -1522,13 +1522,14 @@ ol {
 
 .product-page-info-title {
     margin-top: 0;
+    margin-bottom: var(--space-3);
     font-family: var(--font-display);
     font-weight: var(--weight-black);
 }
 
 .product-page-info-price {
     color: var(--color-primary);
-    margin-top: 0;
+    margin: 0;
 }
 
 .product-page-info-sizes {
@@ -1654,7 +1655,14 @@ ol {
 
 .product-page-bottom .container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-10);
+}
+
+.product-page-description p {
+    max-width: 65ch;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 .product-page-description h2 {
