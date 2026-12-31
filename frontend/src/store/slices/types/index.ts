@@ -91,6 +91,7 @@ export type ProductProps = {
   season: Season | null;
   brandId: number | null;
   brandName: string | null;
+  gender: Gender | null;
   images: Array<string>;
   title: string;
   description: string | null;

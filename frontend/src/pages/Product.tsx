@@ -65,8 +65,6 @@ function ProductDetails(): JSX.Element {
 
   const first = product.sizes[0];
   const last = product.sizes[product.sizes.length - 1];
-  const minSize = first?.sizeFrom;
-  const maxSize = last?.sizeTo;
   const minPrice = first?.price;
   const maxPrice = last?.price;
 
@@ -86,6 +84,7 @@ function ProductDetails(): JSX.Element {
   };
 
   const renderImages = (urls: Array<string>) => {
+    if (urls.length === 1) return;
     return urls.map((url, i) => {
       return (
         <img
@@ -144,7 +143,7 @@ function ProductDetails(): JSX.Element {
     });
   };
 
-  let priceLabel;
+  let priceLabel: string;
   if (price) {
     priceLabel = t("product.price", { price });
   } else if (minPrice === maxPrice) {
@@ -208,7 +207,7 @@ function ProductDetails(): JSX.Element {
                 </span>
               )}
             </div>
-            <h1 className="product-page-info-title">{product.title}</h1>
+            <h1 className="product-page-info-title">Model {product.title}</h1>
             {product.sizes.length > 0 && (
               <h2 className="product-page-info-price">{priceLabel}</h2>
             )}
@@ -220,14 +219,27 @@ function ProductDetails(): JSX.Element {
                     : t("product.selectSize")}
                 </span>
                 <div className="product-page-info-size-list">
-                  {renderSizes(sizeRange(minSize, maxSize))}
+                  {renderSizes(
+                    product.sizes.flatMap((s) =>
+                      sizeRange(s.sizeFrom, s.sizeTo),
+                    ),
+                  )}
                 </div>
               </div>
             )}
             <div className="product-page-info-tip">
               <div className="product-page-info-tip-orti">
-                <img src={ortiF} alt="Orti" />
-                <img src={ortiM} alt="Orti" />
+                {product.gender ? (
+                  <img
+                    src={product.gender === "F" ? ortiF : ortiM}
+                    alt="Orti"
+                  />
+                ) : (
+                  <>
+                    <img src={ortiF} alt="Orti" />
+                    <img src={ortiM} alt="Orti" />
+                  </>
+                )}
               </div>
               <div className="product-page-info-tip-text">
                 <h4>{t("product.ortiRecommends")}</h4>
@@ -261,13 +273,18 @@ function ProductDetails(): JSX.Element {
                 <>
                   <dt>{t("product.sizesLabel")}</dt>
                   <dd>
-                    {minSize}-{maxSize}
+                    {product.sizes
+                      .map((s) => `${s.sizeFrom}-${s.sizeTo}`)
+                      .join(", ")}
                   </dd>
                 </>
               )}
-              <dt>{t("product.seasonLabel")}</dt>
+
               {product.season !== null && (
-                <dd>{t(`season.${product.season}`)}</dd>
+                <>
+                  <dt>{t("product.seasonLabel")}</dt>
+                  <dd>{t(`season.${product.season}`)}</dd>
+                </>
               )}
             </dl>
           </div>
