@@ -1353,7 +1353,7 @@ ol {
 
 .categories-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 160px));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: var(--space-5);
 }
 
@@ -1399,6 +1399,10 @@ ol {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+}
+
+.new-arrivals .products-grid {
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .product-card-image {
@@ -1693,6 +1697,12 @@ ol {
     margin-top: 0;
 }
 
+@media (max-width: 960px) {
+    .new-arrivals .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .product-page-top {
         grid-template-columns: 1fr;
@@ -1703,6 +1713,12 @@ ol {
     }
 
     .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .new-arrivals .products-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -2043,11 +2059,13 @@ ol {
     text-align: right;
 }
 
-.admin-page td button + button {
+.admin-page td button + button,
+.admin-page td.actions > a + button {
     margin-left: var(--space-1);
 }
 
-.admin-page td button {
+.admin-page td button,
+.admin-page td.actions > a {
     display: inline-grid;
     place-items: center;
     width: 34px;
@@ -2056,13 +2074,16 @@ ol {
     border-radius: var(--radius-sm);
     background: none;
     color: var(--color-icon-muted);
+    text-decoration: none;
+    vertical-align: middle;
     cursor: pointer;
     transition:
         background-color var(--transition-fast),
         color var(--transition-fast);
 }
 
-.admin-page td button:hover {
+.admin-page td button:hover,
+.admin-page td.actions > a:hover {
     background-color: var(--color-surface-accent);
     color: var(--color-primary);
 }
@@ -2072,7 +2093,8 @@ ol {
     color: var(--color-danger);
 }
 
-.admin-page td button:focus-visible {
+.admin-page td button:focus-visible,
+.admin-page td.actions > a:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }

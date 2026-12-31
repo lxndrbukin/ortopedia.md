@@ -246,6 +246,43 @@
         "slugTaken": "Acest slug este deja folosit de altă categorie.",
         "hasProducts": "Această categorie mai are produse. Mută-le sau șterge-le mai întâi."
       }
+    },
+    "products": {
+      "title": "Produse",
+      "new": "Produs nou",
+      "editTitle": "Editează produsul",
+      "details": "Detalii",
+      "nameRo": "Nume în română",
+      "nameRu": "Nume în rusă",
+      "descRo": "Descriere în română",
+      "descRu": "Descriere în rusă",
+      "category": "Categorie",
+      "chooseCategory": "Alege o categorie",
+      "brand": "Brand",
+      "season": "Sezon",
+      "gender": "Pentru cine",
+      "genderM": "Băieți",
+      "genderF": "Fete",
+      "sizesTitle": "Mărimi și prețuri",
+      "addSize": "Adaugă mărime",
+      "sizeFrom": "Mărime de la",
+      "sizeTo": "Mărime până la",
+      "price": "Preț",
+      "photos": "Fotografii",
+      "photo": "Fotografie",
+      "submit": "Salvează",
+      "confirmDelete": "Ștergi produsul {{name}}?",
+      "confirmDeleteImage": "Ștergi această fotografie?",
+      "table": {
+        "product": "Produs",
+        "sizes": "Mărimi",
+        "price": "Preț",
+        "category": "Categorie"
+      },
+      "errors": {
+        "invalid": "Unele date nu sunt valide. Verifică categoria, brandul și mărimile.",
+        "notFound": "Acest produs nu mai există."
+      }
     }
   },
   "common": {

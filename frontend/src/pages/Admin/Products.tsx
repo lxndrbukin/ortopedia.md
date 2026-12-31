@@ -1,15 +1,19 @@
-import { type JSX, useEffect } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 import {
   useAppDispatch,
   useAppSelector,
   getProducts,
+  deleteProduct,
   type ProductProps,
 } from "../../store";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
+import Alert from "../../components/UI/Alert";
 
 export default function Products(): JSX.Element {
-  // const [error, setError] = useState<number | null>(null);
+  const [error, setError] = useState<number | null>(null);
+  const { t } = useTranslation();
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
@@ -18,6 +22,16 @@ export default function Products(): JSX.Element {
   useEffect(() => {
     dispatch(getProducts({ lang }));
   }, [dispatch, lang]);
+
+  const handleDelete = async (id: number, name: string) => {
+    if (!window.confirm(t("admin.products.confirmDelete", { name }))) return;
+    try {
+      await dispatch(deleteProduct(id)).unwrap();
+      setError(null);
+    } catch (err) {
+      setError(err as number);
+    }
+  };
 
   const renderItems = (items: Array<ProductProps>) => {
     return items.map((item) => {
@@ -29,7 +43,7 @@ export default function Products(): JSX.Element {
               <img className="thumb" src={item.images[0]} alt="" />
             ) : (
               <ImagePlaceholder
-                label="Product"
+                label={t("admin.products.table.product")}
                 className="thumb"
                 iconSize={22}
               />
@@ -46,10 +60,14 @@ export default function Products(): JSX.Element {
           <td>{item.minPrice}</td>
           <td>{item.categoryName}</td>
           <td className="actions">
-            <button type="button">
+            <Link to={`/admin/products/${item.id}`}>
               <i className="fa-solid fa-pen"></i>
-            </button>
-            <button type="button" className="danger">
+            </Link>
+            <button
+              onClick={() => handleDelete(item.id, item.title)}
+              type="button"
+              className="danger"
+            >
               <i className="fa-solid fa-trash"></i>
             </button>
           </td>
@@ -61,22 +79,33 @@ export default function Products(): JSX.Element {
   return (
     <div className="container admin-page">
       <header className="admin-page-header">
-        <h1>Products</h1>
+        <h1>{t("admin.products.title")}</h1>
         <Link to="/admin/products/new">
           <i className="fa-solid fa-plus"></i>
-          <span>New product</span>
+          <span>{t("admin.products.new")}</span>
         </Link>
       </header>
+      {error && (
+        <Alert
+          className="error"
+          icon="fa-regular fa-circle-xmark"
+          message={
+            error === 404
+              ? t("admin.products.errors.notFound")
+              : t("admin.errors.generic")
+          }
+        />
+      )}
       <section className="products-table">
         <table>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Product</th>
-              <th>Sizes</th>
-              <th>Prices</th>
-              <th>Category</th>
-              <th>Actions</th>
+              <th>{t("admin.table.id")}</th>
+              <th>{t("admin.products.table.product")}</th>
+              <th>{t("admin.products.table.sizes")}</th>
+              <th>{t("admin.products.table.price")}</th>
+              <th>{t("admin.products.table.category")}</th>
+              <th>{t("admin.table.actions")}</th>
             </tr>
           </thead>
           <tbody>{renderItems(items)}</tbody>

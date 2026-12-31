@@ -8,6 +8,7 @@ import {
 import axios from "axios";
 import { API_URL } from "../../api";
 import { useParams, useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 import {
   useAppDispatch,
   useAppSelector,
@@ -52,6 +53,7 @@ export default function ProductForm(): JSX.Element {
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const params = useParams();
   const id = params.id ? Number(params.id) : null;
 
@@ -129,7 +131,7 @@ export default function ProductForm(): JSX.Element {
 
   const handleDeleteImage = async (imageId: number) => {
     if (!id) return;
-    if (!window.confirm("Do you want to delete the image?")) return;
+    if (!window.confirm(t("admin.products.confirmDeleteImage"))) return;
     try {
       await dispatch(deleteProductImage({ id, imageId })).unwrap();
       setImages(images.filter((image) => image.id !== imageId));
@@ -240,7 +242,7 @@ export default function ProductForm(): JSX.Element {
             name="sizeFrom"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.sizeFrom}
-            placeholder="Size From"
+            placeholder={t("admin.products.sizeFrom")}
             type="number"
           />
           <input
@@ -249,7 +251,7 @@ export default function ProductForm(): JSX.Element {
             name="sizeTo"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.sizeTo}
-            placeholder="Size To"
+            placeholder={t("admin.products.sizeTo")}
             type="number"
           />
           <input
@@ -258,7 +260,7 @@ export default function ProductForm(): JSX.Element {
             name="price"
             onChange={(e) => handleSizeChange(i, e)}
             value={sizeRow.price}
-            placeholder="Price"
+            placeholder={t("admin.products.price")}
             type="number"
           />
           <button
@@ -276,18 +278,30 @@ export default function ProductForm(): JSX.Element {
   return (
     <div className="container admin-page">
       <header className="admin-page-header">
-        <h1>{id ? "Edit Product" : "New Product"}</h1>
+        <h1>{id ? t("admin.products.editTitle") : t("admin.products.new")}</h1>
       </header>
-      {error && <Alert icon={""} className="error" message="Error" />}
+      {error && (
+        <Alert
+          className="error"
+          icon="fa-regular fa-circle-xmark"
+          message={
+            error === 400
+              ? t("admin.products.errors.invalid")
+              : error === 404
+                ? t("admin.products.errors.notFound")
+                : t("admin.errors.generic")
+          }
+        />
+      )}
       <form onSubmit={handleSubmit}>
         <section className="product-form">
           <div className="product-form-main">
             <div className="admin-page-form">
-              <h2>Details</h2>
+              <h2>{t("admin.products.details")}</h2>
               <div className="admin-page-form-section">
                 <div className="admin-page-form-inputs">
                   <div className="admin-page-form-input">
-                    <label>Name Romanian</label>
+                    <label>{t("admin.products.nameRo")}</label>
                     <input
                       required
                       value={form.titleRO}
@@ -297,7 +311,7 @@ export default function ProductForm(): JSX.Element {
                     />
                   </div>
                   <div className="admin-page-form-input">
-                    <label>Description Romanian</label>
+                    <label>{t("admin.products.descRo")}</label>
                     <textarea
                       value={form.descRO}
                       onChange={handleFormChange}
@@ -307,7 +321,7 @@ export default function ProductForm(): JSX.Element {
                 </div>
                 <div className="admin-page-form-inputs">
                   <div className="admin-page-form-input">
-                    <label>Name Russian</label>
+                    <label>{t("admin.products.nameRu")}</label>
                     <input
                       required
                       value={form.titleRU}
@@ -317,7 +331,7 @@ export default function ProductForm(): JSX.Element {
                     />
                   </div>
                   <div className="admin-page-form-input">
-                    <label>Description Russian</label>
+                    <label>{t("admin.products.descRu")}</label>
                     <textarea
                       value={form.descRU}
                       onChange={handleFormChange}
@@ -328,19 +342,21 @@ export default function ProductForm(): JSX.Element {
               </div>
               <div className="admin-page-form-section">
                 <div className="admin-page-form-input">
-                  <label>Category</label>
+                  <label>{t("admin.products.category")}</label>
                   <select
                     required
                     value={form.categoryId}
                     name="categoryId"
                     onChange={handleFormChange}
                   >
-                    <option value="">Choose a category</option>
+                    <option value="">
+                      {t("admin.products.chooseCategory")}
+                    </option>
                     {renderOptions(categories)}
                   </select>
                 </div>
                 <div className="admin-page-form-input">
-                  <label>Brand</label>
+                  <label>{t("admin.products.brand")}</label>
                   <select
                     value={form.brandId}
                     name="brandId"
@@ -351,35 +367,37 @@ export default function ProductForm(): JSX.Element {
                   </select>
                 </div>
                 <div className="admin-page-form-input">
-                  <label>Season</label>
+                  <label>{t("admin.products.season")}</label>
                   <select
                     value={form.season}
                     name="season"
                     onChange={handleFormChange}
                   >
                     <option value="">—</option>
-                    <option value="winter">Winter</option>
-                    <option value="autumn-spring">Autumn-Spring</option>
-                    <option value="summer">Summer</option>
+                    <option value="winter">{t("season.winter")}</option>
+                    <option value="autumn-spring">
+                      {t("season.autumn-spring")}
+                    </option>
+                    <option value="summer">{t("season.summer")}</option>
                   </select>
                 </div>
                 <div className="admin-page-form-input">
-                  <label>For who</label>
+                  <label>{t("admin.products.gender")}</label>
                   <select
                     value={form.gender}
                     name="gender"
                     onChange={handleFormChange}
                   >
                     <option value="">—</option>
-                    <option value="M">Boys</option>
-                    <option value="F">Girls</option>
+                    <option value="M">{t("admin.products.genderM")}</option>
+                    <option value="F">{t("admin.products.genderF")}</option>
                   </select>
                 </div>
               </div>
             </div>
             <div className="admin-page-form">
               <div className="admin-page-form-head">
-                <h2>Sizes and prices</h2>
+                <h2>{t("admin.products.sizesTitle")}</h2>
                 <button
                   type="button"
                   className="admin-page-form-add"
@@ -391,14 +409,14 @@ export default function ProductForm(): JSX.Element {
                   }
                 >
                   <i className="fa-solid fa-plus"></i>
-                  <span>Add size</span>
+                  <span>{t("admin.products.addSize")}</span>
                 </button>
               </div>
               <div className="admin-page-form-sizes">
                 <div className="admin-page-form-sizes-head">
-                  <span>Size from</span>
-                  <span>Size to</span>
-                  <span>Price</span>
+                  <span>{t("admin.products.sizeFrom")}</span>
+                  <span>{t("admin.products.sizeTo")}</span>
+                  <span>{t("admin.products.price")}</span>
                 </div>
                 {renderSizeInputRows(sizeRows)}
               </div>
@@ -406,12 +424,12 @@ export default function ProductForm(): JSX.Element {
           </div>
           <aside className="product-form-side">
             <div className="admin-page-form">
-              <h2>Photos</h2>
+              <h2>{t("admin.products.photos")}</h2>
               <div className="admin-page-form-photos">
                 {renderImages(images)}
                 {renderFiles(files)}
                 <label className="admin-page-form-image">
-                  <ImagePlaceholder label={"Photo"} />
+                  <ImagePlaceholder label={t("admin.products.photo")} />
                   <input
                     onChange={(e) => {
                       const file = e.target.files?.[0];
@@ -424,7 +442,7 @@ export default function ProductForm(): JSX.Element {
               </div>
             </div>
             <button disabled={isSaving} type="submit">
-              Save
+              {t("admin.products.submit")}
             </button>
           </aside>
         </section>

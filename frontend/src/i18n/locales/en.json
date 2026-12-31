@@ -243,6 +243,43 @@
         "slugTaken": "This slug is already used by another category.",
         "hasProducts": "This category still has products. Move or delete them first."
       }
+    },
+    "products": {
+      "title": "Products",
+      "new": "New product",
+      "editTitle": "Edit product",
+      "details": "Details",
+      "nameRo": "Name in Romanian",
+      "nameRu": "Name in Russian",
+      "descRo": "Description in Romanian",
+      "descRu": "Description in Russian",
+      "category": "Category",
+      "chooseCategory": "Choose a category",
+      "brand": "Brand",
+      "season": "Season",
+      "gender": "For whom",
+      "genderM": "Boys",
+      "genderF": "Girls",
+      "sizesTitle": "Sizes and prices",
+      "addSize": "Add size",
+      "sizeFrom": "Size from",
+      "sizeTo": "Size to",
+      "price": "Price",
+      "photos": "Photos",
+      "photo": "Photo",
+      "submit": "Save",
+      "confirmDelete": "Delete the product {{name}}?",
+      "confirmDeleteImage": "Delete this photo?",
+      "table": {
+        "product": "Product",
+        "sizes": "Sizes",
+        "price": "Price",
+        "category": "Category"
+      },
+      "errors": {
+        "invalid": "Some details are invalid. Check the category, brand and sizes.",
+        "notFound": "This product no longer exists."
+      }
     }
   },
   "common": {

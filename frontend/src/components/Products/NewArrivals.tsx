@@ -22,7 +22,7 @@ export default function NewArrivals({
       />
       <div className="products-grid">
         {status === "loading" || status === "idle"
-          ? Array.from({ length: 6 }, (_, index) => (
+          ? Array.from({ length: 8 }, (_, index) => (
               <div key={index} className="product-card-skeleton"></div>
             ))
           : products.map((product) => (
