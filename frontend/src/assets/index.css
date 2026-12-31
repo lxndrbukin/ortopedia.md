@@ -1401,6 +1401,10 @@ ol {
     gap: var(--space-3);
 }
 
+.new-arrivals .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
 .product-card-image {
     position: relative;
     aspect-ratio: 1 / 1;
@@ -1693,6 +1697,12 @@ ol {
     margin-top: 0;
 }
 
+@media (max-width: 960px) {
+    .new-arrivals .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .product-page-top {
         grid-template-columns: 1fr;
@@ -1703,6 +1713,12 @@ ol {
     }
 
     .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .new-arrivals .products-grid {
         grid-template-columns: 1fr;
     }
 }
