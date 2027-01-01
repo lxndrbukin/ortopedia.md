@@ -28,10 +28,10 @@ public class GuidesController : ControllerBase
         return await ToGuideDtos(query, lang).ToListAsync();
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<GuideDto>> GetByIdAsync(int id, string lang = "ro")
+    [HttpGet("{slug}")]
+    public async Task<ActionResult<GuideDto>> GetBySlugAsync(string slug, string lang = "ro")
     {
-        IQueryable<Guide> query = _db.Guides.Where(g => g.Id == id);
+        IQueryable<Guide> query = _db.Guides.Where(g => g.Slug == slug);
         var guide = await ToGuideDtos(query, lang).FirstOrDefaultAsync();
 
         if (guide == null) return NotFound();
@@ -136,6 +136,73 @@ public class GuidesController : ControllerBase
         {
             await _storage.DeleteAsync(url);
         }
+
+        return NoContent();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPost("{id:int}/images")]
+    public async Task<ActionResult<ImageDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
+    {
+        var guide = await _db.Guides.FindAsync(id);
+
+        if (guide == null) return NotFound();
+
+        List<string> contentTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!contentTypes.Contains(file.ContentType))
+        {
+            return BadRequest("Incorrect file format");
+        }
+
+        if (file.Length > 5 * 1024 * 1024)
+        {
+            return BadRequest("File is too large");
+        }
+
+        var url = await _storage.SaveAsync(file);
+
+        int nextOrder = 1;
+
+        if (await _db.GuideImages.Where(i => i.GuideId == id).AnyAsync())
+        {
+            nextOrder = await _db.GuideImages
+                                    .Where(i => i.GuideId == id)
+                                    .MaxAsync(i => i.Order) + 1;
+        }
+
+        var guideImage = new GuideImage
+        {
+            GuideId = guide.Id,
+            ImageUrl = url,
+            Order = nextOrder
+        };
+
+        _db.GuideImages.Add(guideImage);
+        await _db.SaveChangesAsync();
+
+        return new ImageDto
+        {
+            Id = guideImage.Id,
+            ImageUrl = guideImage.ImageUrl
+        };
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpDelete("{id:int}/images/{imageId}")]
+    public async Task<ActionResult> DeleteImageAsync(int id, int imageId)
+    {
+        var image = await _db.GuideImages
+                                .Where(i => i.GuideId == id &&
+                                    i.Id == imageId)
+                                .FirstOrDefaultAsync();
+
+        if (image == null) return NotFound();
+
+        _db.GuideImages.Remove(image);
+        await _db.SaveChangesAsync();
+
+        await _storage.DeleteAsync(image.ImageUrl);
 
         return NoContent();
     }
