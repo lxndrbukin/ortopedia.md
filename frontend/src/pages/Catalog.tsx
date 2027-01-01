@@ -13,6 +13,7 @@ import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 import CatalogFilter from "../components/Catalog/CatalogFilter";
 import Pagination from "../components/UI/Pagination";
+import ProductCardSkeleton from "../components/Products/ProductCardSkeleton";
 
 type ActiveFilter = { key: string; value: string; label: string };
 
@@ -174,6 +175,12 @@ export default function Catalog(): JSX.Element {
     });
   };
 
+  const renderSkeleton = () => {
+    return Array.from({ length: 12 }, (_, index) => {
+      return <ProductCardSkeleton key={index} />;
+    });
+  };
+
   return (
     <div className="container catalog">
       <SectionHeader
@@ -240,9 +247,11 @@ export default function Catalog(): JSX.Element {
             <p>{t("catalog.noResults")}</p>
           ) : (
             <div className="products-grid">
-              {products.items.map((product) => {
-                return <ProductCard key={product.id} product={product} />;
-              })}
+              {productsStatus === "loading" || productsStatus === "idle"
+                ? renderSkeleton()
+                : products.items.map((product) => {
+                    return <ProductCard key={product.id} product={product} />;
+                  })}
             </div>
           )}
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
