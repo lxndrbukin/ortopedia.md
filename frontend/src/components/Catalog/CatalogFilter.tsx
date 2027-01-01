@@ -30,7 +30,7 @@ export default function CatalogFilter(): JSX.Element {
   const selectedBrands = searchParams.getAll("brandId");
   const selectedSeasons = searchParams.getAll("season");
   const selectedGender = searchParams.get("gender");
-  const selectedSize = searchParams.get("size");
+  const selectedSizes = searchParams.getAll("size");
   const selectedMinPrice = searchParams.get("minPrice");
   const selectedMaxPrice = searchParams.get("maxPrice");
 
@@ -75,10 +75,10 @@ export default function CatalogFilter(): JSX.Element {
 
   const toggleSize = (size: string) => {
     const next = new URLSearchParams(searchParams);
-    if (selectedSize === size) {
-      next.delete("size");
+    if (selectedSizes.includes(size)) {
+      next.delete("size", size);
     } else {
-      next.set("size", size);
+      next.append("size", size);
     }
     next.delete("page");
     setSearchParams(next);
@@ -159,7 +159,7 @@ export default function CatalogFilter(): JSX.Element {
         <li key={size}>
           <button
             type="button"
-            className={selectedSize === String(size) ? "active" : ""}
+            className={selectedSizes.includes(String(size)) ? "active" : ""}
             onClick={() => toggleSize(String(size))}
           >
             {size}

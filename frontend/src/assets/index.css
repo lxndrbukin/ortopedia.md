@@ -533,7 +533,10 @@ ol {
 }
 
 .hero-image {
-    aspect-ratio: 5 / 4;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     gap: var(--space-3);
     border-radius: var(--radius-2xl);
     background-color: var(--color-surface-accent);
@@ -602,7 +605,7 @@ ol {
 
 .size-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);
 }
 
@@ -667,6 +670,18 @@ ol {
 
 .size-card-icon {
     font-size: 2.25rem;
+}
+
+@media (max-width: 960px) {
+    .size-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .size-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* =========================================================

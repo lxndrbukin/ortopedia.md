@@ -11,7 +11,7 @@ export type PaginatedProductsParams = {
   season?: Array<Season>;
   gender?: Gender;
   sort?: Sort;
-  size?: number;
+  size?: Array<number>;
   minPrice?: number;
   maxPrice?: number;
 };
