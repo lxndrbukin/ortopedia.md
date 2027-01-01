@@ -207,7 +207,9 @@ function ProductDetails(): JSX.Element {
                 </span>
               )}
             </div>
-            <h1 className="product-page-info-title">Model {product.title}</h1>
+            <h1 className="product-page-info-title">
+              {t("product.model", { title: product.title })}
+            </h1>
             {product.sizes.length > 0 && (
               <h2 className="product-page-info-price">{priceLabel}</h2>
             )}
