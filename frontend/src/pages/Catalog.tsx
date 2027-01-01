@@ -12,6 +12,7 @@ import {
 import SectionHeader from "../components/Static/SectionHeader";
 import ProductCard from "../components/Products/ProductCard";
 import CatalogFilter from "../components/Catalog/CatalogFilter";
+import Pagination from "../components/UI/Pagination";
 
 type ActiveFilter = { key: string; value: string; label: string };
 
@@ -49,11 +50,6 @@ export default function Catalog(): JSX.Element {
 
   const page = Number(searchParams.get("page")) || 1;
   const totalPages = Math.ceil(products.totalCount / products.pageSize);
-  let start = page - 1;
-  if (start < 1) start = 1;
-
-  let end = page + 1;
-  if (end > totalPages) end = totalPages;
 
   useEffect(() => {
     const brandId = brandKey ? brandKey.split(",").map(Number) : [];
@@ -248,23 +244,7 @@ export default function Catalog(): JSX.Element {
               })}
             </div>
           )}
-          {totalPages > 1 && (
-            <div className="pagination">
-              {start < page && (
-                <button onClick={() => goToPage(start)}>{start}</button>
-              )}
-              <button
-                className="active"
-                onClick={() => goToPage(page)}
-                disabled
-              >
-                {page}
-              </button>
-              {end > page && (
-                <button onClick={() => goToPage(end)}>{end}</button>
-              )}
-            </div>
-          )}
+          <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         </div>
       </div>
     </div>

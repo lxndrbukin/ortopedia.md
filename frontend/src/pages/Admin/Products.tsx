@@ -1,5 +1,5 @@
 import { type JSX, useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import {
   useAppDispatch,
@@ -10,6 +10,7 @@ import {
 } from "../../store";
 import ImagePlaceholder from "../../components/Static/ImagePlaceholder";
 import Alert from "../../components/UI/Alert";
+import Pagination from "../../components/UI/Pagination";
 
 export default function Products(): JSX.Element {
   const [error, setError] = useState<number | null>(null);
@@ -17,11 +18,22 @@ export default function Products(): JSX.Element {
 
   const dispatch = useAppDispatch();
   const lang = useAppSelector((state) => state.system.lang);
-  const { items } = useAppSelector((state) => state.catalog.products);
+  const products = useAppSelector((state) => state.catalog.products);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(products.totalCount / products.pageSize);
 
   useEffect(() => {
-    dispatch(getProducts({ lang }));
-  }, [dispatch, lang]);
+    dispatch(getProducts({ lang, page }));
+  }, [dispatch, lang, page]);
+
+  const goToPage = (newPage: number) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("page", String(newPage));
+    setSearchParams(next);
+  };
 
   const handleDelete = async (id: number, name: string) => {
     if (!window.confirm(t("admin.products.confirmDelete", { name }))) return;
@@ -108,8 +120,9 @@ export default function Products(): JSX.Element {
               <th>{t("admin.table.actions")}</th>
             </tr>
           </thead>
-          <tbody>{renderItems(items)}</tbody>
+          <tbody>{renderItems(products.items)}</tbody>
         </table>
+        <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
       </section>
     </div>
   );
