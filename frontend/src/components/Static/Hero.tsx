@@ -2,7 +2,6 @@ import { type JSX } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { STORES } from "../../data/site";
-import ImagePlaceholder from "./ImagePlaceholder";
 
 const PERK_KEYS = [
   "hero.perks.shockPoint",
@@ -40,12 +39,13 @@ export default function Hero(): JSX.Element {
           </ul>
         </div>
         <div className="hero-media">
-          <ImagePlaceholder
+          {/*<ImagePlaceholder
             className="hero-image"
             iconSize={120}
             label={t("hero.imagePlaceholder")}
-          />
-          <Link to="/catalog" className="hero-card">
+          />*/}
+          <img className="hero-image" src="/boot.jpg" alt="boot" />
+          <Link to="/catalog?season=winter" className="hero-card">
             <span className="hero-card-icon">
               <i className="fa-solid fa-snowflake" aria-hidden="true"></i>
             </span>
