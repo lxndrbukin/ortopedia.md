@@ -62,6 +62,7 @@ export default function Catalog(): JSX.Element {
         categoryId,
         page,
         search: query,
+        pageSize: 12,
         brandId,
         season,
         gender,
