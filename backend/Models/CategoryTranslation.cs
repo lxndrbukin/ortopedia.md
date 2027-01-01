@@ -11,7 +11,7 @@ public class CategoryTranslation : BaseEntity
 
         Language = language;
     }
-    
+
     public string Language { get; private set; }
     public string Name { get; set; } = "";
     public int CategoryId { get; set; }
