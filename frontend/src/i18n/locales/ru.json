@@ -113,7 +113,8 @@
     "characteristics": "Характеристики",
     "brand": "Бренд",
     "sizesLabel": "Размеры",
-    "seasonLabel": "Сезон"
+    "seasonLabel": "Сезон",
+    "model": "Модель {{title}}"
   },
   "season": {
     "winter": "Зима",

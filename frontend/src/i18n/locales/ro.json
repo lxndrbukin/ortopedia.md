@@ -111,7 +111,8 @@
     "characteristics": "Caracteristici",
     "brand": "Brand",
     "sizesLabel": "Mărimi",
-    "seasonLabel": "Sezon"
+    "seasonLabel": "Sezon",
+    "model": "Model {{title}}"
   },
   "season": {
     "winter": "Iarnă",
