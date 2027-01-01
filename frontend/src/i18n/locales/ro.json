@@ -290,5 +290,12 @@
   },
   "common": {
     "loading": "Se încarcă…"
+  },
+  "notFound": {
+    "title": "Această pagină și-a pierdut perechea.",
+    "text": "Poate modelul nu mai este în vânzare sau adresa este greșită. Încearcă să cauți în catalog.",
+    "catalog": "Deschide catalogul",
+    "home": "Pagina principală",
+    "code": "Eroare 404"
   }
 }

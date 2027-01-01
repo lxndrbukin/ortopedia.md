@@ -47,6 +47,7 @@ export default function Products(): JSX.Element {
 
   const renderItems = (items: Array<ProductProps>) => {
     return items.map((item) => {
+      const maxPrice = Math.max(...item.sizes.map((s) => s.price));
       return (
         <tr key={item.id}>
           <td>{item.id}</td>
@@ -66,10 +67,13 @@ export default function Products(): JSX.Element {
             </div>
           </td>
           <td>
-            {item.sizes[0] ? item.sizes[0].sizeFrom : ""}-
-            {item.sizes[0] ? item.sizes[0].sizeTo : ""}
+            {item.sizes.map((s) => `${s.sizeFrom}-${s.sizeTo}`).join(", ")}
           </td>
-          <td>{item.minPrice}</td>
+          <td>
+            {item.minPrice !== null && maxPrice > item.minPrice
+              ? `${item.minPrice}-${maxPrice}`
+              : item.minPrice}
+          </td>
           <td>{item.categoryName}</td>
           <td className="actions">
             <Link to={`/admin/products/${item.id}`}>
