@@ -287,5 +287,12 @@
   },
   "common": {
     "loading": "Loading…"
+  },
+  "notFound": {
+    "title": "This page has lost its pair.",
+    "text": "Perhaps the model is no longer for sale, or the address is incorrect. Try using the catalog.",
+    "catalog": "Open the catalog",
+    "home": "Home page",
+    "code": "Error 404"
   }
 }

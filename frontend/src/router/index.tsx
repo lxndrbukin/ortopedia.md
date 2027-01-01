@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import App from "../App";
 import Home from "../pages/Home";
 import Catalog from "../pages/Catalog";
@@ -8,6 +8,7 @@ import Brands from "../pages/Admin/Brands";
 import Categories from "../pages/Admin/Categories";
 import Products from "../pages/Admin/Products";
 import ProductForm from "../pages/Admin/ProductForm";
+import NotFound from "../pages/NotFound";
 
 export const router = createBrowserRouter([
   {
@@ -26,12 +27,17 @@ export const router = createBrowserRouter([
         path: "/products/:id",
         element: <Product />,
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
   {
     path: "/admin",
     element: <Admin />,
     children: [
+      {
+        index: true,
+        element: <Navigate to="/admin/products" replace />,
+      },
       {
         path: "brands",
         element: <Brands />,
