@@ -23,7 +23,7 @@
     "categoriesLabel": "Categorii"
   },
   "hero": {
-    "badge": "Mărimile 18–30 · ORTOPEDIA, Dr. Mymi, Perlina",
+    "badge": "Mărimile 18-40 · ORTOPEDIA, Dr. Mymi, Orto-Kef, Alplion, Perlina",
     "title": "Pași sănătoși de la primul pantof.",
     "text_one": "Încălțăminte ortopedică pentru copii, gândită pentru creșterea sănătoasă a piciorului. Alegeți modelul online, apoi veniți la probă în magazinul nostru.",
     "text_few": "Încălțăminte ortopedică pentru copii, gândită pentru creșterea sănătoasă a piciorului. Alegeți modelul online, apoi veniți la probă în unul din cele {{count}} magazine.",
@@ -47,7 +47,9 @@
     "ranges": {
       "firstSteps": "Primii pași",
       "toddlers": "Copii mici",
-      "preschoolers": "Preșcolari"
+      "preschoolers": "Preșcolari",
+      "schoolAge": "Școlari",
+      "teens": "Adolescenți"
     },
     "meta": {
       "bootsShoesSandals": "Ghete, pantofi, sandale",

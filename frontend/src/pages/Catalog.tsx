@@ -29,7 +29,8 @@ export default function Catalog(): JSX.Element {
   const seasonKey = seasons.join(",");
   const gender = (searchParams.get("gender") as Gender) || undefined;
   const sort = (searchParams.get("sort") as Sort) || undefined;
-  const size = searchParams.get("size") || undefined;
+  const sizes = searchParams.getAll("size");
+  const sizeKey = sizes.join(",");
   const minPrice = Number(searchParams.get("minPrice")) || undefined;
   const maxPrice = Number(searchParams.get("maxPrice")) || undefined;
 
@@ -56,7 +57,7 @@ export default function Catalog(): JSX.Element {
 
   useEffect(() => {
     const brandId = brandKey ? brandKey.split(",").map(Number) : [];
-    const productSize = size ? Number(size) : undefined;
+    const productSize = sizeKey ? sizeKey.split(",").map(Number) : [];
     const season = seasonKey ? (seasonKey.split(",") as Array<Season>) : [];
     if (category && categoryId === undefined) return;
     dispatch(
@@ -85,7 +86,7 @@ export default function Catalog(): JSX.Element {
     seasonKey,
     gender,
     sort,
-    size,
+    sizeKey,
     minPrice,
     maxPrice,
   ]);
@@ -113,13 +114,13 @@ export default function Catalog(): JSX.Element {
       label: t(`catalog.filters.gender${gender}`),
     });
   }
-  if (size) {
+  sizes.forEach((size) => {
     activeFilters.push({
       key: "size",
       value: size,
       label: t("catalog.filters.sizeChip", { size }),
     });
-  }
+  });
   if (minPrice && maxPrice) {
     activeFilters.push({
       key: "priceRange",

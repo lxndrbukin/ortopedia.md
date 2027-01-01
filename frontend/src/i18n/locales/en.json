@@ -22,7 +22,7 @@
     "categoriesLabel": "Categories"
   },
   "hero": {
-    "badge": "Sizes 18–30 · ORTOPEDIA, Dr. Mymi, Perlina",
+    "badge": "Sizes 18–40 · ORTOPEDIA, Dr. Mymi, Orto-Kef, Alplion, Perlina",
     "title": "Healthy steps from the very first shoe.",
     "text_one": "Orthopedic footwear for children, designed for healthy foot development. Choose a model online, then come in for a fitting at our store.",
     "text_other": "Orthopedic footwear for children, designed for healthy foot development. Choose a model online, then come in for a fitting at one of our {{count}} stores.",
@@ -45,7 +45,9 @@
     "ranges": {
       "firstSteps": "First steps",
       "toddlers": "Toddlers",
-      "preschoolers": "Preschoolers"
+      "preschoolers": "Preschoolers",
+      "schoolAge": "School age",
+      "teens": "Teens"
     },
     "meta": {
       "bootsShoesSandals": "Boots, shoes, sandals",
