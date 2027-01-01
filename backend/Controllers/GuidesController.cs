@@ -40,6 +40,42 @@ public class GuidesController : ControllerBase
     }
 
     [Authorize(Roles = "admin")]
+    [HttpGet("{id:int}/edit")]
+    public async Task<ActionResult<GuideEditDto>> GetForEditAsync(int id)
+    {
+        var guide = await _db.Guides.Where(g => g.Id == id)
+                                    .Include(g => g.Translations)
+                                    .Include(g => g.Images)
+                                    .FirstOrDefaultAsync();
+
+        if (guide == null) return NotFound();
+
+        return new GuideEditDto
+        {
+            Id = guide.Id,
+            Slug = guide.Slug,
+            Order = guide.Order,
+            Translations = guide.Translations
+                                .Select(t => new CreateGuideTranslationDto
+                                {
+                                    Language = t.Language,
+                                    Title = t.Title,
+                                    Summary = t.Summary,
+                                    Text = t.Text
+                                })
+                                .ToList(),
+            Images = guide.Images
+                                .OrderBy(i => i.Order)
+                                .Select(i => new ImageDto
+                                {
+                                    Id = i.Id,
+                                    ImageUrl = i.ImageUrl
+                                })
+                                .ToList()
+        };
+    }
+
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<GuideDto>> CreateAsync(CreateGuideDto dto, string lang = "ro")
     {
@@ -142,7 +178,7 @@ public class GuidesController : ControllerBase
 
     [Authorize(Roles = "admin")]
     [HttpPost("{id:int}/images")]
-    public async Task<ActionResult<ImageDto>> AddImageAsync(int id, IFormFile file, string lang = "ro")
+    public async Task<ActionResult<ImageDto>> AddImageAsync(int id, IFormFile file)
     {
         var guide = await _db.Guides.FindAsync(id);
 
