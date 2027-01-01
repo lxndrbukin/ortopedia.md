@@ -3,6 +3,7 @@ import { useAppSelector, type ProductProps } from "../../store";
 import { useTranslation } from "react-i18next";
 import SectionHeader from "../Static/SectionHeader";
 import ProductCard from "./ProductCard";
+import ProductCardSkeleton from "./ProductCardSkeleton";
 
 interface NewArrivalsProps {
   products: Array<ProductProps>;
@@ -23,7 +24,7 @@ export default function NewArrivals({
       <div className="products-grid">
         {status === "loading" || status === "idle"
           ? Array.from({ length: 8 }, (_, index) => (
-              <div key={index} className="product-card-skeleton"></div>
+              <ProductCardSkeleton key={index} />
             ))
           : products.map((product) => (
               <ProductCard key={product.id} product={product} />

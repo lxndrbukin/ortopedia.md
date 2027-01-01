@@ -128,6 +128,97 @@ namespace Ortopedia.Api.Migrations
                     b.ToTable("CategoryTranslations");
                 });
 
+            modelBuilder.Entity("Ortopedia.Api.Models.Guide", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("Guides");
+                });
+
+            modelBuilder.Entity("Ortopedia.Api.Models.GuideImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("GuideId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GuideId");
+
+                    b.ToTable("GuideImages");
+                });
+
+            modelBuilder.Entity("Ortopedia.Api.Models.GuideTranslation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("GuideId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GuideId");
+
+                    b.ToTable("GuideTranslations");
+                });
+
             modelBuilder.Entity("Ortopedia.Api.Models.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -303,6 +394,24 @@ namespace Ortopedia.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Ortopedia.Api.Models.GuideImage", b =>
+                {
+                    b.HasOne("Ortopedia.Api.Models.Guide", null)
+                        .WithMany("Images")
+                        .HasForeignKey("GuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Ortopedia.Api.Models.GuideTranslation", b =>
+                {
+                    b.HasOne("Ortopedia.Api.Models.Guide", null)
+                        .WithMany("Translations")
+                        .HasForeignKey("GuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Ortopedia.Api.Models.Product", b =>
                 {
                     b.HasOne("Ortopedia.Api.Models.Brand", "Brand")
@@ -358,6 +467,13 @@ namespace Ortopedia.Api.Migrations
                     b.Navigation("Images");
 
                     b.Navigation("Products");
+
+                    b.Navigation("Translations");
+                });
+
+            modelBuilder.Entity("Ortopedia.Api.Models.Guide", b =>
+                {
+                    b.Navigation("Images");
 
                     b.Navigation("Translations");
                 });

@@ -2827,12 +2827,33 @@ ol {
 }
 
 .skeleton {
-    background-color: var(--color-surface-tint);
-}
-
-.skeleton {
     background-color: var(--color-surface-soft);
     border-radius: var(--radius-lg);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+.skeleton-line {
+    height: 1rem;
+    border-radius: var(--radius-pill);
+}
+
+.product-card .skeleton-line:nth-of-type(2) {
+    width: 40%;
+}
+
+.product-card .skeleton-line:nth-of-type(3) {
+    width: 75%;
+    height: 1.25rem;
+}
+
+.product-card .skeleton-line:nth-of-type(4) {
+    width: 55%;
 }
 
 .skeleton-badge {
