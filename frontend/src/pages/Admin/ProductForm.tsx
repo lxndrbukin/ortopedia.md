@@ -184,7 +184,7 @@ export default function ProductForm(): JSX.Element {
         await dispatch(uploadProductImage({ id: productId, file })).unwrap();
       }
       setError(null);
-      navigate("/admin/products");
+      navigate(-1);
     } catch (err) {
       setError(err as number);
     } finally {
