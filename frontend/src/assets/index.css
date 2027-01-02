@@ -2303,7 +2303,7 @@ ol {
 }
 
 .admin-page-form-input input,
-.admin-page-form-input textarea,
+.admin-page-form-input > textarea,
 .admin-page-form-input select {
     width: 100%;
     height: 44px;
@@ -2320,7 +2320,7 @@ ol {
 }
 
 .admin-page-form-input input:focus-visible,
-.admin-page-form-input textarea:focus-visible,
+.admin-page-form-input > textarea:focus-visible,
 .admin-page-form-input select:focus-visible {
     outline: none;
     border-color: var(--color-primary);
@@ -2328,7 +2328,7 @@ ol {
         color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
-.admin-page-form-input textarea {
+.admin-page-form-input > textarea {
     height: auto;
     min-height: 120px;
     padding: var(--space-3);
@@ -2443,6 +2443,57 @@ ol {
 .admin-page-form-add:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+}
+
+.admin-page-form-editor .w-md-editor {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    overflow: hidden;
+    font-family: var(--font-body);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.admin-page-form-editor .w-md-editor:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.admin-page-form-editor .w-md-editor-toolbar {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-divider);
+    background-color: var(--color-surface-tint);
+}
+
+.admin-page-form-editor .w-md-editor-toolbar li > button {
+    height: 28px;
+    padding: 0 var(--space-2);
+    color: var(--color-icon-muted);
+}
+
+.admin-page-form-editor .w-md-editor-toolbar li > button:hover,
+.admin-page-form-editor .w-md-editor-toolbar li.active > button {
+    background-color: var(--color-surface-accent);
+    color: var(--color-primary);
+}
+
+.admin-page-form-editor .w-md-editor-toolbar svg {
+    width: 14px;
+    height: 14px;
+}
+
+.admin-page-form-editor .w-md-editor-text-pre > code,
+.admin-page-form-editor .w-md-editor-text-input {
+    font-size: var(--text-base) !important;
+    line-height: var(--leading-normal) !important;
+}
+
+.admin-page-form-editor .wmde-markdown {
+    font-family: var(--font-body);
+    color: var(--color-text);
 }
 
 .admin-page-form-section {

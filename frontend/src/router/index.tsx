@@ -8,7 +8,9 @@ import Brands from "../pages/Admin/Brands";
 import Categories from "../pages/Admin/Categories";
 import Products from "../pages/Admin/Products";
 import ProductForm from "../pages/Admin/ProductForm";
+import Guides from "../pages/Admin/Guides";
 import NotFound from "../pages/NotFound";
+import GuideForm from "../pages/Admin/GuideForm";
 
 export const router = createBrowserRouter([
   {
@@ -57,6 +59,14 @@ export const router = createBrowserRouter([
       {
         path: "products/:id",
         element: <ProductForm />,
+      },
+      {
+        path: "guides",
+        element: <Guides />,
+      },
+      {
+        path: "guides/new",
+        element: <GuideForm />,
       },
     ],
   },

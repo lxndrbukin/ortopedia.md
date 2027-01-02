@@ -39,9 +39,9 @@ export const SEASONS: Array<Season> = ["winter", "autumn-spring", "summer"];
 
 export const ADMIN_LINKS: Array<AdminLink> = [
   {
-    label: "brands",
-    icon: "fa-solid fa-tag",
-    href: "/admin/brands",
+    label: "products",
+    icon: "fa-solid fa-box-open",
+    href: "/admin/products",
   },
   {
     label: "categories",
@@ -49,8 +49,13 @@ export const ADMIN_LINKS: Array<AdminLink> = [
     href: "/admin/categories",
   },
   {
-    label: "products",
-    icon: "fa-solid fa-box-open",
-    href: "/admin/products",
+    label: "brands",
+    icon: "fa-solid fa-tag",
+    href: "/admin/brands",
+  },
+  {
+    label: "guides",
+    icon: "fa-solid fa-newspaper",
+    href: "/admin/guides",
   },
 ];
