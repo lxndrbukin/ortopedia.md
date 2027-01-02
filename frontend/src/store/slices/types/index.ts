@@ -1,3 +1,5 @@
+import type { GuideTranslationRow } from "../../thunks/types";
+
 export type Language = "en" | "ro" | "ru";
 export type Status = "idle" | "loading" | "succeeded" | "failed";
 export type Season = "winter" | "autumn-spring" | "summer";
@@ -59,7 +61,7 @@ export type CategoryProps = {
   images: Array<string>;
 };
 
-export type CategoryImageProps = {
+export type ImageProps = {
   id: number;
   imageUrl: string;
 };
@@ -119,4 +121,30 @@ export type ProductTranslation = {
   language: Language;
   title: string;
   description: string | null;
+};
+
+export type GuidesState = {
+  guides: Array<GuideProps>;
+  guide: GuideProps | null;
+  status: {
+    guides: Status;
+    guide: Status;
+  };
+};
+
+export type GuideProps = {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string;
+  text: string;
+  images: Array<string>;
+};
+
+export type GuideEditProps = {
+  id: number;
+  order: number;
+  slug: string;
+  translations: Array<GuideTranslationRow>;
+  images: Array<ImageProps>;
 };

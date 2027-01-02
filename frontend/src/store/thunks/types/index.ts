@@ -32,7 +32,7 @@ export type ProductSizeBody = {
   price: number;
 };
 
-export type TranslationRow = {
+export type ProductTranslationRow = {
   language: Language;
   title: string;
   description: string | null;
@@ -43,6 +43,18 @@ export type ProductBodyProps = {
   gender: Gender | null;
   brandId: number | null;
   categoryId: number;
-  translations: Array<TranslationRow>;
+  translations: Array<ProductTranslationRow>;
   sizes: Array<ProductSizeBody>;
+};
+
+export type GuideTranslationRow = {
+  language: Language;
+  title: string;
+  summary: string;
+  text: string;
+};
+
+export type GuideBodyProps = {
+  slug: string;
+  translations: Array<GuideTranslationRow>;
 };

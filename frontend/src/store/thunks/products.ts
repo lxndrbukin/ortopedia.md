@@ -2,7 +2,12 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { API_URL } from "../../api";
 import type { PaginatedProductsParams, ProductBodyProps } from "./types";
-import type { PaginatedProducts, ProductProps } from "../slices/types";
+import type {
+  ImageProps,
+  Language,
+  PaginatedProducts,
+  ProductProps,
+} from "../slices/types";
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",
@@ -26,7 +31,7 @@ export const getRelatedProducts = createAsyncThunk(
 
 export const getProduct = createAsyncThunk(
   "products/getProduct",
-  async ({ id, lang }: { id: number; lang: string }) => {
+  async ({ id, lang }: { id: number; lang: Language }) => {
     const res = await axios.get<ProductProps>(`${API_URL}/api/products/${id}`, {
       params: { lang },
     });
@@ -103,7 +108,7 @@ export const uploadProductImage = createAsyncThunk(
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const res = await axios.post<{ id: number; imageUrl: string }>(
+      const res = await axios.post<ImageProps>(
         `${API_URL}/api/products/${id}/images`,
         formData,
       );
@@ -125,7 +130,7 @@ export const deleteProductImage = createAsyncThunk(
   ) => {
     try {
       await axios.delete(`${API_URL}/api/products/${id}/images/${imageId}`);
-      return id;
+      return imageId;
     } catch (err) {
       if (axios.isAxiosError(err) && err.response) {
         return rejectWithValue(err.response.status);
